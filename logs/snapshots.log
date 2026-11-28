@@ -5487,3 +5487,68 @@ label: At MSK, we use an AI feature that helps compare the experience and skills
   [link] MSKCC Privacy Practices {privacyLink}
   text: © 2026 Workday, Inc. All rights reserved.
 
+=== 2026-11-28 17:40:19  blocked  Accounts Receivable Specialist @ samplesupports
+url: https://samplesupports.bamboohr.com/careers/232
+why: reCAPTCHA checkbox (a human check: the bot stops here)
+# Accounts Receivable Specialist
+  text: Administrative Team - LONGMONT, Colorado (Hybrid)
+label: Please leave this field blank
+  <input:text #nickname_hpcsaf empty>
+label: First Name *
+  <input:text #firstName empty>
+label: Last Name *
+  <input:text #lastName empty>
+label: Email *
+  <input:text #email empty>
+label: Phone *
+  <input:text #phone empty>
+label: Address *
+  <input:text #FabricTextField-106 empty>
+label: City *
+  <input:text #FabricTextField-107 empty>
+label: State *
+  [dropdown] chosen
+label: ZIP *
+  <input:text #FabricTextField-109 empty>
+label: Country *
+  [dropdown] chosen
+  [button] 
+  [button] Choose File*
+  <input:file required no-file>
+label: Date Available
+  <input:text #FabricTextField-95 empty>
+  [button]  opens-dialog
+label: Who referred you for this position?
+  <input:text #referredBy empty>
+label: References (Name, Company, and Contact Info) *
+  <textarea #references empty>
+label: As we work with a vulnerable population, we are required per regulation to request information in regards to M
+label: Yes
+label: No
+label: As a part of the requirements for transporting people in services, please check your current age group. (requi
+label: 18-20
+label: 21+
+label: Please list the hours you are available for each day of the week (Monday-Sunday): (required) *
+  <textarea #customQuestionAnswers.long_2365 empty>
+label: Have you ever worked for this company before? *
+label: Do you have any upcoming leave planned in the next six months that you would like to have noted for unpaid PTO
+  <input:text #customQuestionAnswers.short_2368 empty>
+label: Please describe your past experience working with vulnerable populations in your community? *
+  <textarea #customQuestionAnswers.long_2369 empty>
+label: Sample Supports requires at least 3 years of driving history for employees to provide transportation to indivi
+label: Do you have a valid drivers license? *
+label: Do you have a reliable vehicle with up to date registration and insurance? *
+label: I certify under penalty of perjury that the foregoing is true and correct to the best of my information and be
+label: Have you completed the Culture Index Survey in the linked job description? This survey is required to be consi
+<iframe https://www.google.com/recaptcha/api2/anchor>
+  [button] View Job Description
+label: Link to This Job
+  <input:text #FabricTextField-81 filled>
+  [button] 
+  [button] 
+  [button] 
+  text: LONGMONT, Colorado (Hybrid)
+  text: Employee: Regular Full-Time
+  [button] Submit Application
+  [button] Cancel
+
