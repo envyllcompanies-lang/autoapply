@@ -339,3 +339,28 @@
 [01:34:26] Summary: 5 applied, 1 skipped, 3 queued, 5 low_score, 1356 filtered. Report: /home/runner/work/autoapply/autoapply/reports/2026-11-29.md
 [01:34:26]   by site  greenhouse: 5 applied, 1 skipped
 [01:34:27] Summary emailed to delgado@alumni.usc.edu
+[01:51:07] === autoapply run (LIVE) build 2026-10-18-b ===
+[01:51:08] Writer: essays, cover letters and unusual multiple-choice questions use groq, groq-20b, groq-qwen, gemini-lite (free tiers, in that order); résumé-match checks use gemini-flash, gemini-lite, groq-20b, groq-qwen (at most this part of a shared model's day: gemini-lite 60%, groq-20b 25%, groq-qwen 25%); not used: cerebras (no CEREBRAS_API_KEY), mistral (no MISTRAL_API_KEY)
+[01:51:08] mail: logged in to delgado@alumni.usc.edu OK
+[01:51:25] Discovering jobs…
+[01:51:25] Job search already ran at 01:28 (searches run every 3 h): this run only applies
+[01:51:25]   agg/jobboard: today's snapshot was already read (it changes once a day)
+[01:51:25] 0 open roles, 0 new
+[01:51:25] Scored 0 new roles: 0 candidates for the résumé check, 0 with nothing going for them, 0 filtered out by title/location (finding and scoring took 0.3 min)
+[01:51:26] 3 jobs queued: 0 already matched to your résumé, 3 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 495 now
+[01:51:26] Time for this run: 50 min in all (9843 of 1850 free Actions minutes used this month)
+[01:51:27] Accounts: ON (delgado@alumni.usc.edu)
+[01:51:28]   match  72%  Test Specialist (Composites) @ spacex — The candidate has a STEM degree and manufacturing/test exposure, making it a good technical operatio
+[01:51:28]   match  35%  Facilities Technician (Starlink/Akoustis) - Night Shift @ spacex — This is a hands-on facilities maintenance and night-shift technician role requiring HVAC experience,
+[01:51:28] → Test Specialist (Composites) @ spacex (score 12, match 72%)
+[01:51:46]       step 1: 30 fields (21 required)
+[01:51:46]       (writer answered 'GRE Score*' -> 'Did not take/Do not recall')
+[01:51:47]       (writer answered 'SpaceX & SpaceXAI Employment History*' -> 'I have never worked for SpaceX, SpaceXAI/SI, xAI, ')
+[01:52:11]       email: the site asked for a security code after Submit; reading it from the application inbox
+[01:52:21]       mail: found 'Security code for your application to SpaceX'
+[01:52:27]     ✓ applied (1.0 min)
+[01:52:27]   match  40%  Production Associate (Starlink/Akoustis) @ spacex — Production associate is a hands-on manufacturing role rather than a salaried professional office pos
+[01:52:35] Résumé checks this run: 3 (1 passed) in 2 calls. Free writer allowance used today: groq 25k/195k tokens (+0k served from its cache, not counted); groq-20b 29k/195k tokens; groq-qwen 24k/195k tokens; gemini-lite 39/480 requests (+2k served from its cache, not counted); gemini-flash 0/18 requests
+[01:52:35] Summary: 1 applied, 2 low_score. Report: /home/runner/work/autoapply/autoapply/reports/2026-11-29.md
+[01:52:35]   by site  greenhouse: 1 applied
+[01:52:38] Summary emailed to delgado@alumni.usc.edu
