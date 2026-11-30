@@ -2797,3 +2797,304 @@ A
 [23:21:27] Scored 0 new roles: 0 candidates for the résumé check, 0 with nothing going for them, 0 filtered out by title/location (finding and scoring took 0.4 min)
 [23:21:28] 0 jobs queued: 0 already matched to your résumé, 0 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 480 now
 [23:21:28] Summary: nothing new. Report: /home/runner/work/autoapply/autoapply/reports/2026-11-30.md
+[23:46:17] === autoapply run (LIVE) build 2026-10-18-b ===
+[23:46:18] Writer: essays, cover letters and unusual multiple-choice questions use groq, groq-20b, groq-qwen, gemini-lite (free tiers, in that order); résumé-match checks use gemini-flash, gemini-lite, groq-20b, groq-qwen (at most this part of a shared model's day: gemini-lite 60%, groq-20b 25%, groq-qwen 25%); not used: cerebras (no CEREBRAS_API_KEY), mistral (no MISTRAL_API_KEY)
+[23:46:19] mail: logged in to delgado@alumni.usc.edu OK
+[23:47:12] Discovering jobs…
+[23:49:15]   greenhouse/airbnb: 193 open roles
+[23:49:15]   greenhouse/figma: 134 open roles
+[23:49:15]   greenhouse/robinhood: 163 open roles
+[23:49:15]   greenhouse/databricks: 881 open roles
+[23:49:15]   greenhouse/anthropic: 628 open roles
+[23:49:15]   greenhouse/coinbase: 253 open roles
+[23:49:15]   greenhouse/lyft: 142 open roles
+[23:49:15]   greenhouse/pinterest: 159 open roles
+[23:49:15]   greenhouse/reddit: 150 open roles
+[23:49:15]   greenhouse/twilio: 114 open roles
+[23:49:15]   greenhouse/cloudflare: 538 open roles
+[23:49:15]   greenhouse/datadog: 391 open roles
+[23:49:15]   greenhouse/mongodb: 417 open roles
+[23:49:15]   greenhouse/elastic: 367 open roles
+[23:49:15]   greenhouse/gitlab: 243 open roles
+[23:49:15]   greenhouse/asana: 104 open roles
+[23:49:15]   greenhouse/okta: 360 open roles
+[23:49:15]   greenhouse/samsara: 308 open roles
+[23:49:15]   greenhouse/affirm: 218 open roles
+[23:49:15]   greenhouse/brex: 268 open roles
+[23:49:15]   greenhouse/flexport: 210 open roles
+[23:49:15]   greenhouse/oscar: 181 open roles
+[23:49:15]   greenhouse/spacex: 3124 open roles
+[23:49:15]   greenhouse/toast: 289 open roles
+[23:49:15]   greenhouse/verkada: 343 open roles
+[23:49:15]   greenhouse/nuro: 106 open roles
+[23:49:15]   greenhouse/scaleai: 157 open roles
+[23:49:15]   greenhouse/lucidmotors: 517 open roles
+[23:49:15]   greenhouse/holderconstruction: 295 open roles
+[23:49:15]   greenhouse/rocketlab: 550 open roles
+[23:49:15]   greenhouse/carvana: 1548 open roles
+[23:49:15]   greenhouse/roblox: 260 open roles
+[23:49:15]   greenhouse/stripe: 768 open roles
+[23:49:15]   greenhouse/doordashusa: 392 open roles
+[23:49:15]   greenhouse/aloyoga: 731 open roles
+[23:49:15]   greenhouse/thenewyorktimes: 121 open roles
+[23:49:15]   greenhouse/janestreet: 219 open roles
+[23:49:15]   greenhouse/onemedical: 364 open roles
+[23:49:15]   greenhouse/gomotive: 192 open roles
+[23:49:15]   greenhouse/reformation: 140 open roles
+[23:49:15]   greenhouse/riotgames: 196 open roles
+[23:49:15]   greenhouse/scopely: 166 open roles
+[23:49:15]   greenhouse/fanaticsfbg: 107 open roles
+[23:49:15]   greenhouse/voyagertechnologiesinc: 191 open roles
+[23:49:15]   greenhouse/trueanomalyinc: 214 open roles
+[23:49:15]   greenhouse/merceradvisors: 100 open roles
+[23:49:15]   greenhouse/charliehealth: 271 open roles
+[23:49:15]   greenhouse/grafanalabs: 133 open roles
+[23:49:15]   greenhouse/vailclinicincdbavailhealthhospital: 103 open roles
+[23:49:15]   greenhouse/fivetran: 191 open roles
+[23:49:15]   greenhouse/olsson: 342 open roles
+[23:49:15]   greenhouse/relativity: 398 open roles
+[23:49:15]   greenhouse/blankstreet: 106 open roles
+[23:49:15]   greenhouse/icapitalnetwork: 231 open roles
+[23:49:15]   greenhouse/lpc: 110 open roles
+[23:49:15]   greenhouse/braze: 358 open roles
+[23:49:15]   greenhouse/addepar1: 119 open roles
+[23:49:15]   greenhouse/divergent: 148 open roles
+[23:49:15]   greenhouse/vardaspace: 135 open roles
+[23:49:15]   greenhouse/vast: 203 open roles
+[23:49:15]   greenhouse/cookunity: 137 open roles
+[23:49:15]   greenhouse/fanaticscollectibles: 216 open roles
+[23:49:15]   greenhouse/sonymusicentertainment: 117 open roles
+[23:49:15]   greenhouse/canonical: 319 open roles
+[23:49:15]   greenhouse/betterhelp: 101 open roles
+[23:49:15]   greenhouse/adyen: 234 open roles
+[23:49:15]   greenhouse/thetradedesk: 126 open roles
+[23:49:15]   greenhouse/agency: 827 open roles
+[23:49:15]   greenhouse/innodatainc: 106 open roles
+[23:49:15]   greenhouse/prolificacademicltd: 4273 open roles
+[23:49:15]   greenhouse/sumup: 348 open roles
+[23:49:15]   greenhouse/skdse: 170 open roles
+[23:49:15]   greenhouse/nerostechnologies: 115 open roles
+[23:49:15]   greenhouse/bakerhicks: 143 open roles
+[23:49:15]   greenhouse/precisionmedicinegroup: 144 open roles
+[23:49:15]   greenhouse/hellofresh: 353 open roles
+[23:49:15]   greenhouse/asm: 546 open roles
+[23:49:15]   greenhouse/ripple: 105 open roles
+[23:49:15]   greenhouse/altentechnologyusa: 233 open roles
+[23:49:15]   greenhouse/natera: 216 open roles
+[23:49:15]   greenhouse/woolpert: 109 open roles
+[23:49:15]   greenhouse/quince: 147 open roles
+[23:49:15]   greenhouse/dhpace: 408 open roles
+[23:49:15]   greenhouse/block: 183 open roles
+[23:49:15]   greenhouse/celonis: 256 open roles
+[23:49:15]   greenhouse/nebius: 343 open roles
+[23:49:15]   greenhouse/alixpartners: 134 open roles
+[23:49:15]   greenhouse/apexcompanies: 167 open roles
+[23:49:15]   greenhouse/alphasense: 165 open roles
+[23:49:15]   greenhouse/alfredbeneschco: 144 open roles
+[23:49:15]   greenhouse/anthromededucation: 135 open roles
+[23:49:15]   greenhouse/axiomtalentplatform: 207 open roles
+[23:49:15]   greenhouse/bybit: 164 open roles
+[23:49:15]   greenhouse/cannondesign: 125 open roles
+[23:49:15]   greenhouse/comprehensivemobilecare: 265 open roles
+[23:49:15]   greenhouse/coreweave: 318 open roles
+[23:49:15]   greenhouse/datavant2: 161 open roles
+[23:49:15]   greenhouse/epicgames: 134 open roles
+[23:49:15]   greenhouse/equipmentsharecom: 989 open roles
+[23:49:15]   greenhouse/erc8585757pathlight53t353: 108 open roles
+[23:49:15]   greenhouse/esri: 470 open roles
+[23:49:15]   greenhouse/fanduel: 108 open roles
+[23:49:15]   greenhouse/flyzipline: 303 open roles
+[23:49:15]   greenhouse/formlabs: 282 open roles
+[23:49:15]   greenhouse/hubspotjobs: 133 open roles
+[23:49:15]   greenhouse/ixllearning: 112 open roles
+[23:49:15]   greenhouse/justmarkets: 137 open roles
+[23:49:15]   greenhouse/klaviyo: 125 open roles
+[23:49:15]   greenhouse/langanengineeringandenvironmentalservicesllc: 567 open roles
+[23:49:15]   greenhouse/luxinfusion: 112 open roles
+[23:49:15]   greenhouse/modernanimal: 120 open roles
+[23:49:15]   greenhouse/monks: 319 open roles
+[23:49:15]   greenhouse/monsterenergy: 159 open roles
+[23:49:15]   greenhouse/netskope: 121 open roles
+[23:49:15]   greenhouse/nscaleoperationsukltd: 220 open roles
+[23:49:15]   greenhouse/astspacemobile: 278 open roles
+[23:49:15]   greenhouse/cssmerge: 341 open roles
+[23:49:15]   greenhouse/drayerpt: 146 open roles
+[23:49:15]   greenhouse/ecpcareers: 448 open roles
+[23:49:15]   greenhouse/eosfitness: 2969 open roles
+[23:49:15]   greenhouse/fanaticscommerce: 204 open roles
+[23:49:15]   greenhouse/flix: 175 open roles
+[23:49:15]   greenhouse/helsing: 175 open roles
+[23:49:15]   greenhouse/psiquantum: 103 open roles
+[23:49:15]   greenhouse/revolutionmedicines: 346 open roles
+[23:49:15]   greenhouse/sentinellabs: 251 open roles
+[23:49:15]   greenhouse/ursamajor: 134 open roles
+[23:49:15]   greenhouse/capco: 722 open roles
+[23:49:15]   greenhouse/guidepoint: 107 open roles
+[23:49:15]   greenhouse/zscaler: 381 open roles
+[23:49:15]   greenhouse/via: 181 open roles
+[23:49:15]   greenhouse/42northdental: 135 open roles
+[23:49:15]   greenhouse/abclegalservices: 114 open roles
+[23:49:15]   greenhouse/amn: 109 open roles
+[23:49:15]   greenhouse/arco: 395 open roles
+[23:49:15]   greenhouse/atoms: 154 open roles
+[23:49:15]   greenhouse/bayada: 2525 open roles
+[23:49:15]   greenhouse/betatechnologiesinc: 130 open roles
+[23:49:15]   greenhouse/bibibopcareers: 262 open roles
+[23:49:15]   greenhouse/biermanautismcenters: 142 open roles
+[23:49:15]   greenhouse/binance: 227 open roles
+[23:49:15]   greenhouse/btgpactual: 220 open roles
+[23:49:15]   greenhouse/captiveaire: 103 open roles
+[23:49:15]   greenhouse/catonetworks: 118 open roles
+[23:49:15]   greenhouse/connectionshealthsolutions: 168 open roles
+[23:49:15]   greenhouse/coupang: 665 open roles
+[23:49:15]   lever/palantir: 299 open roles
+[23:49:15]   lever/spotify: 102 open roles
+[23:49:15]   lever/veeva: 866 open roles
+[23:49:15]   lever/jobgether: 3558 open roles
+[23:49:15]   lever/flynncompanies: 140 open roles
+[23:49:15]   lever/gopuff: 747 open roles
+[23:49:15]   lever/buckmason: 252 open roles
+[23:49:15]   lever/arcteryx.com: 209 open roles
+[23:49:15]   lever/thinkahead: 121 open roles
+[23:49:15]   lever/solidcore: 261 open roles
+[23:49:15]   lever/zoox: 245 open roles
+[23:49:15]   lever/insomniacookies: 1144 open roles
+[23:49:15]   lever/Aprio: 176 open roles
+[23:49:15]   lever/amityfdn: 105 open roles
+[23:49:15]   lever/boxlunch: 4666 open roles
+[23:49:15]   lever/rws: 139 open roles
+[23:49:15]   lever/weloglobal: 476 open roles
+[23:49:15]   ashby/ramp: 182 open roles
+[23:49:15]   ashby/notion: 177 open roles
+[23:49:15]   ashby/openai: 867 open roles
+[23:49:15]   ashby/perplexity: 148 open roles
+[23:49:15]   ashby/plaid: 142 open roles
+[23:49:15]   ashby/zip: 110 open roles
+[23:49:15]   ashby/cohere: 117 open roles
+[23:49:15]   ashby/elevenlabs: 106 open roles
+[23:49:15]   ashby/EliseAI: 107 open roles
+[23:49:15]   ashby/neko-health: 116 open roles
+[23:49:15]   workable/nogigiddy: 1822 open roles
+[23:49:15]   workable/suppliedtalent: 217 open roles
+[23:49:15]   workable/serenity-mental-health-centers: 352 open roles
+[23:49:15]   workable/pacific-health-group: 189 open roles
+[23:49:15]   workable/pm2cm: 125 open roles
+[23:49:15]   workable/behavior-frontiers: 127 open roles
+[23:49:15]   workable/pavago: 2621 open roles
+[23:49:15]   workable/rimkus: 167 open roles
+[23:49:15]   workable/continuum-resource-network: 116 open roles
+[23:49:15]   workable/intertek: 253 open roles
+[23:49:15]   workable/yugo: 111 open roles
+[23:49:15]   workable/weekday-1: 1244 open roles
+[23:49:15]   workable/raydar: 965 open roles
+[23:49:15]   breezy/american-logistics-authority: 2760 open roles
+[23:49:15]   smartrecruiters/equinox: 228 open roles
+[23:49:15]   smartrecruiters/boschgroup: 216 open roles
+[23:49:15]   smartrecruiters/sgs: 151 open roles
+[23:49:15]   smartrecruiters/redbull: 326 open roles
+[23:49:15]   smartrecruiters/AIRCommunities: 154 open roles
+[23:49:15]   smartrecruiters/uniteklearning: 166 open roles
+[23:49:15]   smartrecruiters/thewonderfulcompany: 134 open roles
+[23:49:15]   smartrecruiters/lewisassociates: 113 open roles
+[23:49:15]   greenhouse: 967 of 1000 boards have openings (67525 roles)
+[23:49:15]   lever: 127 of 136 boards have openings (16036 roles)
+[23:49:15]   ashby: 90 of 98 boards have openings (3967 roles)
+[23:49:15]   workable: 121 of 130 boards have openings (10784 roles)
+[23:49:15]   bamboohr: 4 of 4 boards have openings (172 roles)
+[23:49:15]   recruitee: 2 of 2 boards have openings (52 roles)
+[23:49:15]   breezy: 6 of 6 boards have openings (2803 roles)
+[23:49:15]   smartrecruiters: 54 of 64 boards have openings (1939 roles)
+[23:49:15]   workday: 101 career sites left for the next search (Workday answered 3 times in a row with a Cloudflare bot check, which the bot never works around); they are read first then
+[23:49:15]   workday: 276 career sites answered with a bot check or 'too many requests' (nothing is done to get around a check); they are read first at the next search
+[23:49:15]   ! greenhouse/encorem: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/en
+[23:49:15]   ! greenhouse/energyprojectsolutionsllc: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/en
+[23:49:15]   ! greenhouse/episteme: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/ep
+[23:49:15]   ! greenhouse/eqvilentjobs: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/eq
+[23:49:15]   ! greenhouse/excella: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/ex
+[23:49:15]   ! greenhouse/federalitconsultingfeditc: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fe
+[23:49:15]   ! greenhouse/fervoenergy: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fe
+[23:49:15]   ! greenhouse/fetchatech: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fe
+[23:49:15]   ! greenhouse/flashfood: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fl
+[23:49:15]   ! greenhouse/fleishmanhillard: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fl
+[23:49:15]   ! greenhouse/flow-service-partners: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fl
+[23:49:15]   ! greenhouse/fna: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fn
+[23:49:15]   ! …and 264 more board errors
+[23:49:15]   agg/linkedin: 0 roles (cached)
+[23:49:15]   agg/remoteok: 16 roles (cached)
+[23:49:15]   agg/remotive: 0 roles (cached)
+[23:49:15]   agg/jicy: 13 roles (cached)
+[23:49:15]   agg/himalayas: 1 roles (cached)
+[23:49:15]   agg/wwr: 16 roles (cached)
+[23:49:15]   agg/themuse: 203 roles (cached)
+[23:49:15]   agg/adzuna: 0 roles (cached)
+[23:49:15]   agg/jooble: 0 roles (cached)
+[23:49:26]   agg/workablejobs: 274 fetched, 134 pass the title/location filter
+[23:49:27]   agg/arbeitnow: 900 fetched, 0 pass the title/location filter
+[23:49:28]   agg/workingnomads: 36 fetched, 3 pass the title/location filter
+[23:49:28]   agg/githublists: 353 fetched, 72 pass the title/location filter
+[23:49:36]   agg/builtin: 111 fetched, 76 pass the title/location filter
+[23:49:36]   agg/careerjet: 0 fetched, 0 pass the title/location filter
+[23:49:36]   agg/localfeed: 0 fetched, 0 pass the title/location filter
+[23:49:37]   agg/hnhiring: 6 fetched, 1 pass the title/location filter
+[23:49:41]   agg/jobboard: today's snapshot was already read (it changes once a day)
+[23:49:42] 99013 open roles, 520 new
+[23:49:44]   ✓  62  Manufacturing Coordinator, Integration (Second Shift) @ vast (Long Beach, California, United) — title 'manufacturing' +33; keywords [cross-functional, supply chain, procurement, documentation] +14; location 'la area' +30; 'healthcare' -15
+[23:49:44]   ✓  61  People Data Analyst @ braze (New York City) — title 'analyst' +22; keywords [optimization, cross-functional, data analysis, stakeholder] +22; location 'new york' +12; pay up to $121,000 +5
+[23:49:44]   ✓  60  Assistant Project Manager @ april-housing (Los Angeles, CA (In-Office)) — title 'project manager' +30; location 'la area' +30
+[23:49:44]   ✓  55  Site Merchandising Coordinator (contract) @ aloyoga (Beverly Hills, California, Uni) — title 'coordinator' +22; keywords [excel] +3; location 'la area' +30
+[23:49:44]   ✓  54  Recruiting and Onboarding Coordinator @ inspiraeducation (New York City, New York) — title 'coordinator' +22; keywords [project management, data analysis, excel, scheduling] +20; location 'new york' +12
+[23:49:44]   ✓  53  Media Planner @ rpa (Santa Monica, CA - Hybrid) — keywords [optimization, workflow, stakeholder, excel] +18; location 'la area' +30; pay up to $90,000 +5
+[23:49:44]   ✓  51  Inventory Specialist  @ vailclinicincdbavailhealthhospital (Vail, Colorado, United States) — title 'inventory' +34; keywords [continuous improvement, supply chain, inventory, lean] +20; location 'colorado' +12; 'healthcare' -15
+[23:49:44]   ✓  42  Accountant @ pavago (United States (Remote)) — keywords [process improvement, workflow, vendor, stakeholder] +26; location 'remote' +16
+[23:49:44]   ✓  37  Team Leader, Operations (English) @ cnx (colorado) — title 'operations' +25; location 'colorado' +12
+[23:49:44]   ✓  37  Team Leader, Operations (Russian and English) @ cnx (colorado) — title 'operations' +25; location 'colorado' +12
+[23:49:44]   ✓  32  High Volume Recruiter & Onboarding Specialist @ inspiraeducation (New York City, New York) — keywords [project management, data analysis, excel, scheduling] +20; location 'new york' +12
+[23:49:44]   ✓  21  Analyst, Client Analytics @ includedhealth (Remote) — title 'analyst' +22; keywords [workflow, cross-functional, stakeholder, sql] +17; location 'remote' +16; 'healthcare' -15; pay up to $140,000 +5; asks
+[23:49:44]   ✓  18  Sales Trainee - Bronx, NY @ RedBull (Bronx, New York, United States) — keywords [entry level] +6; location 'new york' +12
+[23:49:44]   ✓  16  Business Development Representative (BDR) @ secure-iq-services (United States (Remote)) — location 'remote' +16
+[23:49:44] Scored 17 new roles: 14 candidates for the résumé check, 3 with nothing going for them, 502 filtered out by title/location (finding and scoring took 3.4 min)
+[23:49:44] 14 jobs queued: 0 already matched to your résumé, 14 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 480 now
+[23:49:44] Time for this run: 50 min in all (10367 of 1850 free Actions minutes used this month)
+[23:49:45] Accounts: ON (delgado@alumni.usc.edu)
+[23:49:45] → Assistant Project Manager @ april-housing (score 60)
+[23:49:47]     ✗ skipped: the listing's apply link needs a site account and the employer's own posting was not found
+[23:49:48]   match  55%  People Data Analyst @ braze — same role at this employer, checked before: posting closed: the employer's own feed no longer lists 
+[23:49:49]   ✗ Sales Trainee - Bronx, NY @ RedBull: pays too little: tops out near $60,486 a year (your floor is $72,800)
+[23:49:51]   match  50%  Recruiting and Onboarding Coordinator @ inspiraeducation — The candidate lacks dedicated full-cycle HR and recruiting experience required for this role.
+[23:49:51]   match  65%  Media Planner @ rpa — The candidate has strong analytical and Excel skills, but lacks the specific 2-3 years of media plan
+[23:49:51]   match  70%  Site Merchandising Coordinator (contract) @ aloyoga — The e-commerce background and operations experience align well with site merchandising execution.
+[23:49:51]   match  50%  High Volume Recruiter & Onboarding Specialist @ inspiraeducation — The candidate lacks dedicated full-cycle recruiting and onboarding coordination experience.
+[23:49:51]   match  75%  Inventory Specialist  @ vailclinicincdbavailhealthhospital — The candidate's supply chain and operations background fits well with this inventory specialist role
+[23:49:51] → Media Planner @ rpa (score 53, match 65%)
+[23:50:03]       step 1: 22 fields (9 required)
+[23:50:04]       (writer answered 'If hired, would you need RPA to act as the petitioner for a ' -> 'No, I will not need RPA to act as the petitioner f')
+[23:50:20]       email: the site asked for a security code after Submit; reading it from the application inbox
+[23:50:33]       mail: found 'Security code for your application to RPA'
+[23:50:38]     ✓ applied (0.8 min)
+[23:50:44] → Site Merchandising Coordinator (contract) @ aloyoga (score 55, match 70%)
+[23:50:53]       step 1: 15 fields (11 required)
+[23:50:53]       writer: groq-qwen: rate limited for 30s
+[23:51:18]       email: the site asked for a security code after Submit; reading it from the application inbox
+[23:51:22]       mail: found 'Security code for your application to  ALO'
+[23:51:27]     ✓ applied (0.7 min)
+[23:51:32] → Business Development Representative (BDR) @ secure-iq-services (score 16)
+[23:51:35]     ✗ skipped: the listing's apply link needs a site account and the employer's own posting was not found
+[23:51:35] → Team Leader, Operations (English) @ cnx (score 37)
+[23:51:36]     ✗ skipped: the listing's apply link needs a site account and the employer's own posting was not found
+[23:51:36] → Team Leader, Operations (Russian and English) @ cnx (score 37)
+[23:51:36]     ✗ skipped: the listing's apply link needs a site account and the employer's own posting was not found
+[23:51:36] → Inventory Specialist  @ vailclinicincdbavailhealthhospital (score 51, match 75%)
+[23:51:47]       step 1: 0 fields (0 required)
+[23:51:48]     ✗ blocked: not a real application form (0 fields, no résumé upload); page shows: :Explore our care network; :Subscribe
+[23:51:49]   match  78%  Analyst, Client Analytics @ includedhealth — Good match for data and analytics skills with SQL and Python, though asks for slightly more years of
+[23:51:55] → Analyst, Client Analytics @ includedhealth (score 21, match 78%)
+[23:52:00]       step 1: 18 fields (10 required)
+[23:52:13]     ✗ blocked: hCaptcha (a human check: the bot stops here) after submit
+[23:52:16] Résumé checks this run: 7 (4 passed) in 2 calls. Free writer allowance used today: groq 55k/195k tokens (+4k served from its cache, not counted); groq-20b 28k/195k tokens (+3k served from its cache, not counted); groq-qwen 17k/195k tokens; gemini-lite 40/480 requests (+20k served from its cache, not counted); gemini-flash 0/18 requests
+[23:52:16] Summary: 2 applied, 2 blocked, 6 skipped, 6 low_score, 503 filtered. Report: /home/runner/work/autoapply/autoapply/reports/2026-11-30.md
+[23:52:16]   by site  greenhouse: 2 applied, 1 blocked, 1 skipped
+[23:52:16]   by site  www.builtincolorado.com: 3 skipped
+[23:52:16]   by site  lever: 1 blocked
+[23:52:16]   by site  www.builtinla.com: 1 skipped
+[23:52:16]   by site  workable: 1 skipped
+[23:52:18] Summary emailed to delgado@alumni.usc.edu
