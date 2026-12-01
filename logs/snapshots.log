@@ -1,43 +1,3 @@
-=== 2026-11-25 08:45:06  skipped  Corporate Giving and In-Kind Coordinator @ FSAP and PETA
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4561230
-stage: page 4
-why: can't truthfully answer required: Personal or Work Reference? (required) *; Years Known (required) *; Years Known (required) *
-  text: Corporate Giving and In-Kind Coordinator
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-  text: References will not be contacted until later in the application process.
-  text: All references should be professionals whom you’ve known for at least one year.
-label: Name (required)
-  <input:text #references.name.0 {referencesName0} empty>
-label: Email Address (required)
-  <input:text #references.email.0 {referencesEmail0} empty>
-label: Phone Number (required)
-  <input:text #references.phone.0 {referencesPhone0} empty>
-label: Personal or Work Reference? (required)
-label: Years Known (required)
-label: Country United States
-label: Address Line 1
-label: Address Line 2(optional)
-label: City
-label: County
-label: State Select a state
-label: Zip Code
-  <input:text #references.name.1 {referencesName1} empty>
-  <input:text #references.email.1 {referencesEmail1} empty>
-  <input:text #references.phone.1 {referencesPhone1} empty>
-  <input:text #references.name.2 {referencesName2} empty>
-  <input:text #references.email.2 {referencesEmail2} empty>
-  <input:text #references.phone.2 {referencesPhone2} empty>
-  <input:text #references.name.3 {referencesName3} empty>
-  <input:text #references.email.3 {referencesEmail3} empty>
-  <input:text #references.phone.3 {referencesPhone3} empty>
-  [button] Previous Step
-  [button] Next Step {btnNext}
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
 === 2026-11-25 08:49:30  skipped  Junior IT Finance Analyst @ endurance
 url: https://endurance.wd103.myworkdayjobs.com/en-US/sompointernational/job/Purchase-New-York/Junior-IT-Finance-Analyst_R5035/apply
 stage: Application Questions
@@ -5624,5 +5584,56 @@ label: At MSK, we use an AI feature that helps compare the experience and skills
   [link]  {socialIcon}
   [link]  {socialIcon}
   [link] MSKCC Privacy Practices {privacyLink}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-01 13:39:29  skipped  Insomniac - Executive Assistant @ livenation
+url: https://livenation.wd503.myworkdayjobs.com/LNExternalSite/job/Calabasas-CA-USA/Insomniac---Executive-Assistant_JR-88780-1/apply/applyManually
+stage: Voluntary Disclosures
+why: can't truthfully answer required: By submitting my application, I certify that I have read and
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+  [button] English #languageSelectorButton {utilityMenuButton}
+  [button] Settings #settingsSelectorButton {utilityMenuButton}
+  [button] <email> {utilityMenuButton} opens-true
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Candidate Home {navigationItem-Candidate Home}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# Insomniac - Executive Assistant
+label: completed step 1 of 6
+label: My Information
+label: completed step 2 of 6
+label: My Experience
+label: completed step 3 of 6
+label: Application Questions 1 of 2
+label: completed step 4 of 6
+label: Application Questions 2 of 2
+{progressBarActiveStep} current step 5 of 6 Voluntary Disclosures
+label: current step 5 of 6
+label: Voluntary Disclosures
+label: step 6 of 6
+label: Review
+# Voluntary Disclosures
+{applyFlowVoluntaryDisclosuresPage}
+# Terms and Conditions
+# Hiring Practices Statements
+  text: Live Nation is an equal opportunity employer. It hires and promotes employees based on their experience, talent, and qualifications for the 
+  text: Live Nation affords equal employment opportunities to qualified individuals with a disability. For this reason, Live Nation will make reason
+  text: I certify that all of the information on this application and attachments is true, correct and complete. I have not withheld any information
+  text: I understand that any offer of employment by Live Nation is conditioned on successful completion of all employment requirements, including, 
+  text: I understand that this application is not a job offer or employment contract with Live Nation for any specific time period. I understand tha
+  text: If I am hired, I agree to comply with all of Live Nation’s employment policies and code of conduct, as they are amended from time to time, a
+  text: I acknowledge that the above statements will become a part of the terms and conditions of my employment if I am hired, and that they cannot 
+ {formField-acceptTermsAndAgreements}
+label: By submitting my application, I certify that I have read and agree to the above statements.*
+  <input:checkbox #termsAndConditions--acceptTermsAndAgreements required question-unanswered>
+  [button] Back {pageFooterBackButton}
+  [button] Save and Continue {pageFooterNextButton}
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
   text: © 2026 Workday, Inc. All rights reserved.
 
