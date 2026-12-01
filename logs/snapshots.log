@@ -1,192 +1,3 @@
-=== 2026-11-25 08:31:29  skipped  Maintenance Parts & CMMS Specialist [Full Time] @ Bread Alone Bakery
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4686457
-stage: page 7
-why: stuck on step 7; page says: ['Personal or Work Reference? (required)\n--\nReference Type is required', '--']; fields flagged: none; buttons: referencesName0:; referencesEmail0:; referencesPhone0:; public-site-reference:Country
-United States
-Address ; public-site-reference-country-wrapper:Country
-Unit
-  text: Maintenance Parts & CMMS Specialist [Full Time]
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-label: Name
-  <input:text #references.name.0 {referencesName0} filled>
-label: Email Address (required)
-  <input:text #references.email.0 {referencesEmail0} filled>
-label: Phone Number
-  <input:text #references.phone.0 {referencesPhone0} filled>
-label: Personal or Work Reference? (required)
-  text: Reference Type is required
-label: Years Known
-    (choice) --
-    (choice) 1 year
-    (choice) 2 years
-    (choice) 3 years
-    (choice) 4 years
-    (choice) 5 years
-    (choice) 6 years
-    (choice) 7 years
-    (choice) 8 years
-    (choice) 9 years
-    (choice) 10 years
-label: Country United States
-label: Address Line 1
-label: Address Line 2(optional)
-label: City
-label: County
-label: State CO
-label: Zip Code
-  [button] Previous Step
-  [button] Next Step {btnNext}
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
-=== 2026-11-25 08:36:45  skipped  Payroll & People Operations Generalist @ PARTNERSHIP PROJECT INC
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4614294
-stage: page 4
-why: stuck on step 4; page says: ['Upload Cover Letter (required)\nSelect Cover Letter\<file> and .doc files only, 10M', 'Upload Cover Letter (required)', 'Cover Letter is required']; fields flagged: none; buttons: :Remove; infoFirstName:; infoLastName:; infoMiddleName:; infoPreferredName:; infoEmail:; infoCellPhone:; infoPhone:; public-site-address:Country
-United States
-A
-  text: Payroll & People Operations Generalist
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-  text: <file>
-  [button] Remove
-label: First Name (required)
-  <input:text #info.firstName {infoFirstName} filled>
-label: Last Name (required)
-  <input:text #info.lastName {infoLastName} filled>
-label: Middle Name
-  <input:text #info.middleName {infoMiddleName} filled>
-label: Preferred First Name
-  <input:text #info.preferredName {infoPreferredName} filled>
-label: Email Address (required)
-  <input:text #info.email {infoEmail} filled>
-label: Mobile Number
-  <input:text #info.cellPhone {infoCellPhone} filled>
-  text: For international numbers, start with a + and then the country code (e.g., +57 for Colombia)
-label: Home Phone Number
-  <input:text #info.phone {infoPhone} filled>
-label: We may use SMS during the hiring process. Do you give us permission to text you? (required)
-  text: SMS Terms and Conditions and Privacy Policy
-label: Country United States
-label: Address Line 1
-label: Address Line 2(optional)
-label: City
-label: County
-label: State CO
-label: Zip Code
-label: Available to Start
-  <input:date #info.dateAvailableToStart filled>
-  [button] 
-  [button]  opens-dialog
-(dialog)
-label: Desired Salary Type
-label: Salary Range
-  <input:text #info.minimumDesiredSalary {infoMinimumDesiredSalary} filled>
-label: to
-  <input:text #info.maximumDesiredSalary {infoMaximumDesiredSalary} filled>
-label: How did you hear about us?(optional) Online Job Board Company Website Friend or Family Member Current Employee
-label: Referred by
-  <input:text #info.referredBy {infoReferredBy} filled>
-label: Skills
-  <input:text #info.skills empty>
-label: Have you worked with us before?
-label: Upload Cover Letter (required)
-  <input:file #btn-coverLetter no-file>
-  [button] Select Cover Letter {btn-coverLetter}
-  text: .pdf and .doc files only, 10MB file size limit
-label: Company Name (required)
-  <input:text #workHistory.companyName.0 {workHistoryCompanyName0} filled>
-label: Position (required)
-  <input:text #workHistory.position.0 {workHistoryPosition0} filled>
-label: Company Website
-  <input:text #workHistory.companyUrl.0 {workHistoryCompanyUrl0} filled>
-label: Company Phone Number (required)
-  <input:text #workHistory.companyPhone.0 {workHistoryCompanyPhone0} filled>
-label: Responsibilities (required)
-  <textarea:text #workHistory.responsibilities.0 filled>
-label: Start Date (required)
-  <input:text #txt-workHistory-startDate-0 {txt-workHistory-startDate-0} filled>
-  [button]  {workHistory.startDate.0.picker-button} opens-dialog
-(dialog)
-label: End Date (required)
-  <input:text #txt-workHistory-endDate-0 {txt-workHistory-endDate-0} filled>
-  [button]  {workHistory.endDate.0.picker-button} opens-dialog
-(dialog)
-label: Reason for Leaving (required)
-  <input:text #workHistory.reasonForLeaving.0 {workHistoryReasonForLeaving0} filled>
-  <input:checkbox #workHistory.currentlyWorkingHere.0 question-unanswered>
-label: Currently Working Here
-label: May We Contact for Reference? (required)
-label: Supervisor Name (required)
-  <input:text #workHistory.supervisorName.0 {workHistorySupervisorName0} filled>
-label: Supervisor Phone Number (required)
-  <input:text #workHistory.supervisorPhone.0 {workHistorySupervisorPhone0} filled>
-label: Supervisor Position (required)
-  <input:text #workHistory.supervisorPosition.0 {workHistorySupervisorPosition0} filled>
-  <input:text #workHistory.companyName.1 {workHistoryCompanyName1} filled>
-  <input:text #workHistory.position.1 {workHistoryPosition1} filled>
-  <input:text #workHistory.companyUrl.1 {workHistoryCompanyUrl1} filled>
-  <input:text #workHistory.companyPhone.1 {workHistoryCompanyPhone1} filled>
-  <textarea:text #workHistory.responsibilities.1 filled>
-  <input:text #txt-workHistory-startDate-1 {txt-workHistory-startDate-1} filled>
-  [button]  {workHistory.startDate.1.picker-button} opens-dialog
-(dialog)
-  <input:text #txt-workHistory-endDate-1 {txt-workHistory-endDate-1} filled>
-  [button]  {workHistory.endDate.1.picker-button} opens-dialog
-(dialog)
-  <input:text #workHistory.reasonForLeaving.1 {workHistoryReasonForLeaving1} filled>
-  <input:checkbox #workHistory.currentlyWorkingHere.1 question-unanswered>
-  <input:text #workHistory.supervisorName.1 {workHistorySupervisorName1} filled>
-  <input:text #workHistory.supervisorPhone.1 {workHistorySupervisorPhone1} filled>
-  <input:text #workHistory.supervisorPosition.1 {workHistorySupervisorPosition1} filled>
-  [button] Delete This Work History
-  <input:text #workHistory.companyName.2 {workHistoryCompanyName2} filled>
-  <input:text #workHistory.position.2 {workHistoryPosition2} filled>
-  <input:text #workHistory.companyUrl.2 {workHistoryCompanyUrl2} filled>
-  <input:text #workHistory.companyPhone.2 {workHistoryCompanyPhone2} filled>
-  <textarea:text #workHistory.responsibilities.2 filled>
-  <input:text #txt-workHistory-startDate-2 {txt-workHistory-startDate-2} filled>
-  [button]  {workHistory.startDate.2.picker-button} opens-dialog
-(dialog)
-  <input:text #txt-workHistory-endDate-2 {txt-workHistory-endDate-2} filled>
-  [button]  {workHistory.endDate.2.picker-button} opens-dialog
-(dialog)
-  <input:text #workHistory.reasonForLeaving.2 {workHistoryReasonForLeaving2} filled>
-  <input:checkbox #workHistory.currentlyWorkingHere.2 question-unanswered>
-  <input:text #workHistory.supervisorName.2 {workHistorySupervisorName2} filled>
-  <input:text #workHistory.supervisorPhone.2 {workHistorySupervisorPhone2} filled>
-  <input:text #workHistory.supervisorPosition.2 {workHistorySupervisorPosition2} filled>
-  [button] Delete This Work History
-  <input:text #workHistory.companyName.3 {workHistoryCompanyName3} filled>
-  <input:text #workHistory.position.3 {workHistoryPosition3} filled>
-  <input:text #workHistory.companyUrl.3 {workHistoryCompanyUrl3} filled>
-  <input:text #workHistory.companyPhone.3 {workHistoryCompanyPhone3} filled>
-  <textarea:text #workHistory.responsibilities.3 filled>
-  <input:text #txt-workHistory-startDate-3 {txt-workHistory-startDate-3} filled>
-  [button]  {workHistory.startDate.3.picker-button} opens-dialog
-(dialog)
-  <input:text #txt-workHistory-endDate-3 {txt-workHistory-endDate-3} filled>
-  [button]  {workHistory.endDate.3.picker-button} opens-dialog
-(dialog)
-  <input:text #workHistory.reasonForLeaving.3 {workHistoryReasonForLeaving3} filled>
-  <input:checkbox #workHistory.currentlyWorkingHere.3 question-unanswered>
-  <input:text #workHistory.supervisorName.3 {workHistorySupervisorName3} filled>
-  <input:text #workHistory.supervisorPhone.3 {workHistorySupervisorPhone3} filled>
-  <input:text #workHistory.supervisorPosition.3 {workHistorySupervisorPosition3} filled>
-  [button] Delete This Work History
-  [button] Add Work History {btnAddWorkHistory}
-label: Certifications & Awards Earned
-  <input:text #educationHistory.certificationsAndAwards empty>
-label: School Name (required)
-  <input:text #educationHistory.name.0 {educationHistoryName0} filled>
-label: Area of Study (required)
-  <input:text #educationHistory.a
-
 === 2026-11-25 08:37:28  skipped  Purchasing Technician, Hospital Dept. @ corrohealth
 url: https://corrohealth.wd1.myworkdayjobs.com/en-US/corro/job/US---Remote/Purchasing-Technician--Hospital-Dept_JR106752/apply
 stage: Application Questions
@@ -5648,4 +5459,82 @@ label: NO
   [button] Submitting… disabled
   text: Murray Company Mechanical Contractors does not discriminate on the basis of race, sex, color, religion, age, national origin, marital status
   [button] Cookie settings
+
+=== 2026-12-01 10:05:15  blocked  Fraud Data Strategy Analyst @ umb
+url: https://umb.wd1.myworkdayjobs.com/UMBExternal/job/Kansas-City-MO/Fraud-Data-Strategy-Analyst_R-9760/apply/applyManually
+stage: account
+why: account: still at Workday's sign-in after 5 tries; page shows: accessibilitySkipToMainContent:Skip to main content; header:UMB Careers
+Sign In
+Careers Ho; logoLink:; logo:; headerTitle:UMB Careers; navigationContainer:Sign In
+Careers Home
+Search fo; utilityButtonBar:Sign In; utilityButtonSignIn:Sign In; navigationItem-Careers Home:Careers Home; navigationItem-S
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+# UMB Careers
+  [button] Sign In {utilityButtonSignIn}
+  [button] Careers Home {navigationItem-Careers Home}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Introduce Yourself {navigationItem-Introduce Yourself}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# Fraud Data Strategy Analyst
+{progressBarActiveStep} current step 1 of 6 Create Account/Sign In
+label: current step 1 of 6
+label: Create Account/Sign In
+label: step 2 of 6
+label: My Information
+label: step 3 of 6
+label: My Experience
+label: step 4 of 6
+label: Application Questions
+label: step 5 of 6
+label: Voluntary Disclosures
+label: step 6 of 6
+label: Review
+{signInContent}
+# Sign In
+ {formField-email}
+label: Email Address*
+  <input:text #input-6 {email} required empty>
+ {formField-password}
+label: Password*
+  <input:password #input-7 {password} required>
+  [button]  {click_filter}
+  [button] Sign In {signInSubmitButton}
+  [button] Create Account {createAccountLink}
+  [button] Forgot your password? {forgotPasswordLink}
+label: Enter website. This input is for robots only, do not enter if you're human.
+  <input:text #e68438ff-84ed-44b9-8349-acfab6dd863e {beecatcher} empty>
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link] Privacy Policy {privacyLink}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-01 10:05:47  unconfirmed  Operations Analyst @ meow
+url: https://jobs.ashbyhq.com/meow/8595a838-6191-4415-a299-c77a7cd6fc15/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' application fields. Upload file Name Email Resume <file> Replace or drag and drop here LinkedIn profile URL Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Operations Analyst
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: LinkedIn profile URL
+  <input:text #62bc26b7-fdcb-43a1-97bf-85aa15c69a4e required filled>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
 
