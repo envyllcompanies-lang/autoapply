@@ -137,11 +137,15 @@ anything tied to another country (for example "Belize (Remote)") is dropped. Add
   section lists each one (link, résumé match), and once a day the ones still open. Apply yourself; when the employer's
   "we received your application" email arrives in the inbox, the bot marks the job applied. (Codes and links for
   *creating or signing in to an account*, and Greenhouse's emailed code, are handled by the bot's own sign-in code.)
+- **A human check that comes up after Submit** (Workable's Cloudflare check, Lever's hCaptcha) holds the application: the job
+  goes on your list with a note to look for the employer's confirmation email first (until 2026-12-02 Workable's were logged
+  as "submitted, not confirmed" and lost).
 - **Sites where every recent try ended at a human check** (Lever, Workable and BambooHR lately) get a few tries a day to see
   whether that has changed. Their other jobs are still match-checked, and the good matches go straight to your list
   without being opened. Every other site is tried in the order of what has actually been going through (Workday first).
-- Legal waivers (arbitration, jury or class-action waivers, time limits on claims) are never agreed to for you: such a job
-  goes on your list as "your call". Also never: "I did not use AI" certifications, qualification statements it can't back up. It also skips postings that say they
+- Consent boxes ('I have read and agree to the terms', 'I certify the above statements', e-signatures) are ticked, also when
+  the terms they point to include arbitration (your answer, 2026-12-02; each such one is noted in the run log). A separate
+  arbitration agreement to sign on its own still goes on your list as "your call". Also never: "I did not use AI" certifications, qualification statements it can't back up. It also skips postings that say they
   don't want AI-assisted applications, and answers truthfully if a form asks whether AI was used.
 - It never logs into your personal LinkedIn.
 
@@ -163,6 +167,8 @@ If you change how often it runs, edit the `cron:` line in `.github/workflows/aut
 | `ACCOUNT_PASSWORD` | the one password used for every account the bot creates. **Workday requires 8+ characters with an uppercase letter, a lowercase letter, a number and a special character**; a weaker one makes every Workday application fail at the account step | for sites that need an account |
 | `IMAP_USER`, `IMAP_PASS` | `delgado@alumni.usc.edu` and a Google **app password** for it (myaccount.google.com/apppasswords); used to confirm new accounts, confirm submits and send the summary emails. The log's first lines say `mail: logged in … OK` or `MAIL OFF` with the reason | for accounts and emails |
 | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `JOOBLE_API_KEY` | free job-board keys | optional |
+| `DATE_OF_BIRTH` | for forms that ask it (MM/DD/YYYY); kept out of the public repository | optional |
+| `EEO_RACE` | your race / ethnicity answers in order of preference, separated by `;` (the first that a form lists is chosen; a choice that contradicts one of them never is; with none listed, 'decline to answer'); kept out of the public repository and its logs | optional |
 
 ## Tuning (`config.yaml`)
 - More applications: the limit is the number of résumé checks the free writer allows per day (see "The free writer"), then
@@ -199,7 +205,10 @@ screenshots) to `probe/out/<id>/` on that branch. Live runs on `main` are not af
 ## The free writer (essays, cover letters and the match check)
 Only providers with a key are used (the log's first lines list them). With just `GROQ_API_KEY`: Groq `gpt-oss-120b` →
 `gpt-oss-20b` → `qwen3.8-27b`, each with its own free daily allowance; a model whose daily limit is used up is set aside until it resets,
-and per-minute limits are waited out. Ollama is only for running on your own Mac.
+and per-minute limits are waited out. GitHub's own free AI models (`github-mini`, `github-big`) sign in with the run's own
+GitHub access (no key, no account) and write answers and cover letters when the others are out for the day. Ollama is only
+for running on your own Mac. A form that requires a cover letter none of them could write waits in the queue for the next
+try instead of being dropped.
 Only résumé-style facts are sent (never your address, phone or EEO answers).
 
 Two things use the free allowance: the résumé-match check of every candidate, and the answers on each application
@@ -220,6 +229,16 @@ thrown away: it stays queued and is tried again when there is allowance.
 
 To improve `about_me.md` and `voice.md`, paste this into ChatGPT and read the result carefully (the writer treats it as true):
 > Based on everything you know about me and our past conversations, write two things. (1) ABOUT ME: a plain-text background file, about 900 words, of true things that help write job applications: education, jobs and projects with concrete numbers, tools I use, how I like to work, my values, and real stories where I solved a problem, failed, resolved a conflict or led people, plus what I'm looking for next. Only include things I've actually told you; mark anything uncertain with (unsure). Leave out health, immigration, family and dating details. (2) MY VOICE: analyze how I write in my messages and describe my style in about 150 words: sentence length, tone, words I lean on or avoid, quirks. Don't flatter me.
+
+## Interview scheduling (`autoapply/interviews.py`)
+When an employer's email invites you to an interview, the bot books the earliest open time inside your interview hours
+through the email's scheduling link (Calendly, cal.com, Google appointment pages, YouCanBookMe and similar), with your name,
+email and phone, and counts it only when the page confirms it. An email that asks for your availability and has no link
+gets a short reply from your inbox with three open stretches of your hours. Anything it can't finish (a link it can't
+read, a no-reply sender, a booking form with questions it has no answer for) is handed to you. An invitation you already
+answered (your Sent folder) or that already has a confirmation or calendar invitation is left alone. Everything it did is
+at the top of your summary email. Your hours, days, notice, buffer and the two switches are under `interviews:` in
+`settings.yaml`.
 
 ## Statuses
 `applied` confirmed · `unconfirmed` submitted but no confirmation seen (check the inbox, not retried) · `blocked` stopped by the site

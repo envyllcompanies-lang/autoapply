@@ -1,0 +1,475 @@
+"""Interview scheduling (2026-12-02, your request): when an employer's email invites you to an interview, the bot
+
+  * books a time through the email's scheduling link (Calendly, cal.com, Google appointment pages, YouCanBookMe and
+    similar booking pages): the earliest open time inside your availability (interviews: in settings.yaml), with your
+    name, email and phone, and only after the page confirms the booking is it counted as booked;
+  * answers an email that asks for your availability (and has no booking link) with a few open times, as a reply in the
+    same thread from your application inbox, signed with your name and phone;
+  * leaves everything else to you: a link it could not finish, a sender that does not take replies (no-reply), an email
+    you already answered yourself (your Sent folder is checked first).
+
+Each invitation is handled once (remembered by its email's id). Every booking, reply and hand-back goes to the top of
+your summary email. Times you booked are kept so two interviews never land on top of each other (buffer_minutes), and a
+day never gets more than max_per_day. The public log says only what kind of thing was done, never the employer's words.
+"""
+from __future__ import annotations
+
+import re
+import time
+from datetime import datetime, timedelta, date
+from email.utils import parseaddr, make_msgid
+
+DEFAULTS = {"enabled": True, "book_links": True, "reply_with_times": True, "timezone": "America/Denver",
+            "days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "hours": "09:00-17:00", "min_notice_hours": 24,
+            "max_days_ahead": 10, "max_per_day": 2, "buffer_minutes": 30, "length_minutes": 30}
+
+# (the history file is public: only a fingerprint of the email, what was done and, for a booking, its start time are kept;
+# the employer's words, links and your reply stay in your inbox and your summary email)
+SCHEMA = """CREATE TABLE IF NOT EXISTS interviews (msg_id TEXT PRIMARY KEY, job_key TEXT, action TEXT, starts TEXT, at TEXT)"""
+
+# booking pages the bot knows how to read; the first link of these in an invitation is the one used
+BOOK_LINK = re.compile(r"https?://(?:www\.)?(?:calendly\.com/[\w./%-]+|cal\.com/[\w./%-]+|app\.cal\.com/[\w./%-]+|[\w-]+\.youcanbook\.me[\w./%-]*|"
+                       r"calendar\.app\.google/[\w-]+|calendar\.google\.com/calendar/(?:u/\d+/)?appointments/[\w./?=%-]+|"
+                       r"outlook\.office(?:365)?\.com/(?:book|bookwithme|owa/calendar)/[\w./@%?=&-]+|"
+                       r"(?:app\.)?goodtime\.io/[\w./?=&%-]+|schedule\.gem\.com/[\w./?=&%-]+|app\.modernloop\.io/[\w./?=&%-]+|"
+                       r"(?:app\.)?greenhouse\.io/[\w./-]*(?:schedul|availability)[\w./?=&%-]*|"
+                       r"jobs\.ashbyhq\.com/[\w./-]*schedul[\w./?=&%-]*|hire\.lever\.co/[\w./-]*schedul[\w./?=&%-]*)", re.I)
+MEETING_LINK = re.compile(r"https?://[\w.-]*(?:zoom\.us/j|teams\.microsoft\.com/l/meetup|meet\.google\.com)/[\w./?=&%-]+", re.I)
+ASKS_TIMES = re.compile(r"your availability|availability (for|to|this|next|over)|times? (that )?(work|works) (best |well )?for you|"
+                        r"when (are|would) you (be )?(available|free)|what (times?|days?) (work|are good|would work)|"
+                        r"(share|send|provide|let (me|us) know) (a few|some|your|two or three|2-3|2 or 3) (times?|availability|windows?|slots?|days?)|"
+                        r"(are|would) you (be )?(available|free) (on|this|next|tomorrow|monday|tuesday|wednesday|thursday|friday)", re.I)
+NO_REPLY = re.compile(r"no-?reply|do-?not-?reply|donotreply|notifications?@|mailer|bounce", re.I)
+DONE_RX = re.compile(r"you are scheduled|you're scheduled|is scheduled|has been scheduled|(booking|meeting|appointment|interview|event) "
+                     r"(is )?(confirmed|booked|scheduled)|confirmed|booked!?|you('re| are) (all )?set|added to (your|the) calendar|"
+                     r"invitation (has been )?sent|see you (then|soon)", re.I)
+
+
+def settings(cfg: dict) -> dict:
+    out = dict(DEFAULTS)
+    out.update((cfg.get("interviews") or {}))
+    return out
+
+
+def ensure(db):
+    db.conn.executescript(SCHEMA)
+    db.conn.commit()
+
+
+# ------------------------------------------------------------------------------------------------------- your calendar
+def _tz(s: dict):
+    from zoneinfo import ZoneInfo
+    return ZoneInfo(str(s.get("timezone") or "America/Denver"))
+
+
+def _hours(s: dict) -> tuple[int, int]:
+    m = re.match(r"\s*(\d{1,2})(?::(\d\d))?\s*-\s*(\d{1,2})(?::(\d\d))?", str(s.get("hours") or "09:00-17:00"))
+    if not m:
+        return 9 * 60, 17 * 60
+    return int(m.group(1)) * 60 + int(m.group(2) or 0), int(m.group(3)) * 60 + int(m.group(4) or 0)
+
+
+def booked_times(db) -> list[datetime]:
+    out = []
+    for (st,) in db.conn.execute("SELECT starts FROM interviews WHERE action='booked' AND starts != ''"):
+        try:
+            out.append(datetime.fromisoformat(st))
+        except ValueError:
+            pass
+    return out
+
+
+def fits(start: datetime, s: dict, booked: list[datetime], now: datetime | None = None) -> bool:
+    """Is this start time (timezone-aware) inside your availability, far enough ahead, and clear of your other interviews?"""
+    tz = _tz(s)
+    now = now or datetime.now(tz)
+    t = start.astimezone(tz)
+    if t < now + timedelta(hours=float(s.get("min_notice_hours", 24))) or t > now + timedelta(days=int(s.get("max_days_ahead", 10)) + 1):
+        return False
+    if t.strftime("%a") not in [str(d)[:3].title() for d in s.get("days") or DEFAULTS["days"]]:
+        return False
+    lo, hi = _hours(s)
+    mins = t.hour * 60 + t.minute
+    length = int(s.get("length_minutes", 30))
+    if mins < lo or mins + length > hi:
+        return False
+    buf = timedelta(minutes=int(s.get("buffer_minutes", 30)) + length)
+    same_day = [b for b in booked if b.astimezone(tz).date() == t.date()]
+    if len(same_day) >= int(s.get("max_per_day", 2)):
+        return False
+    return not any(abs(b - start) < buf for b in booked)
+
+
+def open_windows(s: dict, booked: list[datetime], n: int = 3, now: datetime | None = None) -> list[str]:
+    """A few open stretches of your availability on the next working days, written for an email:
+    'Tuesday, Dec 9: 9:00 AM - 5:00 PM MT'."""
+    tz = _tz(s)
+    now = now or datetime.now(tz)
+    lo, hi = _hours(s)
+    days = [str(d)[:3].title() for d in s.get("days") or DEFAULTS["days"]]
+    abbr = now.strftime("%Z") or ""
+    abbr = {"MST": "MT", "MDT": "MT", "PST": "PT", "PDT": "PT", "EST": "ET", "EDT": "ET", "CST": "CT", "CDT": "CT"}.get(abbr, abbr)
+    out = []
+    d = (now + timedelta(hours=float(s.get("min_notice_hours", 24)))).date()
+    for _ in range(int(s.get("max_days_ahead", 10)) + 7):
+        if len(out) >= n:
+            break
+        if d.strftime("%a") in days:
+            taken = sorted(b.astimezone(tz) for b in booked if b.astimezone(tz).date() == d)
+            if len(taken) < int(s.get("max_per_day", 2)):
+                start = datetime(d.year, d.month, d.day, lo // 60, lo % 60, tzinfo=tz)
+                if d == (now + timedelta(hours=float(s.get("min_notice_hours", 24)))).date():
+                    earliest = now + timedelta(hours=float(s.get("min_notice_hours", 24)))
+                    if earliest > start:
+                        start = (earliest + timedelta(minutes=59)).replace(minute=0, second=0, microsecond=0)
+                end = datetime(d.year, d.month, d.day, hi // 60, hi % 60, tzinfo=tz)
+                if not taken and end - start >= timedelta(minutes=60):
+                    out.append(f"{start.strftime('%A, %b')} {start.day}: {_clock(start)} - {_clock(end)} {abbr}".strip())
+                elif taken and end - start >= timedelta(minutes=60):
+                    # around the interview already booked that day
+                    buf = timedelta(minutes=int(s.get("buffer_minutes", 30)) + int(s.get("length_minutes", 30)))
+                    first = taken[0]
+                    if first - buf - start >= timedelta(minutes=60):
+                        out.append(f"{start.strftime('%A, %b')} {start.day}: {_clock(start)} - {_clock(first - buf)} {abbr}".strip())
+                    elif end - (taken[-1] + buf) >= timedelta(minutes=60):
+                        out.append(f"{start.strftime('%A, %b')} {start.day}: {_clock(taken[-1] + buf)} - {_clock(end)} {abbr}".strip())
+        d += timedelta(days=1)
+    return out
+
+
+def _clock(t: datetime) -> str:
+    return t.strftime("%I:%M %p").lstrip("0")
+
+
+# ---------------------------------------------------------------------------------------------------- reading invites
+def links(m: dict) -> tuple[str | None, str | None]:
+    """(booking link, meeting link) in an email: a page to pick a time on, or an interview that is already set."""
+    body = m.get("body") or ""
+    hrefs = re.findall(r"href=[\"']([^\"']+)[\"']", body, re.I) + re.findall(r"https?://[^\s<>\"')\]]+", body)
+    hrefs = [h.replace("&amp;", "&") for h in hrefs]
+    book = next((h for h in hrefs if BOOK_LINK.match(h)), None)
+    meet = next((h for h in hrefs if MEETING_LINK.match(h)), None)
+    return book, meet
+
+
+def reply_text(s: dict, facts: dict, role: str, company: str, windows: list[str], greeting: str = "") -> str:
+    name = str(facts.get("full_name") or "").strip()
+    phone = str(facts.get("phone") or "").strip()
+    hello = f"Hi {greeting}," if greeting else "Hello,"
+    lines = [hello, "",
+             f"Thank you for reaching out. I'd be glad to interview for the {role} role" + (f" at {company}" if company else "") + ".",
+             "", "Here are some times that work for me:", ""] + [f"- {w}" for w in windows] + \
+            ["", "If none of these work, I'm happy to find another time that suits you." +
+             (f" You can also reach me at {phone}." if phone else ""), "", "Best regards,", name]
+    return "\n".join(lines).strip() + "\n"
+
+
+def _first_name(frm: str) -> str:
+    disp = parseaddr(frm or "")[0].strip().strip('"')
+    if not disp or re.search(r"recruit|talent|careers?|hiring|team|hr\b|people|jobs?|noreply|no-reply|notifications?", disp, re.I):
+        return ""
+    first = re.split(r"[\s,]+", disp)[0]
+    return first if re.fullmatch(r"[A-Za-z][A-Za-z'-]{1,20}", first) else ""
+
+
+# ------------------------------------------------------------------------------------------------------ booking pages
+_SLOT_RX = re.compile(r"^\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\s*$", re.I)
+
+
+def _slot_time(text: str, day: date, tz) -> datetime | None:
+    m = _SLOT_RX.match(text or "")
+    if not m:
+        return None
+    h, mi, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3).lower()
+    if h == 12:
+        h = 0
+    if ap == "p":
+        h += 12
+    try:
+        return datetime(day.year, day.month, day.day, h, mi, tzinfo=tz)
+    except ValueError:
+        return None
+
+
+_DAY_LABEL = re.compile(r"(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2})(?:,?\s+(\d{4}))?", re.I)
+
+
+def _label_day(label: str, today: date) -> date | None:
+    m = _DAY_LABEL.search(label or "")
+    if not m:
+        return None
+    month = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
+             "december"].index(m.group(1).lower()) + 1
+    year = int(m.group(3)) if m.group(3) else (today.year + (1 if month < today.month else 0))
+    try:
+        return date(year, month, int(m.group(2)))
+    except ValueError:
+        return None
+
+
+def book(page, url: str, s: dict, facts: dict, booked: list[datetime], log=print) -> tuple[datetime | None, str]:
+    """Book the earliest open time inside your availability on a booking page. Returns (start, '') when the page confirms
+    it, else (None, why). The browser runs in your time zone, so the page shows times in it (Calendly, cal.com, Google
+    and YouCanBookMe show the visitor's local time)."""
+    tz = _tz(s)
+    today = datetime.now(tz).date()
+    page.goto(url, wait_until="domcontentloaded", timeout=45000)
+    page.wait_for_timeout(3500)
+    body = page.inner_text("body")[:4000]
+    if re.search(r"captcha|verify you are human|are you a robot", body, re.I):
+        return None, "the booking page asks for a human check"
+    if re.search(r"no (times|availability|slots)|not available|no longer available|page not found|404", body[:600], re.I):
+        return None, "the booking page shows no open times"
+    # 1) a day to pick (Calendly / cal.com / Google: buttons labelled with the date), then the times of that day
+    days = page.locator("button[aria-label], [role=button][aria-label], [data-date], td[aria-label] button").filter(visible=True)
+    tried = 0
+    for i in range(min(days.count(), 60)):
+        el = days.nth(i)
+        lab = (el.get_attribute("aria-label") or el.get_attribute("data-date") or el.inner_text() or "")
+        if re.search(r"unavailable|no times|disabled", lab, re.I) or el.is_disabled():
+            continue
+        d = _label_day(lab, today)
+        if d is None:
+            m = re.match(r"(\d{4})-(\d{2})-(\d{2})", lab)
+            d = date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+        if d is None or d < today:
+            continue
+        if d.strftime("%a") not in [str(x)[:3].title() for x in s.get("days") or DEFAULTS["days"]]:
+            continue
+        tried += 1
+        if tried > 12:
+            break
+        try:
+            el.click(timeout=4000)
+            page.wait_for_timeout(1800)
+        except Exception:
+            continue
+        got = _pick_time(page, d, tz, s, booked, log)
+        if got:
+            return _finish_form(page, got, facts, log)
+    # 2) a page that lists every time at once (YouCanBookMe, some Google pages): buttons whose text is a time, under a date
+    got = _pick_time(page, None, tz, s, booked, log)
+    if got:
+        return _finish_form(page, got, facts, log)
+    return None, "no open time on the booking page fits your availability"
+
+
+def _pick_time(page, day: date | None, tz, s: dict, booked: list, log):
+    slots = page.locator("button, [role=button], a, li[role=option]").filter(has_text=re.compile(r"^\s*\d{1,2}(:\d{2})?\s*[ap]\.?\s*m\.?\s*$", re.I)).filter(visible=True)
+    for i in range(min(slots.count(), 80)):
+        el = slots.nth(i)
+        txt = (el.inner_text() or "").strip()
+        d = day
+        if d is None:
+            try:
+                ctx = el.evaluate("e => { let p = e; for (let k = 0; k < 6 && p; k++) { p = p.parentElement; "
+                                  "const t = (p && (p.getAttribute('aria-label') || p.getAttribute('data-date') || "
+                                  "(p.previousElementSibling && p.previousElementSibling.innerText))) || ''; if (t) return t; } return ''; }")
+            except Exception:
+                ctx = ""
+            d = _label_day(ctx or "", datetime.now(tz).date())
+            if d is None:
+                continue
+        start = _slot_time(txt, d, tz)
+        if start and fits(start, s, booked):
+            try:
+                el.click(timeout=4000)
+                page.wait_for_timeout(1500)
+                nxt = page.get_by_role("button", name=re.compile(r"^\s*(next|confirm|continue|select)\b", re.I)).filter(visible=True)
+                if nxt.count():
+                    nxt.first.click(timeout=4000)
+                    page.wait_for_timeout(2000)
+                return start
+            except Exception:
+                continue
+    return None
+
+
+def _finish_form(page, start: datetime, facts: dict, log) -> tuple[datetime | None, str]:
+    full = str(facts.get("full_name") or "").strip()
+    first, last = (full.split()[0], " ".join(full.split()[1:])) if full else ("", "")
+    vals = [(r"full.?name|^name$|your name", full), (r"first.?name|given", first), (r"last.?name|surname|family", last),
+            (r"e-?mail", str(facts.get("email") or __import__("os").environ.get("IMAP_USER", ""))),
+            (r"phone|mobile|cell|sms", str(facts.get("phone") or ""))]
+    for inp in page.locator("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea").filter(visible=True).all()[:20]:
+        try:
+            key = " ".join(filter(None, [inp.get_attribute("name"), inp.get_attribute("id"), inp.get_attribute("placeholder"),
+                                         inp.get_attribute("aria-label"), inp.get_attribute("autocomplete")])).lower()
+            if inp.input_value().strip():
+                continue
+            val = next((v for rx, v in vals if re.search(rx, key) and v), None)
+            if val:
+                inp.fill(val, timeout=3000)
+            elif inp.evaluate("e => e.required || e.getAttribute('aria-required') === 'true'"):
+                return None, "the booking form asks something the bot has no answer for"
+        except Exception:
+            continue
+    btn = page.get_by_role("button", name=re.compile(r"schedule|confirm|book|submit|reserve", re.I)).filter(visible=True)
+    if not btn.count():
+        return None, "no button to confirm the booking"
+    btn.last.click(timeout=5000)
+    for _ in range(12):
+        page.wait_for_timeout(1000)
+        if DONE_RX.search(page.inner_text("body")[:3000]):
+            return start, ""
+    return None, "the booking page did not confirm the booking"
+
+
+# --------------------------------------------------------------------------------------------------------- the pipeline
+def run(cfg: dict, db, company_name, log=print, notes: list | None = None, dry_run: bool = False, search=None, send=None,
+        browser_page=None, now: float | None = None) -> dict:
+    """Handle new interview invitations: book through a link, or reply with open times. Returns {action: count}."""
+    from . import mailbox, outcomes
+    s = settings(cfg)
+    if not s.get("enabled") or not mailbox.configured():
+        return {}
+    ensure(db)
+    now = now or time.time()
+    try:                      # the inbox is read for this at most every 30 minutes
+        if search is None and now - float(db.meta_get("interviews_scanned_at", "0") or 0) < 30 * 60:
+            return {}
+    except ValueError:
+        pass
+    db.meta_set("interviews_scanned_at", str(now))
+    since = now - 14 * 86400
+    if db.once("interviews-start"):
+        db.meta_set("interviews_since", str(now - 3 * 86400))     # the first run looks back three days, not two weeks
+    try:
+        since = max(since, float(db.meta_get("interviews_since", "0") or 0))
+    except ValueError:
+        pass
+    rows = db.conn.execute(
+        "SELECT key, company, title, status, outcome FROM jobs WHERE status IN ('applied','unconfirmed','manual') "
+        "AND outcome='interview'").fetchall()
+    if not rows:
+        return {}
+    try:
+        msgs = (search or mailbox.search)(since, outcomes.GMAIL_QUERY, ("INBOX",))
+    except Exception as e:
+        log(f"  interviews: the inbox could not be read ({str(e)[:80]})")
+        return {}
+    done_ids = {r[0] for r in db.conn.execute("SELECT msg_id FROM interviews")}
+    by_co: dict = {}
+    for r in rows:
+        by_co.setdefault(company_name(r), []).append(r)
+    facts = cfg.get("facts") or {}
+    booked = booked_times(db)
+    tally: dict = {}
+    sent_cache: list | None = None
+    for m in sorted(msgs, key=lambda x: x["ts"]):
+        import hashlib
+        mid = hashlib.sha1((m.get("message_id") or f"{m.get('from')}|{m.get('subject')}|{int(m['ts'])}").encode()).hexdigest()[:20]
+        if mid in done_ids or outcomes.classify(m.get("subject", ""), m.get("body", "")) != "interview":
+            continue
+        cands = [r for name, rs in by_co.items() if name and mailbox.names_employer(name, m) for r in rs]
+        if not cands:
+            continue
+        r = cands[-1]
+        company, role = company_name(r), r["title"]
+        book_url, meet = links(m)
+        action, starts, detail = "", "", ""
+        later = [x for x in msgs if x["ts"] > m["ts"] and re.search(r"\b(invitation|confirmed|scheduled|booked|accepted|rescheduled)\b",
+                                                                     x.get("subject") or "", re.I)
+                 and (mailbox.names_employer(company, x) or re.search(r"calendly|goodtime|calendar|cal\.com|youcanbook", x.get("from") or "", re.I))]
+        if later:
+            action, detail = "set", "a confirmation or calendar invitation came after it: the time looks set already"
+        elif meet and not book_url:
+            action, detail = "set", "the email already has a meeting link: the time is set (check the email for it)"
+        elif book_url and s.get("book_links"):
+            if dry_run:
+                action, detail = "would_book", book_url
+            else:
+                page = browser_page() if browser_page else None
+                try:
+                    if page is None:
+                        start, why = _book_in_own_browser(book_url, s, facts, booked, log)
+                    else:
+                        start, why = book(page, book_url, s, facts, booked, log)
+                except Exception as e:
+                    start, why = None, f"the booking page failed ({str(e).splitlines()[0][:80]})"
+                if start:
+                    action, starts = "booked", start.isoformat(timespec="minutes")
+                    booked.append(start)
+                else:
+                    action, detail = "needs_you", f"{why}: {book_url}"
+        elif s.get("reply_with_times") and ASKS_TIMES.search(outcomes.plain(m.get("body", ""))[:4000] + " " + (m.get("subject") or "")):
+            frm = m.get("from") or ""
+            if NO_REPLY.search(parseaddr(frm)[1]):
+                action, detail = "needs_you", "they asked for your availability from an address that takes no replies"
+            else:
+                if sent_cache is None:
+                    try:
+                        sent_cache = mailbox.search(since, "", ("[Gmail]/Sent Mail",), max_n=200)
+                    except Exception:
+                        sent_cache = []
+                subj = re.sub(r"^\s*(re|fwd?):\s*", "", m.get("subject") or "", flags=re.I).lower()
+                already = any(x["ts"] > m["ts"] and ((x.get("in_reply_to") or "") == m.get("message_id")
+                                                    or (subj and subj in (x.get("subject") or "").lower())) for x in sent_cache)
+                if already:
+                    action, detail = "answered", "you already replied"
+                else:
+                    wins = open_windows(s, booked)
+                    text = reply_text(s, facts, role, company, wins, _first_name(frm))
+                    if dry_run:
+                        action, detail = "would_reply", text
+                    else:
+                        try:
+                            (send or _send)(cfg, frm, m.get("subject") or "", text, m.get("message_id") or "")
+                            action, detail = "replied", "; ".join(wins)
+                        except Exception as e:
+                            action, detail = "needs_you", f"the reply could not be sent ({str(e)[:80]})"
+        else:
+            action, detail = "needs_you", "the invitation needs your answer"
+        db.conn.execute("INSERT OR REPLACE INTO interviews (msg_id, job_key, action, starts, at) VALUES (?,?,?,?,?)",
+                        (mid, r["key"], action, starts, datetime.now().isoformat(timespec="seconds")))
+        db.conn.commit()
+        done_ids.add(mid)
+        tally[action] = tally.get(action, 0) + 1
+        if notes is not None:
+            if action == "booked":
+                t = datetime.fromisoformat(starts).astimezone(_tz(s))
+                notes.insert(0, f"INTERVIEW BOOKED: {t.strftime('%A, %b')} {t.day} at {_clock(t)} ({s.get('timezone')}) — {role} @ {company}. "
+                                f"Their confirmation email has the details; reschedule from it if the time does not work.")
+            elif action == "replied":
+                notes.insert(0, f"INTERVIEW: replied to {company} with your open times ({detail[:140]}) — {role}. Watch for their answer.")
+            elif action == "needs_you":
+                notes.insert(0, f"INTERVIEW: {role} @ {company} — {detail[:200]}")
+            elif action == "set":
+                notes.insert(0, f"INTERVIEW: {role} @ {company} — {detail}")
+    if tally:
+        log("Interviews: " + ", ".join(f"{n} {k.replace('_', ' ')}" for k, n in tally.items()) + " (details in your email)")
+    return tally
+
+
+def _book_in_own_browser(url: str, s: dict, facts: dict, booked: list, log):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        try:
+            ctx = b.new_context(timezone_id=str(s.get("timezone") or "America/Denver"), locale="en-US")
+            return book(ctx.new_page(), url, s, facts, booked, log)
+        finally:
+            b.close()
+
+
+def _send(cfg: dict, to: str, subject: str, text: str, reply_to_id: str = ""):
+    import os
+    import smtplib
+    import ssl
+    from email.message import EmailMessage
+    from email.utils import formatdate
+    user, pw = os.environ["IMAP_USER"], os.environ["IMAP_PASS"]
+    f = cfg.get("facts") or {}
+    msg = EmailMessage()
+    msg["From"] = f"{f.get('full_name', '')} <{user}>" if f.get("full_name") else user
+    msg["To"] = to
+    msg["Subject"] = subject if subject.lower().startswith("re:") else f"Re: {subject}"
+    msg["Date"] = formatdate(localtime=False)
+    msg["Message-ID"] = make_msgid()
+    if reply_to_id:
+        msg["In-Reply-To"] = reply_to_id
+        msg["References"] = reply_to_id
+    msg.set_content(text)
+    with smtplib.SMTP_SSL(os.environ.get("SMTP_HOST", "smtp.gmail.com"), 465, context=ssl.create_default_context(), timeout=30) as smtp:
+        smtp.login(user, pw)
+        smtp.send_message(msg)

@@ -27,8 +27,9 @@ NA_RX = re.compile(
     r"(employee|staff) (id|number)|badge|referral|referred|other (name|names|language)|maiden|previous (name|address)|"
     r"linkedin|portfolio|(company|employer) (address|phone|website)|department|if (yes|applicable|other)|"
     r"professional licen[sc]e|certification number|license number", re.I)
-DECLINE = re.compile(r"decline|prefer not|prefer to not|do not wish|don'?t wish|do not want|don'?t want|"
-                     r"not to (say|answer|disclose|self)|choose not|rather not", re.I)
+DECLINE = re.compile(r"decline|prefer not|prefer to not|do not wish|don'?t wish|do not want|don'?t want|wish not to|"
+                     r"not to (say|answer|disclose|self|declare|identify)|choose not|rather not|"
+                     r"^\W*not (specified|declared|disclosed|indicated)\b|^\W*no answer\b|i do not choose", re.I)
 CONSENT = re.compile(r"agree|acknowledge|consent|certify|confirm|accept|privacy|terms|policy|true and (correct|accurate)|\bunderstand\b|\battest\b|\baffirm\b|\bdeclare\b", re.I)
 OPTIONAL_CHECK = re.compile(r"marketing|newsletter|updates|receive|sms|text message|future (roles|opportunities)|talent (pool|community)", re.I)
 # a pay question asked by the hour ('desired hourly rate', 'minimum acceptable hourly wage', '$ per hour')
@@ -349,6 +350,57 @@ def _benign(low: str) -> str:
 RACE_KEYS = (r"hispanic|latin[oax]", r"american indian|alaska", r"black|african", r"hawaiian|pacific islander", r"\basian\b",
              r"\bwhite\b|caucasian", r"two or more|multi.?racial")
 NOT_HISPANIC = re.compile(r"\(?\b(?:not|non)[- ](?:hispanic|latin[oax]+)(?: or (?:hispanic|latin[oax]+))?\)?")
+
+
+def race_prefs(val) -> list[str]:
+    """The race / ethnicity answers as RACE_KEYS patterns, in their order: 'A; B' means A where a form lists it, else B.
+    Empty when nothing is set or the answer is to decline."""
+    s = str(val or "")
+    if not s.strip() or DECLINE.search(s):
+        return []
+    out = []
+    for part in re.split(r";|\||/|,|\bthen\b|\belse\b|\bor if\b|\bif not\b|\botherwise\b", s, flags=re.I):
+        part = NOT_HISPANIC.sub(" ", part.lower())
+        for rx in RACE_KEYS:
+            if re.search(rx, part) and rx not in out:
+                out.append(rx)
+    return out
+
+
+def race_choice(prefs: list[str], opts: list[str], multi: bool = False) -> list[str]:
+    """The listed choices that state the answers: a choice naming all of them, else the first answer that is listed, else
+    the next. A choice that contradicts an answer is never taken (one marked 'Not Hispanic or Latino' when the answers
+    include Hispanic or Latino). With a 'check all that apply' list, every listed answer."""
+    if not prefs:
+        return []
+    hisp = RACE_KEYS[0] in prefs
+
+    def says(o, rx):
+        low = str(o).lower()
+        if rx == RACE_KEYS[0]:
+            return bool(re.search(rx, NOT_HISPANIC.sub(" ", low)))
+        return bool(re.search(rx, low))
+
+    def fits(o):
+        low = str(o).lower()
+        if hisp and NOT_HISPANIC.search(low):
+            return False                       # '... (Not Hispanic or Latino)' contradicts an answer
+        if DECLINE.search(low) or re.search(r"not (specified|listed|indicated)", low):
+            return False
+        named = [rx for rx in RACE_KEYS if says(o, rx)]
+        return bool(named) and all(rx in prefs for rx in named)
+    ok = [o for o in opts if fits(o)]
+    both = [o for o in ok if sum(1 for rx in prefs if says(o, rx)) >= 2]
+    if multi:
+        got = both or [o for o in ok if any(says(o, rx) for rx in prefs)]
+        return got
+    if both:
+        return both[:1]
+    for rx in prefs:
+        hit = [o for o in ok if says(o, rx)]
+        if hit:
+            return hit[:1]
+    return []
 # a group of post-government-service statements ('I am/was a political appointee', 'Served as contracting officer'…)
 GOV_ROLE_RX = re.compile(
     r"post-?government|(prior|former|previous) government|government (official|employee|employment|position|service|role)s?|"
@@ -398,6 +450,13 @@ class Brain:
             f["graduated"] = "Yes" if int(gy.group(0)) <= date.today().year else "No"
         if not f.get("date_of_birth") and os.environ.get("DATE_OF_BIRTH", "").strip():
             f["date_of_birth"] = os.environ["DATE_OF_BIRTH"].strip()     # kept in a GitHub secret, never in the public repository
+        if os.environ.get("EEO_RACE", "").strip():
+            # your race / ethnicity answers in order ('first choice; if that is not listed'), kept in a GitHub secret so they
+            # never appear in the public repository or its logs
+            f["race_ethnicity"] = os.environ["EEO_RACE"].strip()
+        prefs = race_prefs(f.get("race_ethnicity"))
+        if RACE_KEYS[0] in prefs and not f.get("hispanic_latino"):
+            f["hispanic_latino"] = "Yes"
         self.facts = f
         self.sc = cfg.get("scoring", {})
         self.answers = [(re.compile(a["match"], re.I), a["answer"], bool(a.get("only_options")))
@@ -621,6 +680,10 @@ class Brain:
             if letter:
                 self._log("      (used your standard cover letter: this form requires one and the writer couldn't write it)")
         if not letter:
+            if required:
+                # a required letter that no free model could write this time (a provider down, a day's allowance used up):
+                # the job waits in the queue for the next try instead of being dropped (Atari, 2026-11-24)
+                self.writer_out = True
             return None
         self._letters[job.key] = letter.strip() + "\n"
         return self._letters[job.key]
@@ -671,10 +734,13 @@ class Brain:
         exp_vals.update(self._education_years(fields))       # ...and the first and last year of your degree
         # Workday lists the boxes of one question one by one ('None of the above.'): each box can see what its group is about
         self._siblings = {}
+        self._sib_labels = {}
         self._group_n = {}
+        self._all_boxes = " | ".join(str(fld.get("label", "")).lower() for fld in fields if fld.get("kind") == "checkbox_single")
         for fld in fields:
             if fld.get("kind") == "checkbox_single" and fld.get("question"):
                 self._siblings[fld["question"]] = self._siblings.get(fld["question"], "") + " " + str(fld.get("label", "")).lower()
+                self._sib_labels.setdefault(fld["question"], []).append(str(fld.get("label", "")).lower().strip())
             if fld.get("kind") == "checkbox_single":
                 g = _group_id(fld)
                 self._group_n[g] = self._group_n.get(g, 0) + 1
@@ -736,7 +802,7 @@ class Brain:
                             answers[i] = True
                     gone = {m["id"] for m in members}
                     missing[:] = [i for i in missing if i not in gone]
-                    self._log(f"      (self-identification {q[:50]!r}: ticked {', '.join(got)[:60]})")
+                    self._log(f"      (self-identification {q[:50]!r}: answered with your saved choice)")   # (the choice itself stays out of the public log)
                 continue
             no_lic = [i for i, t in lab.items() if re.search(r"\bi (do not|don.t) (currently )?(possess|have|hold)( any)?\b|^\W*none\b", t, re.I)]
             if no_lic and str(self.facts.get("certifications") or "").strip().lower() in ("none", "no") and \
@@ -1232,6 +1298,8 @@ class Brain:
             if f.get("required") and re.fullmatch(r"\W*(additional|other|supporting) (documents?|attachments?|files?)\W*\*?\W*",
                                                   str(f.get("label", "")).lower()):
                 return "RESUME"          # a required 'additional documents' box: your résumé (never a transcript or a sample)
+            if f.get("required") and re.search(r"\breferences?\b", both) and not re.search(r"letters? of (reference|recommendation)", both):
+                return "REFERENCES_NA"   # (2026-12-02) you give no references: a page that says 'References: N/A'
             return None
         if kind == "textarea" and re.search(r"cover letter", low):
             if not self._letters_for(f):
@@ -1285,6 +1353,9 @@ class Brain:
         ap = self._approved(f, low, kind, opts, has_opts)
         if ap is not _UNSET:
             return ap
+        ap = self._settled(f, low, kind, opts, has_opts)
+        if ap is not _UNSET:
+            return ap
         ap = self._everyday(f, low, kind, opts, has_opts)
         if ap is not _UNSET:
             return ap
@@ -1313,12 +1384,20 @@ class Brain:
                           r"not specified|not indicated|not listed|decline|prefer not|self.?identify|wish to", lab):
             low = NOT_HISPANIC.sub(" ", lab)           # 'Asian (Not Hispanic or Latino)' is not a Hispanic choice
             want = str(self.facts.get("race_ethnicity") or "")      # Workday draws race/ethnicity as one box per choice
+            prefs = race_prefs(want)
+            labels = getattr(self, "_sib_labels", {}).get(f.get("question") or "", [])
+            if prefs and labels:
+                # the first of your answers that this list offers, else the next; a box that
+                # contradicts an answer is never ticked
+                pick_r = race_choice(prefs, labels)
+                if pick_r:
+                    return True if lab.strip() == pick_r[0] else ""
             key = next((rx for rx in RACE_KEYS if re.search(rx, want, re.I)), None) or (re.escape(_norm(want).split()[0]) if _norm(want) else None)
             # the other boxes of this question: when none of them is your answer (a 'Race' list after a separate Hispanic /
             # Latino question), the decline box is ticked, or Workday holds the page with 'Race is required' (17 in a week)
             sibs = NOT_HISPANIC.sub(" ", getattr(self, "_siblings", {}).get(f.get("question") or "", ""))
-            listed = bool(key and re.search(key, sibs))
-            dec = r"not specified|not indicated|decline|prefer not|(do not|don.t) wish|not to (self.?identify|answer|disclose)"
+            listed = bool(key and re.search(key, sibs)) and not (prefs and labels)
+            dec = r"not specified|not indicated|decline|prefer not|(do not|don.t) wish|wish not to|not to (self.?identify|answer|disclose|declare)"
             if re.search(dec, low):
                 return "" if (want and listed) else True
             if re.search(r"not listed", low):            # 'my race is not listed': only when there is no decline box
@@ -1513,6 +1592,124 @@ class Brain:
         # 3) open-ended prompt -> free LLM writer (required questions only, unless answer_optional)
         return self._write(f, low, kind)
 
+    _REF_Q = re.compile(r"\breferences?\b|years known|how long (have you known|known)|known (this person|them)", re.I)
+    _SHIFT_BOX = re.compile(r"\b(1st|first|2nd|second|3rd|third|4th|fourth|day|days|night|nights|evening|evenings|swing|graveyard|overnight|"
+                            r"mornings?|afternoons?)\b( shifts?)?\W*$|\bshifts?\b|standard (business |working )?hours|business hours|"
+                            r"^\W*weekends?\W*$|^\W*overtime\W*$|all shifts", re.I)
+    _DAY_BOX = re.compile(r"standard (business |working )?hours|business hours|\b(1st|first) shift|^\W*days?( shift)?\W*$|day shift|daytime|"
+                          r"^\W*mornings?\W*$|monday ?(-|–|to|through) ?friday", re.I)
+    _JOBTYPE_BOX = re.compile(r"\b(full|part)[- ]?time\b|^\W*temporary\b|temporary/seasonal|\bper diem\b|^\W*seasonal\b|^\W*contract(or)?\W*$|"
+                              r"^\W*internship\W*$|^\W*prn\W*$", re.I)
+
+    def _age(self) -> int | None:
+        dob = str(self.facts.get("date_of_birth") or "").strip()
+        m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", dob)
+        iso = re.fullmatch(r"(\d{4})[/.-](\d{1,2})[/.-](\d{1,2})", dob)
+        try:
+            born = date(int(m.group(3)), int(m.group(1)), int(m.group(2))) if m else \
+                date(int(iso.group(1)), int(iso.group(2)), int(iso.group(3))) if iso else None
+        except ValueError:
+            born = None
+        if not born:
+            return None
+        t = date.today()
+        return t.year - born.year - ((t.month, t.day) < (born.month, born.day))
+
+    def _bachelors(self) -> bool:
+        edu = " ".join(str(e.get("degree", "")) for e in (self.profile.get("education") or []))
+        return bool(re.search(r"\b(b\.?\s?s\.?|b\.?\s?a\.?|b\.?\s?sc\.?|bachelor)", edu, re.I))
+
+    def _settled(self, f, low, kind, opts, has_opts):
+        """Answers you settled on 2026-12-02: references are 'N/A' (and 'No' to contacting them), a regular full-time
+        job, the daytime / standard-hours shift, your age from your date of birth, your bachelor's degree for 'an
+        associate's / bachelor's degree or higher', no notice period, and 'N/A' for a former supervisor's title."""
+        lab = re.sub(r"[*✱]|\(required\)", "", str(f.get("label") or "")).strip().lower()
+        q = (str(f.get("question") or "") + " " + lab).lower()[:600]
+        real = [o for o in opts if not re.match(r"\W*(select|choose|--|please select)", str(o), re.I)]
+
+        def pick(rx, notrx=None):
+            got = next((o for o in real if re.search(rx, str(o), re.I) and not (notrx and re.search(notrx, str(o), re.I))), None)
+            if got is None:
+                return _UNSET
+            return [got] if kind == "checkbox_group" else got
+        boxes = getattr(self, "_all_boxes", "")
+        # --- age ('Are you at least 21 years of age?')
+        m = re.search(r"\b(?:at least|over|older than|minimum age of|age of)\W+(\d{2})\b", q)
+        if m and (has_opts or kind == "checkbox_single") and re.search(r"\bage\b|years? (of age|old)|\bolder\b", q):
+            age = self._age()
+            if age is not None:
+                ok = age >= int(m.group(1))
+                if kind == "checkbox_single":
+                    return True if ok else ""
+                got = pick(r"^\W*yes\b" if ok else r"^\W*no\b")
+                if got is not _UNSET:
+                    return got
+        # --- references: you give none ('N/A'), and they are not to be contacted
+        if self._REF_Q.search(q) and not re.search(r"\b(background|criminal|credit|drug)\b.{0,30}\bcheck|consent|authoriz|"
+                                                   r"reference (number|code|id|#)|job reference|requisition|referred", q[:200]):
+            if kind == "file":
+                return "REFERENCES_NA" if f.get("required") else None
+            if has_opts:
+                if re.search(r"may we contact|can we contact|okay to contact|ok to contact|permission to contact|contact (this|your) reference", q):
+                    got = pick(r"^\W*no\b")
+                    if got is not _UNSET:
+                        return got
+                got = pick(r"^\W*(n/?a|none|not applicable)\b")
+                if got is not _UNSET:
+                    return got
+                if re.search(r"years known|how long", q):
+                    got = pick(r"^\W*(0|less than|under|< ?1)\b")
+                    return got if got is not _UNSET else (pick(r".") if f.get("required") else _UNSET)
+                if re.search(r"personal or (work|professional)|(work|professional) or personal|reference type|type of reference", q):
+                    got = pick(r"\b(work|professional)\b")
+                    if got is not _UNSET:
+                        return got
+                return _UNSET
+            if kind == "number":
+                return "0"
+            if kind in ("text", "textarea") and f.get("required"):
+                return "N/A"
+        # --- a former supervisor's title in a work history (Paylocity): not something you give
+        if kind in ("text", "textarea") and re.search(r"^\W*supervisor('s)? (position|title|job title)\W*$", lab):
+            return str(self.facts.get("supervisor_title") or "") or "N/A"
+        if has_opts and re.search(r"may we contact (your|this|the) (current |former |previous )?(supervisor|employer|manager)", q):
+            got = pick(r"^\W*no\b")
+            if got is not _UNSET:
+                return got
+        # --- the kind of job: a regular full-time one
+        if kind == "checkbox_single" and self._JOBTYPE_BOX.search(lab) and re.search(r"\bfull[- ]?time\b", boxes):
+            return True if re.search(r"\bfull[- ]?time\b", lab) and not re.search(r"\bpart[- ]?time\b|temporary|seasonal|per diem", lab) else ""
+        if has_opts and re.search(r"full[- ]?time or part[- ]?time|part[- ]?time or full[- ]?time", q):
+            got = pick(r"\bfull[- ]?time\b", r"\bpart[- ]?time\b|temporary|seasonal")
+            if got is not _UNSET:
+                return got
+        if has_opts and re.search(r"(available|able|willing|looking|want|seeking) to work full[- ]?time|full[- ]?time (availability|schedule)|"
+                                  r"seeking (a )?full[- ]?time|(interested in|available for) (a )?full[- ]?time", q) and not re.search(r"part[- ]?time", q):
+            got = pick(r"^\W*yes\b")
+            if got is not _UNSET:
+                return got
+        # --- shifts: the daytime / standard-hours one (tick boxes shown one by one)
+        if kind == "checkbox_single" and self._SHIFT_BOX.search(lab) and any(self._DAY_BOX.search(x.strip()) for x in boxes.split(" | ")):
+            return True if self._DAY_BOX.search(lab) and not re.search(r"\b(2nd|3rd|4th|night|evening|swing|graveyard|weekends?|overtime|all shifts)\b", lab) else ""
+        if has_opts and re.search(r"(certain|specific|any) (hours|days|times|shifts) (that )?you (are )?(un|not )able to work|hours you (cannot|can.t) work", q):
+            got = pick(r"^\W*no\b")
+            if got is not _UNSET:
+                return got
+        # --- an associate's / bachelor's degree (or higher): yes, a B.S.
+        if has_opts and self._bachelors() and re.search(r"\b(do you have|have you (completed|earned|obtained|received)|do you (possess|hold)|did you (complete|earn|graduate))\b"
+                                                        r".{0,60}\b(high school|ged|associate'?s?|bachelor'?s?|undergraduate|college|university|4.year|four.year)\b", q) \
+                and not re.search(r"master|graduate degree|\bmba\b|ph\.?d|doctor|currently (enrolled|pursuing)|in progress|working toward", q) \
+                and (not re.search(r"degree in\b|major in\b", q) or re.search(r"engineering|related|relevant|any (field|discipline)|equivalent|business|operations", q)):
+            got = pick(r"^\W*yes\b")
+            if got is not _UNSET:
+                return got
+        # --- a notice period with a prior / current employer: none
+        if has_opts and re.search(r"notice period", q) and re.search(r"(do|are) you (currently )?(have|bound|subject)|contractual|statutory", q):
+            got = pick(r"^\W*no\b")
+            if got is not _UNSET:
+                return got
+        return _UNSET
+
     def _infer(self, f, low, kind, opts, has_opts):
         """Everyday questions you said to just answer instead of losing the job ('just infer a lot of these answers',
         2026-11-24): the kind of job you want, shifts and hours, how you work, getting to work, background checks and
@@ -1637,6 +1834,15 @@ class Brain:
                          r"acknowledg|privacy (policy|notice|statement)|applicant privacy|equal opportunity employer|"
                          r"e-?signature|electronic signature|handwritten signature|by (checking|signing|typing|clicking)|"
                          r"\bi (hereby )?(verify|declare|attest|affirm)\b|we will collect|personal (data|information) (we|will|may)", re.I)
+    # a lone required box that agrees to something shown with or above it: 'I have read and consent to the terms and conditions',
+    # 'I certify that I have read and agree to the above statements', 'this checkbox is as legally binding as a signature'
+    _CONSENT_BOX = re.compile(r"\b(agree|consent|accept|acknowledge|certify|understand|have read|confirm|attest|affirm)\w*\b[^.]{0,80}?"
+                              r"\b(terms|conditions|polic(y|ies)|privacy|statements?|notice|disclosures?|agreement|above|following|preceding|"
+                              r"binding|signature|electronic\w*|transaction|true|accurate|complete|truthful|application)\b|"
+                              r"terms (and|&) conditions|terms of (use|service)|legally binding|transaction electronically|"
+                              r"(above|following|preceding) (statements?|terms|information|notice|policy|disclosures?)", re.I)
+    _NOT_CONSENT = re.compile(r"years? of (experience|work)|\blocated\b|\breside\b|authori[sz]ed to work|eligible to work|\bdegree\b|"
+                              r"licen[cs]e|certified|certification|clearance|\bage\b|\b\d+\+?\s*(years|yrs)|sponsor|criminal|convicted", re.I)
     _YES_OPT = re.compile(r"^\W*(yes\b|i (hereby )?(agree|acknowledge|accept|confirm|consent|certify|understand|have read|verify|attest|affirm)|"
                           r"agree|acknowledge|accept|confirm|consent|acknowledge/confirm)", re.I)
     _NO_OPT = re.compile(r"\b(do not|don.t|not|decline|disagree|refuse|withhold)\b|opt[- ]?out|^\W*no\b", re.I)
@@ -1666,11 +1872,20 @@ class Brain:
         if kind == "checkbox_single":
             q = (str(f.get("question") or "") + " " + str(f.get("label") or "")).lower()[:600]
             terms = str(f.get("context") or "")
-            if terms and TERMS_WAIVER_RX.search(terms):
+            waiver = bool(terms and TERMS_WAIVER_RX.search(terms))
+            if waiver and not cons.get("terms_with_waivers"):
                 return None                    # the terms above this box give up a right (arbitration and the like): never ticked
             if cons.get("sign_attestations") and not AI_WORDS.search(q) and (
                     str(f.get("key") or "") == "formField-acceptTermsAndAgreements" and terms
-                    or self._SIGN_Q.search(q) or (terms and self._SIGN_Q.search(terms) and re.match(r"\W*(yes|i agree|i accept|agree|accept|i acknowledge)\b", str(f.get("label") or ""), re.I))):
+                    or self._SIGN_Q.search(q) or (terms and self._SIGN_Q.search(terms) and re.match(r"\W*(yes|i agree|i accept|agree|accept|i acknowledge)\b", str(f.get("label") or ""), re.I))
+                    or (cons.get("consent_boxes") and f.get("required") and self._CONSENT_BOX.search(q)
+                        and not self._NOT_CONSENT.search(str(f.get("label") or ""))
+                        and not LEGAL_RX.search(str(f.get("label") or "") if cons.get("terms_with_waivers") else q)
+                        and not QUALIFY_CERT_RX.search(q) and not AI_POLICY_RX.search(q)
+                        and not re.search(r"\b(image|likeness|voice|photograph|recording|biometric|marketing|newsletter|promotional)\b", q))):
+                if waiver:
+                    self._log(f"      (ticked {str(f.get('label') or '')[:60]!r}: the terms it points to include arbitration or a waiver, "
+                              f"which you allowed for consent boxes)")
                 return True                    # the application's terms: privacy, truthful answers, e-signature (as you allowed)
         # did you sign a non-compete / are you bound by a restrictive agreement -> No (never 'would you be willing to sign')
         rf = str(self.facts.get("restrictive_agreements") or "").strip().lower()
@@ -1684,6 +1899,21 @@ class Brain:
         ob = str(self.facts.get("outside_business") or "").strip().lower()
         if ob.startswith("n") and self._OUTSIDE_BIZ_Q.search(q) and has_opts:
             got = pick(re.compile(r"^\W*no\b", re.I))
+            if got is not _UNSET:
+                return got
+        yes_rx = re.compile(r"^\W*yes\b|\b(i )?(hereby )?(authorize|consent|agree|acknowledge|accept)\b", re.I)
+        no_rx = re.compile(r"\b(do not|don.t|not) (authorize|consent|agree|accept)|decline|disagree|refuse|^\W*no\b", re.I)
+        if has_opts and cons.get("consent_boxes") and not re.search(r"arbitrat|\bjury\b|class[- ]action", q) and \
+                str(self.facts.get("background_check_consent") or "").lower().startswith("y") and \
+                re.search(r"background (check|screening|investigation)|consumer report|investigative consumer|\bfcra\b|"
+                          r"disclosure and (general )?authorization", q) and (not TERMS_WAIVER_RX.search(q) or cons.get("terms_with_waivers")):
+            got = pick(yes_rx, no_rx)          # a background-check authorization: you consent to background checks (2026-11-25)
+            if got is not _UNSET:
+                return got
+        if has_opts and cons.get("consent_boxes") and re.search(r"(candidate|talent) (pool|community|database|network)|"
+                                                                r"future (job )?(opportunities|openings|positions|roles|vacancies)", q) \
+                and re.search(r"consent|agree|keep|retain|store|process|consider", q) and not LEGAL_RX.search(q):
+            got = pick(yes_rx, no_rx)          # kept on file for later openings: more chances, nothing given up
             if got is not _UNSET:
                 return got
         if LEGAL_RX.search(q) or HUMAN_CHECK_RX.search(q):
@@ -1891,7 +2121,9 @@ class Brain:
             key = {"job title": "title", "title": "title", "company": "company", "company name": "company", "employer": "company",
                    "location": "location", "from": "from", "start date": "from", "to": "to", "end date": "to",
                    "role description": "desc", "description": "desc", "i currently work here": "current",
-                   "position": "title", "currently working here": "current"}.get(l)   # Paylocity's Work History
+                   "position": "title", "currently working here": "current", "responsibilities": "desc", "duties": "desc",
+                   "job duties": "desc", "job responsibilities": "desc", "duties and responsibilities": "desc",
+                   "description of duties": "desc", "summary of duties": "desc"}.get(l)   # Paylocity's Work History
             if not key:
                 continue
             where = (str(f.get("sel") or "") + " " + str(f.get("key") or "") + " " + str(f.get("hint") or "")).lower()
@@ -2391,6 +2623,17 @@ class Brain:
             return None
         norm = _norm(val).replace(" ", "_") if val else ""
         if not norm or DECLINE.search(str(val)):
+            return decline()
+        if fkey == "race_ethnicity":
+            got_r = race_choice(race_prefs(val), list(opts), multi=(kind == "checkbox_group"))
+            if got_r:
+                return got_r if kind == "checkbox_group" else got_r[0]
+            return decline()
+        if fkey == "hispanic_latino" and re.match(r"\W*(y|true)", str(val), re.I):
+            got_h = next((o for o in opts if re.search(RACE_KEYS[0], NOT_HISPANIC.sub(" ", str(o).lower()))
+                          and not re.search(r"^\W*no\b|\bnot\b|\bnon\b", str(o), re.I)), None) or pick_option(opts, "Yes")
+            if got_h:
+                return [got_h] if kind == "checkbox_group" else got_h
             return decline()
         got = None
         spec = DEMO_RX.get(fkey, {}).get(norm)

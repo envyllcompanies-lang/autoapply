@@ -161,6 +161,15 @@ writer:
     - {name: gemini-flash, base_url: "https://generativelanguage.googleapis.com/v1beta/openai", role: match,
        model: [gemini-3.5-flash, gemini-3-flash-preview, gemini-flash-latest], discover: flash,
        api_key_env: GEMINI_API_KEY, rpm: 4, rpd: 18, tpm: 200000, batch: 5, extra: {reasoning_effort: low}}
+    # GitHub's own free AI models (2026-12-02): signed in with the run's own GitHub access (the workflow's 'models: read'),
+    # so no new account or key. Each model has its own daily allowance; they write answers and cover letters when the
+    # models above have nothing left for the day. One that GitHub no longer offers is skipped after one try.
+    - {name: github-mini, base_url: "https://models.github.ai/inference", api_key_env: GITHUB_TOKEN,
+       model: [openai/gpt-4.1-mini, openai/gpt-4o-mini, openai/gpt-5-mini], headers: {Accept: "application/vnd.github+json", X-GitHub-Api-Version: "2022-11-28"},
+       rpm: 12, rpd: 140, tpm: 40000}
+    - {name: github-big, base_url: "https://models.github.ai/inference", api_key_env: GITHUB_TOKEN,
+       model: [openai/gpt-4.1, meta/Llama-3.3-70B-Instruct, deepseek/DeepSeek-V3-0324], headers: {Accept: "application/vnd.github+json", X-GitHub-Api-Version: "2022-11-28"},
+       rpm: 8, rpd: 45, tpm: 40000}
     # Mistral (free 'Experiment' key at console.mistral.ai, phone check, no card): match checks only, since on the free
     # plan what is sent may be used for training. Idle until the MISTRAL_API_KEY secret exists.
     - {name: mistral, base_url: "https://api.mistral.ai/v1", role: match, model: [mistral-small-latest, mistral-medium-latest],
@@ -214,7 +223,27 @@ facts:                      # answers you gave (2026-10-15), merged into the pri
 consent:                    # sign-offs the bot may give for you on application forms
   sign_attestations: true   # 'my answers are true and complete', e-signature boxes and their date, privacy / EEO notices
   ai_screening_consent: true   # an employer's own AI screening tool (HiredScore and similar): consent, never opt out
-  # arbitration, jury / class-action waivers and dispute-resolution agreements are never agreed to
+  consent_boxes: true       # (2026-12-02, your answer) a required 'I agree / I consent / I have read the terms' box is ticked,
+                            # also when the statement it points to is not shown next to it
+  terms_with_waivers: true  # (2026-12-02, your answer) ...and also when those terms include arbitration or a waiver (each one is
+                            # noted in the run log). A separate arbitration agreement to sign on its own page still comes to you
+                            # on the apply-by-hand list ('your call').
+
+interviews:                 # (2026-12-02) interview scheduling (autoapply/interviews.py): when an employer's email invites you to an
+                            # interview, a time is booked through its scheduling link (Calendly, cal.com, Google, YouCanBookMe...)
+                            # or, when the email asks for your availability, a reply with open times goes back from your inbox.
+                            # Each one is at the top of your summary email.
+  enabled: true
+  book_links: true          # book the earliest open time inside the hours below
+  reply_with_times: true    # reply to 'what times work for you?' with three open stretches of the hours below
+  timezone: America/Denver
+  days: [Mon, Tue, Wed, Thu, Fri]
+  hours: "09:00-17:00"      # your interview hours, in the time zone above
+  min_notice_hours: 24      # never a time sooner than this
+  max_days_ahead: 10
+  max_per_day: 2
+  buffer_minutes: 30        # free time kept around each interview
+  length_minutes: 30
 
 outreach:                   # (2026-11-24) cold emails to Los Angeles employers hiring for roles like yours (autoapply/outreach.py):
                             # first those you applied to (a follow-up on that application), then those whose site stopped the

@@ -748,6 +748,31 @@ TECH_RX = re.compile(
     r"systems engineer|infrastructure (engineer|&|and)|operations engineer|spacecraft|avionics|propulsion|flight (safety|software)|"
     r"it (support|specialist|technician|systems|analyst|operations|asset)|help ?desk|desktop support|developer|uipath|rpa|"
     r"safeguards|enforcement analyst|fraud investigator|security operations|soc analyst|cyber\w*|infosec|information security|penetration)\b", re.I)
+# Engineering 'Systems Engineer' / 'Operations Engineer' roles are your field (a B.S. in Industrial and Systems Engineering):
+# the technical-title filter dropped 86 of them in a week (Systems Engineer – MBSE, Spacecraft Systems Engineer, Manufacturing
+# Operations Engineer, Test and Launch Operations Engineer I). The IT kind stays out. A role in your field named after its
+# product (Supply Chain Engineer, Avionics; Project Engineer, Propulsion; Production Planner, Silicon) is not a technical role.
+_IT_WORDS = re.compile(r"\b(it|network\w*|cloud|security|cyber\w*|software|infrastructure|platform|data|database|linux|unix|windows|microsoft|"
+                       r"azure|aws|gcp|salesforce|servicenow|sap|oracle|vmware|devops|storage|identity|desktop|help ?desk|crm|erp|hris|"
+                       r"enterprise|corporate|business systems|marketing|trading|splunk|citrix|voip|telecom|sharepoint|m365|o365|ai|ml)\b", re.I)
+_FIELD_ROLE = re.compile(r"supply chain|procurement|purchasing|sourcing|buyer|planner|planning|production|manufacturing|operations|logistics|"
+                         r"project (engineer|coordinator|manager|controls)|program (coordinator|analyst|associate)|quality|industrial|\btest\b|"
+                         r"integration|materials?|inventory|scheduler|estimat|\banalyst\b|coordinator|launch|mission", re.I)
+_PRODUCT_WORDS = {"avionics", "propulsion", "spacecraft", "silicon", "hardware"}
+
+
+def _tech_out(t: str) -> bool:
+    """A technical or specialist title outside your background (see TECH_RX), with the exceptions above."""
+    for m in TECH_RX.finditer(t):
+        h = m.group(0).lower()
+        if h in ("systems engineer", "operations engineer") and not _IT_WORDS.search(t):
+            continue
+        if h in _PRODUCT_WORDS and _FIELD_ROLE.search(t) and not _IT_WORDS.search(t):
+            continue
+        return True
+    return False
+
+
 SENIOR_RX = re.compile(r"\b(iii|iv|v)\s*$|^\s*lead\b|\b(sr|snr)\b\.?|associate director|regional (manager|director)|\bvp\b", re.I)
 NOT_A_JOB_RX = re.compile(r"talent (community|pool|network)|general application|future opportunit|join (our|the) (team|talent)|expression of interest|"
                           r"20(26|27|28)\s*(start|class|graduate|summer|intern|program)|summer analyst|graduate (program|scheme)|new grad program", re.I)
@@ -832,7 +857,7 @@ def level_title(title: str) -> str:
 
 
 GOV_NAME_RX = re.compile(
-    r"^(the )?(state|city|county|town|village|borough|commonwealth|territory|port|parish) of\b|"
+    r"^(the )?(state|city|county|town|village|borough|commonwealth|territory|port|parish)( and county)? of\b|"
     r"\b(city|county|town|village) government\b|"
     r"\b(department|dept\.?|bureau|agency|commission) of\b|"
     r"\bu\.?s\.? (army|navy|air force|marine|coast guard|government|federal|department|dept|forest service|postal)|"
@@ -854,6 +879,26 @@ def government_employer(job: Job) -> bool:
     return bool(GOV_NAME_RX.search(name) or GOV_URL_RX.search(job.apply_url or "") or GOV_URL_RX.search(job.url or ""))
 
 
+# Words that only contain an excluded word: 'intern' is not in International / Internal / Internet, 'staff' is not in
+# Staffing / Flagstaff (57 + 7 good titles dropped in a month: International Planner, International Logistics Specialist,
+# Internal Recruiter, Executive Operations Administrator – Denver International Airport...)
+_EXC_INSIDE = {"intern": re.compile(r"intern(al|ation|et)\w*"), "staff": re.compile(r"staff(ing|ed)\w*")}
+
+
+def _excluded_word(k: str, t: str) -> bool:
+    """Does the title contain the excluded word k? It has to start a word ('staff' is not in 'Flagstaff'), and a longer
+    word that merely begins with it does not count (see _EXC_INSIDE)."""
+    k = k.strip()
+    if not k:
+        return False
+    for m in re.finditer(r"(?<![a-z0-9])" + re.escape(k), t):
+        inside = _EXC_INSIDE.get(k)
+        if inside and inside.match(t, m.start()):
+            continue
+        return True
+    return False
+
+
 def prefilter(job: Job, search: dict) -> str | None:
     """Cheap keyword gate before spending tokens. Returns a rejection reason or None."""
     title = level_title(job.title)
@@ -866,10 +911,10 @@ def prefilter(job: Job, search: dict) -> str | None:
     locs = [s.lower() for s in search.get("locations_include", [])]
     if inc and not any(k in t for k in inc):
         return "title not in include list"
-    if any(k in t for k in exc):
+    if any(_excluded_word(k, t) for k in exc):
         return "title matched exclude list"
     if search.get("smart_title_filter", True):
-        if TECH_RX.search(t) or LICENSE_RX.search(title):
+        if _tech_out(t) or LICENSE_RX.search(title):
             return "technical, licensed or specialist role outside your background"
         if SENIOR_RX.search(title):
             return "senior-level title"
@@ -882,7 +927,8 @@ def prefilter(job: Job, search: dict) -> str | None:
     if remote_in_text(job.description) and not foreign_place(job.location):
         return None          # the posting says it is remote in the US: where its location field puts it does not matter
     in_la = bool(search.get("la_area")) and la_area(job.location)       # anywhere in the Los Angeles area counts as Los Angeles
-    if locs and not in_la and not any(k in loc for k in locs) and not US_WIDE.fullmatch(loc.strip()):
+    remote_loc = "remote" in locs and bool(REMOTE_RX.search(loc)) and not foreign_place(job.location)   # 'Work From Home', 'Home based - Americas'
+    if locs and not in_la and not remote_loc and not any(k in loc for k in locs) and not US_WIDE.fullmatch(loc.strip()):
         return f"location '{job.location}' not allowed"
     # On-site / hybrid roles only in the places you said you'd live (facts.relocation_ok_locations, passed in by main);
     # remote and US-wide roles are always fine.

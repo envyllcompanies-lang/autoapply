@@ -148,6 +148,66 @@ def rows_to_jobs(rows, search: dict, known_urls: set, known_keys: set, levels=LE
     return out
 
 
+_POSTINGS: dict = {}       # {company, squeezed: [(title words, url, location)]}: the snapshot's postings, read once a run when needed
+TITLE_KEYS: list = []      # your title words (set by the run): only postings with one of them are kept, which keeps this small
+BASE: Path | None = None
+
+
+def _squeeze(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def find_posting(company: str, title: str, location: str = "", base: Path = Path("."), log=print) -> str | None:
+    """The same posting on the employer's own career site (Workday, Greenhouse, Lever, Ashby, BambooHR, Paylocity), looked
+    up in the daily snapshot by company and title. For listings whose own Apply link needs an account on the listing site
+    (Built In): 51 such jobs in a week were dropped because the employer's posting was not among the few boards searched
+    by name (Sargent & Lundy, CACI, Johnson Controls, Egis...). The snapshot is downloaded and read once a run, and only
+    the first time it is needed."""
+    if not _POSTINGS:
+        dest = Path(BASE or base) / "logs" / "jobboard"
+        import os
+        if BASE is None or (not (dest / ".fetched").exists() and not os.environ.get("GITHUB_ACTIONS")):
+            return None          # not inside a real run (tests), or a local run that has not downloaded the snapshot
+        if not _fetch(dest, log):
+            _POSTINGS["_none"] = []
+            return None
+        n = 0
+        for f in sorted((dest / "data" / "chunks").glob("*.json.gz")):
+            try:
+                rows = json.load(gzip.open(f))
+            except Exception:
+                continue
+            for r in rows:
+                if r.get("ats") not in SITES or not r.get("url") or not r.get("company"):
+                    continue
+                if TITLE_KEYS and not any(k in level_title(str(r.get("title") or "")).lower() for k in TITLE_KEYS):
+                    continue
+                _POSTINGS.setdefault(_squeeze(str(r["company"])), []).append(
+                    (re.sub(r"[^a-z0-9]+", " ", str(r.get("title") or "").lower()).strip(), str(r["url"]), str(r.get("location") or "").lower()))
+                n += 1
+        _POSTINGS.setdefault("_none", [])
+        log(f"    (the daily snapshot's {n:,} postings on sites the bot can fill read once, to find employers' own postings)")
+    co = _squeeze(company)
+    if len(co) < 3:
+        return None
+    rows = list(_POSTINGS.get(co, []))
+    if not rows:              # 'Johnson Controls' / 'Johnson Controls International', 'CACI' / 'CACI International Inc'
+        for k, v in _POSTINGS.items():
+            if k != "_none" and min(len(k), len(co)) >= 5 and (k.startswith(co) or co.startswith(k)):
+                rows.extend(v)
+    if not rows:
+        return None
+    want = re.sub(r"[^a-z0-9]+", " ", (title or "").lower()).strip()
+    loc = (location or "").lower().split(",")[0].split("(")[0].strip()
+    same = [r for r in rows if r[0] == want]
+    if not same and len(want) >= 12:          # Workday often adds the place or a code to the title
+        same = [r for r in rows if r[0].startswith(want) or want.startswith(r[0]) and len(r[0]) >= 12]
+    if not same:
+        return None
+    same.sort(key=lambda r: 0 if loc and loc in r[2] else 1)
+    return same[0][1]
+
+
 def snapshot_boards(base: Path, log=print) -> dict:
     """{'greenhouse': {board names}, ...} in the daily snapshot: what this run collected while reading it, else read
     from the snapshot now (downloaded if needed). {} when it cannot be had."""

@@ -776,6 +776,16 @@ def direct_apply_url(job, log=print, workday_boards=()) -> str | None:
             if hit:
                 log(f"    found the employer's own posting on {ats}/{slug}")
                 return hit.apply_url
+    try:                     # the daily snapshot of 20,000+ employers' career sites, looked up by company and title
+        from . import jobboard
+        url = jobboard.find_posting(name, job.title, job.location or "", log=log)
+        if not url and job.company and job.company != name:
+            url = jobboard.find_posting(job.company, job.title, job.location or "", log=log)
+    except Exception:
+        url = None
+    if url:
+        log("    found the employer's own posting in the daily snapshot of company career sites")
+        return url
     return None
 
 

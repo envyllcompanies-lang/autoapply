@@ -398,6 +398,9 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
     s["_onsite_ok"] = list((cfg.get("facts") or {}).get("relocation_ok_locations") or [])
     s["_pay_floor"] = (cfg.get("scoring") or {}).get("salary_floor")
     level.ALLOW_CONTRACT = bool(s.get("allow_contract", False))       # contract / contract-to-hire office roles
+    from . import jobboard as _jb
+    _jb.TITLE_KEYS = [str(x).lower() for x in s.get("titles_include") or []]   # the employer-posting lookup keeps only your titles
+    _jb.BASE = base
     dry_run = dry_run or cfg.get("dry_run", False)
     today = date.today().isoformat()
     log = Logger(base / "logs" / f"{today}.log")
@@ -488,6 +491,8 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
         if gone:
             log(f"Looking again at {len(gone)} postings dropped earlier: Los Angeles-area jobs left out for their place, and "
                 "contract / temp-to-hire roles")
+    if db.once("2026-12-02-refilter"):
+        _refilter_dec2(db, s, log)
     profile = yaml.safe_load((base / cfg.get("profile_file", "profile.yaml")).read_text())
     brain = Brain(cfg, profile, base, log)
     mailbox.preflight(log)
@@ -498,6 +503,10 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
         n_h = _handoff_past(db, int((cfg.get("search") or {}).get("min_fit", 70)))
         if n_h:
             log(f"Apply-by-hand list started: {n_h} good matches that earlier runs lost to a human check")
+    if db.once("workable-held-2026-12-02"):
+        n_wk = _handoff_workable_held(db, int((cfg.get("search") or {}).get("min_fit", 70)))
+        if n_wk:
+            log(f"Apply-by-hand list: {n_wk} Workable applications that its Cloudflare check held (they were never sent) added")
     _resolve_hand_applied(db, brain, log)
     _prune_hand_list(db, log)
     _note_followups(db, brain, log)
@@ -509,6 +518,11 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
             outcomes.track(db, co_name, log, OUTCOME_NOTES)
         except Exception as e:
             log(f"  employer replies: skipped this run ({str(e)[:100]})")
+        try:              # interview invitations: book a time through their link, or reply with your open times
+            from . import interviews
+            interviews.run(cfg, db, co_name, log, OUTCOME_NOTES)
+        except Exception as e:
+            log(f"  interviews: skipped this run ({str(e)[:100]})")
     try:                  # cold outreach to Los Angeles employers (sends only when outreach.send is true)
         OUTREACH.update(outreach.run(cfg, db, co_name, base, log, OUTREACH_NOTES, dry_run=dry_run) or {})
     except Exception as e:
@@ -1161,7 +1175,8 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
                 if cfg.get("resume_file") and not use_fixed:
                     raise RuntimeError(f"resume_file {cfg.get('resume_file')} is missing: not applying with a made-up résumé")
                 files = {"RESUME": (fixed if use_fixed else render.resume_pdf(browser, resume_md, d / f"{name}_resume.pdf")),
-                         "_LETTER_MAKER": (lambda txt, _d=d, _n=name: render.letter_pdf(browser, txt, _d / f"{_n}_cover_letter.pdf", name=profile.get("name", ""), contact=profile.get("contact_line", "")))}
+                         "_LETTER_MAKER": (lambda txt, _d=d, _n=name: render.letter_pdf(browser, txt, _d / f"{_n}_cover_letter.pdf", name=profile.get("name", ""), contact=profile.get("contact_line", ""))),
+                         "_DOC_MAKER": (lambda txt, fname, _d=d, _n=name: render.letter_pdf(browser, txt, _d / f"{_n}_{fname}", name=profile.get("name", ""), contact=profile.get("contact_line", "")))}
                 result = sub.apply(page, job, brain, letter, files, d / "form.png", dry_run, log, acc,
                                    on_click=(None if dry_run else (lambda _k=job.key, _a=row["attempts"]: (clicked.append(1), db.mark_submit(_k, _a + 1)))),
                                    on_stage=note_stage)
@@ -1209,6 +1224,13 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
                 if handoff_on and HUMAN_CHECK.search(blocked_text) and not clicked:
                     db.update(job.key, status="manual", reason=HANDOFF_PREFIX + blocked_text[:300], attempts=row["attempts"] + 1)
                     log("    (on your apply-by-hand list: the site asks for a human check, which the bot never does)")
+                elif handoff_on and HUMAN_CHECK.search(blocked_text):
+                    # the check came up after Submit (Workable's Cloudflare, Lever's hCaptcha) and held it: almost surely nothing
+                    # was sent. On your list with a note to look for their confirmation email first, never retried by the bot.
+                    db.update(job.key, status="manual", reason=HANDOFF_PREFIX + "the site's human check held the submit (look for a "
+                              "confirmation email from them first; if none came, apply by hand): " + blocked_text[:250],
+                              attempts=row["attempts"] + 1)
+                    log("    (on your apply-by-hand list: the site's human check held the submit)")
                 else:
                     db.update(job.key, status="blocked", reason=blocked_text, attempts=row["attempts"] + 1)
                 dead.add(ck)
@@ -1371,6 +1393,66 @@ def _handoff_past(db: DB, min_fit: int, days: int = 14) -> int:
             db.conn.execute("UPDATE jobs SET status='manual', reason=? WHERE key=?",
                             (YOURCALL_PREFIX + "the form asks you to agree to: " + why[34:330], r["key"]))
             n += 1
+    db.conn.commit()
+    return n
+
+
+def _refilter_dec2(db: DB, s: dict, log):
+    """Once (2026-12-02): postings of the last month that rules changed today had dropped are forgotten, so the next search
+    looks at them again with the new rules: pay that starts at $100K+, 'a bachelor's degree or N years', part-time words in
+    the fine print, 'intern' inside 'International' and 'staff' inside 'Staffing', engineering Systems / Operations Engineers,
+    'Work From Home' as a place. Jobs skipped by faults fixed today are tried again (a Built In listing whose employer
+    posting was not found, a Paylocity cover letter that would not attach)."""
+    from .sources import _excluded_word, _tech_out, REMOTE_RX, foreign_place
+    exc = [str(x).lower() for x in s.get("titles_exclude") or []]
+    cut = (datetime.now() - timedelta(days=30)).isoformat(timespec="seconds")
+    gone = []
+    pure_level = re.compile(r"above entry level: (mid|senior|early) \((requires [1-5]\+ yrs)?(; )?(pay starts at \$[\d,]+)?\)\s*$")
+    for r in db.conn.execute("SELECT key, title, reason FROM jobs WHERE status='filtered' AND attempts = 0 AND updated >= ?", (cut,)).fetchall():
+        why, t = r["reason"] or "", (r["title"] or "").lower()
+        loc = re.match(r"location '([^']*)'", why)
+        if (why.startswith("technical, licensed") and t and not _tech_out(t)) \
+                or (why.startswith("title matched exclude list") and t and not any(_excluded_word(k, t) for k in exc)) \
+                or pure_level.match(why) \
+                or re.match(r"not open to you: part-time(; says entry level / new grad)?\s*$", why) \
+                or (loc and REMOTE_RX.search(loc.group(1)) and not foreign_place(loc.group(1))):
+            gone.append(r["key"])
+    db.conn.executemany("DELETE FROM jobs WHERE key=?", [(k,) for k in gone])
+    cut21 = (datetime.now() - timedelta(days=21)).isoformat(timespec="seconds")
+    n_bi = db.conn.execute("UPDATE jobs SET status='queued', attempts=0 WHERE status='skipped' AND updated >= ? AND reason LIKE "
+                           "'listed only on a site whose apply link needs an account%' AND (submitted_at IS NULL OR submitted_at = '')",
+                           (cut21,)).rowcount
+    n_cl = db.conn.execute("UPDATE jobs SET status='queued', attempts=0 WHERE status='skipped' AND reason LIKE 'stuck on step%'"
+                           " AND lower(reason) LIKE '%cover letter%' AND (submitted_at IS NULL OR submitted_at = '')").rowcount
+    db.conn.commit()
+    if gone or n_bi or n_cl:
+        log(f"Rules changed today: {len(gone)} postings dropped by the old rules are looked at again; {n_bi} Built In listings and "
+            f"{n_cl} Paylocity forms that needed a cover letter are tried again")
+
+
+def _handoff_workable_held(db: DB, min_fit: int, days: int = 60) -> int:
+    """Once (2026-12-02): Workable submits logged as 'no confirmation' whose only traffic after Submit was Cloudflare's check
+    (a 'POST <long token>' reply, or no post to Workable's own /apply address). They were never sent, were not on your
+    apply-by-hand list and counted against the per-employer cap. Good matches of the last two months go on the list (the
+    daily tidy then drops the ones whose posting has closed); the rest stop counting as applications."""
+    cutoff = datetime.fromtimestamp(time.time() - days * 86400).isoformat(timespec="seconds")
+    n = 0
+    for r in db.conn.execute("SELECT key, reason, fit FROM jobs WHERE status='unconfirmed' AND updated >= ? AND"
+                             " (apply_url LIKE '%workable.com%' OR source='workable')", (cutoff,)).fetchall():
+        why = r["reason"] or ""
+        if re.search(r"confirmation email|page error after click", why, re.I):
+            continue
+        posts = re.findall(r"(POST|PUT) (\S+) -> (\d+)", why)
+        if posts and any(re.search(r"/apply|candidate|application", p[1], re.I) and p[2].startswith("2") for p in posts):
+            continue                                  # Workable's own server took a post: it may have been sent
+        if (r["fit"] or 0) >= min(min_fit, 60):
+            db.conn.execute("UPDATE jobs SET status='manual', reason=? WHERE key=?",
+                            (HANDOFF_PREFIX + "Workable's Cloudflare check held the submit (look for a confirmation email from them "
+                             "first; if none came, apply by hand): " + why[:200], r["key"]))
+            n += 1
+        else:
+            db.conn.execute("UPDATE jobs SET status='blocked', reason=? WHERE key=?",
+                            ("Cloudflare's human check held the submit (Workable never received it): " + why[:200], r["key"]))
     db.conn.commit()
     return n
 

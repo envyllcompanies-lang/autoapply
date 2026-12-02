@@ -224,7 +224,9 @@ def main():
                 page.screenshot(path=str(d / "landing.jpg"), full_page=False, type="jpeg", quality=45)
                 files = {"RESUME": base / str(cfg.get("resume_file") or "briandelgado_resume.pdf"),
                          "_LETTER_MAKER": (lambda txt, _d=d: render.letter_pdf(browser, txt, _d / "cover_letter.pdf",
-                                                                               name=profile.get("name", ""), contact=profile.get("contact_line", "")))}
+                                                                               name=profile.get("name", ""), contact=profile.get("contact_line", ""))),
+                         "_DOC_MAKER": (lambda txt, fname, _d=d: render.letter_pdf(browser, txt, _d / fname,
+                                                                                  name=profile.get("name", ""), contact=profile.get("contact_line", "")))}
                 resume_md, letter = brain.tailor(job)
                 result = sub.apply(page, job, brain, letter, files, d / "final.png", True, log, acc)
                 log(f"    = {result} (form filled; not submitted)")

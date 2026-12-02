@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write
   actions: write            # lets a finished run start the next one (non-stop mode)
+  models: read              # GitHub's free AI models write answers when the other free models are out for the day
 
 concurrency:
   group: autoapply         # never two runs at once
@@ -81,6 +82,8 @@ jobs:
           CAREERJET_API_KEY: ${{ secrets.CAREERJET_API_KEY }}
           ACCOUNT_PASSWORD: ${{ secrets.ACCOUNT_PASSWORD }}
           DATE_OF_BIRTH: ${{ secrets.DATE_OF_BIRTH }}
+          EEO_RACE: ${{ secrets.EEO_RACE }}
+          GITHUB_TOKEN: ${{ github.token }}
           IMAP_USER: ${{ secrets.IMAP_USER }}
           IMAP_PASS: ${{ secrets.IMAP_PASS }}
         run: python -m autoapply ${{ inputs.dry_run && '--dry-run' || '' }}

@@ -45,7 +45,10 @@ T_MID = re.compile(r"\b(intermediate|experienced|mid[- ]level|specialist iii|con
 # -------------------------------------------------------------------------------------------------------- eligibility
 ALLOW_CONTRACT = False      # main sets it from search.allow_contract: contract and contract-to-hire office roles are applied to
 NOT_ELIGIBLE = [
-    (re.compile(r"\bpart[- ]time\b(?!\s*(or|/)\s*full)", re.I), "part-time"),
+    # ('full-time and part-time openings', 'benefits for part-time employees' in the fine print of a full-time job: not part-time)
+    (re.compile(r"(?<!full[- ]time and )(?<!full[- ]time or )(?<!full[- ]time/)(?<!full[- ]time & )(?<!full[- ]time, )"
+                r"\bpart[- ]time\b(?!\s*(or|/|and|&)\s*full)(?!\s+(employees?|team members?|staff|associates?|workers?|colleagues|"
+                r"positions? (are|is) (also )?available|benefits|eligib))", re.I), "part-time"),
     (re.compile(r"\b(intern|internship|co-?op|summer (associate|analyst|program))\b", re.I), "internship / summer program"),
     (re.compile(r"\bveterans?\b.{0,40}\b(program|transition|only|fellowship)|\b(transition(ing)?|separating) (service ?members?|military)|"
                 r"\bskillbridge\b|\bmilitary spouse", re.I), "veterans / military program"),
@@ -150,10 +153,45 @@ def required_years(desc: str) -> int | None:
             around = low[max(0, m.start() - 60): m.end() + 80]
             if NOT_EXP_CONTEXT.search(low[max(0, m.start() - 25): m.end() + 25]) or not EXP_CONTEXT.search(around):
                 continue
+            if re.search(r"(substitut\w*|count\w* (as|toward|towards|for)|in (lieu|place) of|replac\w*)[^.;]{0,25}$", low[max(0, m.start() - 45): m.start()]):
+                continue         # 'a degree can count toward two years': what the degree is worth, not a requirement
             found.append(a)
+        if found and _degree_alternative(low):
+            found.append(0)      # 'a bachelor's degree or 4 years of related experience': your B.S. meets it
         if found:
             reqs.append(min(found))
+    if reqs:
+        sub = DEGREE_COUNTS.search((desc or "").lower())
+        if sub:                  # 'a bachelor's degree may substitute for 2 years of the experience'
+            return max(0, max(reqs) - _n(sub.group(1)))
     return max(reqs) if reqs else None
+
+
+BACHELOR = re.compile(r"bachelor|\bb\.?\s?[sa]\.?(?![a-z])|\bbs\b|\bba\b|undergraduate degree|(four|4)[- ]year (college |university )?degree|college degree|"
+                      r"university degree|\bdegree\b", re.I)
+NOT_BACHELOR = re.compile(r"master|graduate degree|\bmba\b|ph\.?\s?d|doctor|\bjd\b|juris|associate'?s? degree|high school|\bged\b|diploma", re.I)
+DEGREE_COUNTS = re.compile(r"(?:bachelor'?s?|degree)[^.;]{0,60}?\b(?:may|can|will)?\s*(?:substitute[sd]? for|count[s]? (?:as|toward|towards|for)|"
+                           r"(?:be )?(?:accepted|considered) in (?:lieu|place) of|replace[sd]?)\b[^.;]{0,25}?\b(\d+|one|two|three|four|five)\+?\s*years?", re.I)
+
+
+def _degree_alternative(low: str) -> bool:
+    """Does this requirement offer a bachelor's degree (with no years of its own) as an alternative to its years?
+    'Bachelor's degree or 4 years of related experience', '4 years of experience, or a bachelor's degree in lieu of it',
+    'High school diploma and 3 years, or a bachelor's degree'. Not when the alternative is a master's or other degree you
+    don't hold, when the degree comes with its own years ('a bachelor's and 2 years, or 6 years'), or when the 'or' is
+    inside the degree ('a degree in Business or a related field. 3+ years...')."""
+    num = r"\b(?:\d+|one|two|three|four|five|six|seven|eight|ten)\+?\s*(?:years?|yrs)\b"
+    for m in re.finditer(r"(bachelor[^.;]{0,80}?|\bdegree[^.;]{0,60}?)\b(?:or|in lieu of|instead of)\b([^.;]{0,50})", low):
+        deg, rest = m.group(1), m.group(2)
+        before = low[max(0, m.start() - 50): m.start()]
+        if re.search(num, rest) and not re.search(num, deg) and not NOT_BACHELOR.search(before[-25:] + deg) \
+                and not re.search(r"\band\b[^.;]{0,30}" + num, deg):
+            return True                  # 'bachelor's degree ... or N years'
+    for m in re.finditer(num + r"([^.;]{0,80}?)\b(?:or|in lieu of|instead of)\b([^.;]{0,30}?)(bachelor|\bdegree\b|\bb\.?\s?[sa]\b)", low):
+        tail = low[m.start(3): m.start(3) + 40]
+        if not NOT_BACHELOR.search(m.group(2) + " " + tail) and not re.search(num, m.group(2) + tail):
+            return True                  # 'N years of experience, or a bachelor's degree'
+    return False
 
 
 def classify(title: str, desc: str = "", pay_low: float | None = None, pay_high: float | None = None) -> Level:
@@ -171,7 +209,10 @@ def classify(title: str, desc: str = "", pay_low: float | None = None, pay_high:
             reasons.append(why)
     body = (desc or "")[:12000]
     head = body[:2500]
+    title_full = bool(re.search(r"\bfull[- ]?time\b", title or "", re.I))
     for rx, why in NOT_ELIGIBLE:
+        if why == "part-time" and title_full:
+            continue                                   # 'Grant Finance Specialist | Full-Time': the title settles it
         if (rx.search(body) if "clearance" in why else rx.search(head)) and why not in reasons:
             lv.eligible = False
             reasons.append(why)
@@ -217,11 +258,11 @@ def classify(title: str, desc: str = "", pay_low: float | None = None, pay_high:
         level = max(level, 2)
         reasons.append("requires a graduate degree")
     lo = pay_low or 0
-    if lo >= 130000:
+    # (2026-12-02, your answer) pay that starts at $100K+ no longer marks a posting as above entry level: entry-level
+    # engineering and analyst roles in LA and NYC often start there (Industrial Engineer $125K, Supply Chain Analyst $120K).
+    # Only pay starting at $175K+ still reads as a senior role.
+    if lo >= 175000:
         level = max(level, 3)
-        reasons.append(f"pay starts at ${lo:,.0f}")
-    elif lo >= 100000:
-        level = max(level, 2)
         reasons.append(f"pay starts at ${lo:,.0f}")
     if entry_words and not manages and (yrs is None or yrs <= 2) and title_lvl != 3:
         level = min(level, 0)

@@ -501,6 +501,12 @@ def apply(page, job, brain, cover_letter: str, files: dict, shot, dry_run: bool,
                 log(f"      ? unanswered: {f['label'][:90]!r} kind={f['kind']} options={[o[:30] for o in (f.get('options') or [])][:6]}")
             raise S.Unanswerable("can't truthfully answer required: " + "; ".join(f["label"][:60] for f in missing))
         answers = dict(plan["answers"])
+        if "REFERENCES_NA" in answers.values() and "REFERENCES_NA" not in files:
+            maker = files.get("_DOC_MAKER")
+            if maker:
+                files["REFERENCES_NA"] = maker("References: N/A", "references.pdf")
+            else:
+                answers = {i: (None if v == "REFERENCES_NA" else v) for i, v in answers.items()}
         if "COVER_LETTER" in answers.values() and "COVER_LETTER" not in files:
             want_letter = [f for f in fields if answers.get(f["id"]) == "COVER_LETTER" and f.get("required")]
             letter_txt = brain.lazy_letter(job, required=bool(want_letter))

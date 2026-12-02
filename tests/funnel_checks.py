@@ -907,9 +907,124 @@ def preflight_checks():
     print("ok  Ashby postings are checked against the employer's own feed before any time is spent on them")
 
 
+def dec2_checks():
+    """2026-12-02: Workable's held submits, Greenhouse's own form, consent boxes, race answers, references 'N/A', full-time,
+    day shift, age, a bachelor's degree, pay that starts at $100K+, a degree instead of years, title words inside longer
+    words, engineering systems / operations engineers, part-time fine print, remote place names, interview scheduling."""
+    from zoneinfo import ZoneInfo
+    from autoapply.brain import Brain, race_prefs, race_choice
+    from autoapply import submit as S, interviews as IV
+    # race / ethnicity (made-up answers): the first listed answer, else the next; never a choice that contradicts one
+    p = race_prefs("Hispanic or Latino; Asian")
+    check(race_choice(p, ["Hispanic or Latino", "Asian (Not Hispanic or Latino)", "White"]) == ["Hispanic or Latino"], "race: the first answer")
+    check(race_choice(p, ["American Indian or Alaska Native", "Asian", "Black or African American", "White", "Two or More Races"]) == ["Asian"],
+          "race: the second answer when the first is not listed")
+    check(race_choice(p, ["Asian (Not Hispanic or Latino)", "White (Not Hispanic or Latino)"]) == [], "race: never a choice that contradicts")
+    check(race_choice(p, ["Asian - Hispanic or Latino", "Hispanic or Latino", "Asian"]) == ["Asian - Hispanic or Latino"], "race: a choice naming both")
+    check(set(race_choice(p, ["Hispanic or Latino", "Asian", "White"], multi=True)) == {"Hispanic or Latino", "Asian"}, "race: check all that apply")
+    q = race_prefs("Black or African American; Two or More Races")
+    check(race_choice(q, ["Asian", "Two or More Races", "White"]) == ["Two or More Races"], "race: another pair of answers")
+    check(race_prefs("Decline to self-identify") == [], "race: declining")
+    os.environ["DATE_OF_BIRTH"] = "06/21/2003"
+    os.environ["EEO_RACE"] = "Hispanic or Latino; Asian"
+    try:
+        b = Brain({"facts": {"email": "a@b.org", "phone": "1", "full_name": "Pat Doe", "background_check_consent": "Yes"},
+                   "consent": {"sign_attestations": True, "consent_boxes": True, "terms_with_waivers": True}},
+                  {"name": "Pat Doe", "education": [{"degree": "B.S. Industrial and Systems Engineering", "school": "USC", "date": "2025"}]},
+                  ".", lambda *a: None)
+    finally:
+        os.environ.pop("DATE_OF_BIRTH", None)
+        os.environ.pop("EEO_RACE", None)
+    b.writer = None
+    job = Job("greenhouse", "acme", "1", "Operations Analyst", "Denver, CO", "https://x", "https://x", "Operations role.")
+
+    def ans(label, kind="text", opts=None, question="", context="", extra=()):
+        f = {"id": "f1", "kind": kind, "label": label, "required": True, "options": opts or [], "sel": "", "key": "",
+             "question": question, "context": context}
+        fs = [f] + [dict({"options": [], "sel": "", "key": "", "required": True}, **x, id=f"x{i}") for i, x in enumerate(extra)]
+        return b.map_fields(job, fs, "")["answers"].get("f1")
+    wd = ["Select One", "American Indian or Alaska Native (United States of America)", "Asian (United States of America)",
+          "Black or African American (United States of America)", "Not Specified (United States of America)", "White (United States of America)"]
+    check(ans("Please select the ethnicity which most accurately describes how you identify yourself.*", "combobox", wd)
+          == "Asian (United States of America)", "a race list without the first answer: the second")
+    check(ans("Are you Hispanic or Latino?*", "combobox", ["Select One", "Yes", "No", "I do not wish to answer"]) == "Yes", "Hispanic or Latino: Yes")
+    check(ans("Are you at least 21 years of age?*", "combobox", ["Select One", "Yes", "No"]) == "Yes", "age 21 from the birth date")
+    check(ans("Years Known (required) *", "combobox", ["--", "0-1", "1-3", "3-5"]) == "0-1", "reference: years known")
+    check(ans("May We Contact for Reference? (required) *", "combobox", ["--", "Yes", "No"]) == "No", "references are not contacted")
+    check(ans("Please list three professional references — a current or former manager", "textarea") == "N/A", "references: N/A")
+    check(ans("Please upload a file containing 2–3 professional references", "file") == "REFERENCES_NA", "references: a page saying N/A")
+    check(ans("Job Reference Number", "text") != "N/A", "a job's reference number is not a reference")
+    check(ans("Supervisor Position (required)", "text") == "N/A", "a former supervisor's title")
+    check(ans("Full time or Part time", "combobox", ["Select One", "Full time", "Part time"]) == "Full time", "full time")
+    check(ans("Full-Time, standard working hours", "checkbox_single", extra=[{"kind": "checkbox_single", "label": "Part-Time, standard working hours"}]) is True,
+          "the full-time box is ticked")
+    check(ans("Part-Time, standard working hours", "checkbox_single", extra=[{"kind": "checkbox_single", "label": "Full-Time, standard working hours"}]) == "",
+          "the part-time box is left")
+    check(ans("Temporary", "checkbox_single", extra=[{"kind": "checkbox_single", "label": "Per Diem"}]) is None, "a list of only temp choices stays unanswered")
+    shifts = [{"kind": "checkbox_single", "label": x} for x in ("Swing", "Graveyard", "All shifts listed above")]
+    check(ans("Day", "checkbox_single", extra=shifts) is True, "the day shift is ticked")
+    check(ans("Graveyard", "checkbox_single", extra=[{"kind": "checkbox_single", "label": "Day"}]) == "", "the night shift is left")
+    check(ans("Do you have an Associate's Degree or higher? (required)", "radio", ["Yes", "No"]) == "Yes", "an associate's degree or higher: your B.S.")
+    check(ans("Do you have a Master's degree?", "radio", ["Yes", "No"]) != "Yes", "no master's degree")
+    check(ans("Do you currently have a contractual or statutory notice period with your prior employer?*", "combobox", ["Select One", "Yes", "No"]) == "No",
+          "no notice period")
+    check(ans("I certify that I have read and agree to the above statements", "checkbox_single") is True, "a consent box pointing at the statements above")
+    check(ans("Yes, I have read and consent to the terms and conditions*", "checkbox_single", context="All claims go to binding arbitration.") is True,
+          "a consent box whose terms include arbitration (allowed 2026-12-02)")
+    check(ans("I agree to the Mutual Arbitration Agreement", "checkbox_single") is not True, "a separate arbitration agreement stays your call")
+    check(ans("DISCLOSURE AND GENERAL AUTHORIZATION I understand that a consumer report may be obtained for employment purposes and I release "
+              "the company from all claims", "combobox", ["Select One", "Yes", "No"]) == "Yes", "a background-check authorization")
+    check(ans("Do you consent to processing your personal data for a candidate pool?", "combobox", ["Select One", "Yes", "No"]) == "Yes",
+          "kept on file for later openings")
+    # filters
+    S2 = {"titles_include": ["coordinator", "engineer", "planner", "analyst", "specialist", "recruiter"], "titles_exclude": ["intern", "staff", "senior"],
+          "locations_include": ["remote", "denver", "colorado", "new york", "los angeles"]}
+    J = lambda t, loc="Denver, CO", co="acme": Job("greenhouse", co, "1", t, loc, "", "", "")
+    for t in ("International Planner", "Internal Recruiter", "Staffing Coordinator", "Systems Engineer - MBSE", "Manufacturing Operations Engineer",
+              "Supply Chain Engineer, Avionics"):
+        check(SRC.prefilter(J(t), S2) is None, f"kept: {t}")
+    for t in ("Marketing Coordinator Intern", "Staff Engineer", "IT Systems Engineer", "Network Operations Engineer", "Hardware Engineer"):
+        check(SRC.prefilter(J(t), S2) is not None, f"dropped: {t}")
+    check(SRC.prefilter(J("Project Coordinator", "Work From Home"), S2) is None, "'Work From Home' is remote")
+    check(SRC.government_employer(J("Tax Agent", "Denver, CO", "City and County of Denver")), "City and County of Denver is a government employer")
+    check(level.required_years("Bachelor's degree in Industrial Engineering or 4 years of related work experience.") == 0, "a degree instead of years")
+    check(level.required_years("Master's degree or 3 years of experience") == 3, "a master's you don't have does not replace years")
+    check(level.required_years("Bachelor's degree in Business or a related field required. 3+ years of experience in procurement.") == 3,
+          "an 'or' inside the degree is not an alternative")
+    check(level.required_years("3 years of experience required. A bachelor's degree may substitute for 2 years of the experience.") == 1,
+          "a degree that counts for years")
+    lv = level.classify("Industrial Engineer", "Pay range $125,000 - $140,000. Bachelor's degree required.", 125000, 140000)
+    check(lv.level <= 1, f"pay that starts at $125K is not above entry level by itself: {lv.why()}")
+    check(level.classify("Office Coordinator", "We have full-time and part-time openings. This is a full-time role.").eligible, "part-time fine print")
+    check(not level.classify("Office Coordinator", "This is a part-time position, 20 hours a week.").eligible, "a part-time job is still out")
+    # Workable's Cloudflare check and Greenhouse's own form
+    check(S._cf_challenge("https://apply.workable.com/cdn-cgi/challenge-platform/h/g/flow/ov1/12:34:ab/8e12/" + "x" * 86), "Cloudflare from the whole address")
+    check(S._greenhouse_ids("https://job-boards.greenhouse.io/losangelesfootballclub/jobs/6240755004") == ("losangelesfootballclub", "6240755004"),
+          "a Greenhouse board page")
+    check(S._greenhouse_ids("https://www.lafc.com/careers?gh_jid=6240755004") == (None, "6240755004"), "an employer page with gh_jid")
+    check(S._greenhouse_ids("https://job-boards.greenhouse.io/embed/job_app?for=acme&token=123") == ("acme", "123"), "Greenhouse's embedded form")
+    check(S._greenhouse_ids("https://jobs.lever.co/acme/123") is None, "not Greenhouse")
+    # interview scheduling: availability, conflicts, links, the reply
+    s = IV.settings({})
+    tz = ZoneInfo("America/Denver")
+    now = datetime(2026, 12, 2, 9, 0, tzinfo=tz)
+    check(IV.open_windows(s, [], now=now)[:1] == ["Thursday, Dec 3: 9:00 AM - 5:00 PM MT"], f"open times: {IV.open_windows(s, [], now=now)[:1]}")
+    booked = [datetime(2026, 12, 3, 10, 0, tzinfo=tz)]
+    check(not IV.fits(datetime(2026, 12, 3, 10, 30, tzinfo=tz), s, booked, now=now), "no interview on top of another")
+    check(IV.fits(datetime(2026, 12, 3, 14, 0, tzinfo=tz), s, booked, now=now), "a later time that day is fine")
+    check(not IV.fits(datetime(2026, 12, 5, 10, 0, tzinfo=tz), s, [], now=now), "no weekends")
+    check(not IV.fits(datetime(2026, 12, 2, 15, 0, tzinfo=tz), s, [], now=now), "at least a day's notice")
+    bk, mt = IV.links({"body": '<a href="https://calendly.com/acme/30min">Pick a time</a> https://zoom.us/j/1'})
+    check(bk == "https://calendly.com/acme/30min" and mt == "https://zoom.us/j/1", "booking and meeting links")
+    txt = IV.reply_text(s, {"full_name": "Pat Doe", "phone": "555"}, "Analyst", "Acme", ["Thursday, Dec 3: 9:00 AM - 5:00 PM MT"], "Dana")
+    check(txt.startswith("Hi Dana,") and "Analyst role at Acme" in txt and "Pat Doe" in txt, "the reply")
+    print("ok  2026-12-02: held Workable submits, Greenhouse's own form, consent boxes, race, references, full-time, shifts, age, degree, "
+          "filters, interview scheduling")
+
+
 def run_all() -> list[str]:
     for fn in (rank_checks, snapshot_checks, source_helper_checks, excerpt_checks, allowance_checks, letter_switch_checks, form_fix_checks, personal_answer_checks, new_board_checks, skip_fix_checks, date_box_checks, history_size_checks, group_pick_checks, batch_checks, same_role_checks, second_try_checks,
-               account_record_checks, site_mail_checks, workday_helper_checks, preflight_checks):
+               account_record_checks, site_mail_checks, workday_helper_checks, preflight_checks, dec2_checks):
         try:
             fn()
         except Exception as e:

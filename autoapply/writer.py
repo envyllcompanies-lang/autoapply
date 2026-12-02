@@ -395,7 +395,11 @@ class Writer:
                 raise WriterUnavailable(f"{p['name']}: request too large for this model's free per-minute limit")
             attempt += 1
             if r.status_code == 200:
-                data = r.json()
+                try:
+                    data = r.json()
+                    data["choices"][0]["message"]
+                except Exception:              # a 200 that is not a completion (a portal page, a bare 'OK'): not this provider
+                    raise WriterUnavailable(f"{p['name']}: HTTP 404 not a chat-completions reply ({r.text[:60]!r})")
                 usage = data.get("usage") or {}
                 billed = billed_tokens(usage, est)
                 lim.add_tokens(billed, max(0, int(usage.get("total_tokens") or billed) - billed))

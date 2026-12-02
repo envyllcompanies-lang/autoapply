@@ -634,6 +634,60 @@ def direct_url(job) -> str:
     return url
 
 
+def _greenhouse_ids(url: str):
+    """(board or None, job id) for a link to a Greenhouse job: its board page, its embedded form, or an employer page
+    carrying '?gh_jid='. None for anything else."""
+    u = url or ""
+    if "greenhouse.io" in u:
+        m = re.search(r"greenhouse\.io/embed/job_app\?(?=.*\btoken=(\d+))(?:.*\bfor=([\w-]+))?", u)
+        if m:
+            return (m.group(2), m.group(1))
+        m = re.search(r"greenhouse\.io/([\w-]+)/jobs/(\d+)", u)
+        if m and m.group(1) != "embed":
+            return (m.group(1), m.group(2))
+    m = re.search(r"[?&#]gh_jid=(\d+)", u)
+    return (None, m.group(1)) if m else None
+
+
+def _gh_form_ok(page) -> bool:
+    """Greenhouse's own application form is on the page (its name boxes), not an employer page or an error page."""
+    try:
+        return page.locator("input#first_name, input[name='first_name'], input[name='job_application[first_name]'], "
+                            "input[autocomplete='given-name']").count() > 0
+    except Exception:
+        return False
+
+
+def _greenhouse_own_form(page, url: str):
+    """A Greenhouse job whose board sends visitors to the employer's own career site (LAFC, Lucid Motors, Fried Frank...)
+    lands on that site, where the form loads late or never: 13 'not a real application form' in a week, on pages showing
+    the employer's menus. Greenhouse serves the same form itself, so it is opened there. Pages that already show the form
+    are left alone; when no other address works the page goes back to where it was."""
+    ids = _greenhouse_ids(url)
+    if not ids or ("greenhouse.io" in _host(page.url) and _gh_form_ok(page)):
+        return
+    board, jid = ids
+    alts = ([f"https://job-boards.greenhouse.io/embed/job_app?for={board}&token={jid}"] if board else []) + \
+           [f"https://boards.greenhouse.io/embed/job_app?token={jid}"]
+    for alt in alts:
+        if alt == page.url:
+            continue
+        try:
+            page.goto(alt, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(2500)
+        except Exception:
+            continue
+        if _gh_form_ok(page):
+            _dismiss_cookies(page)
+            return
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(2500)
+        _dismiss_cookies(page)
+    except Exception:
+        pass
+
+
 def open_form(page, url: str) -> str:
     """Open the page and get to the actual application form, whichever way the link is built: the form itself, a description page
     with an Apply button (same tab, new tab, or a link), a form embedded in an iframe, or a listing that needs '/apply' added.
@@ -646,6 +700,7 @@ def open_form(page, url: str) -> str:
     page.wait_for_timeout(2500)
     _dismiss_cookies(page)
     landing = _body_text(page)                 # the posting as first shown, before an Apply button leads away from it
+    _greenhouse_own_form(page, url)
     if "icims.com/jobs/" in page.url:
         _icims_apply(page)
     tried = set()
@@ -1993,6 +2048,35 @@ def _repairs_from_errors(page, fields: list[dict], answers: dict) -> dict:
     return out
 
 
+def _letter_missing(page) -> bool:
+    try:
+        return bool(re.search(r"cover letter (is|was) required|upload (a |your )?cover letter \(required\)|please (upload|attach) (a |your )?cover letter",
+                              _all_errors(page) + " " + page.inner_text("body")[:20000], re.I))
+    except Exception:
+        return False
+
+
+def _attach_by_button(page, rx: str, path) -> bool:
+    """A file attached through a button that opens the file picker itself (no file box in the page until it is pressed)."""
+    try:
+        btns = page.get_by_role("button", name=re.compile(rx, re.I)).filter(visible=True)
+        if not btns.count():
+            btns = page.locator("a, label, [role=button], span").filter(has_text=re.compile(rx, re.I)).filter(visible=True)
+        for i in range(min(btns.count(), 3)):
+            try:
+                with page.expect_file_chooser(timeout=4000) as fc:
+                    btns.nth(i).click()
+                fc.value.set_files(str(path))
+                page.wait_for_timeout(2500)
+                if Path(path).name.split(".")[0][:20].lower() in page.inner_text("body").lower() or not _letter_missing(page):
+                    return True
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return False
+
+
 def _named_missing(err: str, fields: list[dict], answers: dict) -> list[dict]:
     """Fields the site names as missing ('Missing entry for required field: Legal Last Name', 'Legal Last Name is required')
     that the bot had answered: their boxes were emptied after they were filled."""
@@ -2152,7 +2236,11 @@ def submit(page, timeout_ms: int = 20000, btn=None, on_click=None, mail_hint: st
                     body = " ".join(resp.text().split())[:300]
                 except Exception:
                     pass
-                replies.append((rq.method, resp.status, rq.url.split("?")[0][-90:], body, _host(rq.url)))
+                # the human-check test reads the whole address: the shortened one kept for the log ends in Cloudflare's long
+                # token, so '/cdn-cgi/challenge-platform/' was cut off and Workable's check passed as 'submitted, not
+                # confirmed' (86 jobs in 45 days never sent and never put on your apply-by-hand list)
+                replies.append((rq.method, resp.status, rq.url.split("?")[0][-90:], body, _host(rq.url),
+                                _cf_challenge(rq.url) or _cf_challenge(body)))
         except Exception:
             pass
     try:
@@ -2207,8 +2295,13 @@ def submit(page, timeout_ms: int = 20000, btn=None, on_click=None, mail_hint: st
         errs = _page_errors(page)
         tail = " ".join(page.inner_text("body").split())[-220:]
         said = _server_said(replies, site_host)
-        if replies and all(_cf_challenge(r[2]) for r in replies):
+        if replies and all((r[5] if len(r) > 5 else _cf_challenge(r[2])) for r in replies):
             raise Blocked("Cloudflare's human check held the submit (the form only talked to the check, not the employer)")
+        if replies and _workable(site_host) and not any(200 <= r[1] < 300 and not (r[5] if len(r) > 5 else False)
+                                                        and re.search(r"/apply|/candidates?|/applications?", r[2], re.I) for r in replies):
+            # Workable's form posts the application to its own '/apply' address once its Cloudflare check lets it through:
+            # no such accepted post means the check held it
+            raise Blocked("Cloudflare's human check held the submit (Workable never received the application)")
         if said.startswith("REJECTED"):
             raise NotSubmitted(f"the site's server refused the application: {said[9:]}")
         if not replies and re.search(r"submitting|sending|please wait|processing", tail, re.I):
@@ -2244,6 +2337,10 @@ def _own_cover(btn) -> bool:
 def _cf_challenge(url: str) -> bool:
     """Cloudflare Turnstile / challenge-platform traffic ('/cdn-cgi/challenge-platform/...', ids like '...-1.2.1.1-...')."""
     return bool(re.search(r"cdn-cgi/challenge|challenges\.cloudflare|turnstile|-\d\.\d\.\d\.\d-", url or "", re.I))
+
+
+def _workable(host: str) -> bool:
+    return bool(re.search(r"(^|\.)workable\.com$", host or "", re.I))
 
 
 def _host(url: str) -> str:
@@ -2454,6 +2551,18 @@ def _apply_generic(page, job, brain, cover_letter: str, files: dict[str, Path], 
             if fixes:
                 repairs.update(fixes)
                 log(f"      (the site rejected some answers; retrying with: {', '.join(k[:30] for k in fixes)[:150]})")
+        if stuck >= 1 and _letter_missing(page) and not any(f["kind"] == "file" and re.search(r"cover", f.get("label", ""), re.I) for f in fields):
+            # Paylocity: 'Cover Letter is required' with no upload box among the fields: its 'Select Cover Letter' button opens
+            # the file picker itself (the step came back three times and the job was dropped, 2026-11-25)
+            if "COVER_LETTER" not in files:
+                letter_txt = brain.lazy_letter(job, required=True)
+                if letter_txt:
+                    (shot.parent / "cover_letter.txt").write_text(letter_txt)
+                    files["COVER_LETTER"] = files["_LETTER_MAKER"](letter_txt)
+            if files.get("COVER_LETTER") and _attach_by_button(page, r"(select|upload|attach|add|choose) (a |your )?cover letter|cover letter", files["COVER_LETTER"]):
+                log("      (cover letter attached through the site's own 'Select Cover Letter' button)")
+                stuck = 0
+                prev_sig = None
         if stuck >= 2:
             raise Unanswerable(f"stuck on step {step}; page says: {_page_errors(page) or 'nothing'}; "
                                f"fields flagged: {_invalid_labels(page) or 'none'}; buttons: {_visible_buttons(page)[:160]}")
@@ -2474,6 +2583,13 @@ def _apply_generic(page, job, brain, cover_letter: str, files: dict[str, Path], 
                 if f["id"] in unans:
                     log(f"      ? unanswered: {f['label'][:90]!r} kind={f['kind']} options={[o[:30] for o in (f.get('options') or [])][:6]}")
             raise Unanswerable("can't truthfully answer required: " + "; ".join(missing))
+        if "REFERENCES_NA" in plan["answers"].values() and "REFERENCES_NA" not in files:
+            # a required 'upload your references' box: you give no references, so a page that says 'References: N/A'
+            maker = files.get("_DOC_MAKER")
+            if maker:
+                files["REFERENCES_NA"] = maker("References: N/A", "references.pdf")
+            else:
+                plan["answers"] = {k: (None if v == "REFERENCES_NA" else v) for k, v in plan["answers"].items()}
         if "COVER_LETTER" in plan["answers"].values() and "COVER_LETTER" not in files:
             need = [f for f in fields if plan["answers"].get(f["id"]) == "COVER_LETTER" and f.get("required")]
             letter_txt = brain.lazy_letter(job, required=bool(need))   # a full one-page letter, written only when a form has a cover-letter upload
