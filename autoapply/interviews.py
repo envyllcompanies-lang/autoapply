@@ -815,6 +815,8 @@ def redo_approved(cfg: dict, db, company_name, log=print, search=None, send=None
         done.append(f"{label}: sent to {their}, as a reply to their email \"{(m.get('subject') or '')[:70]}\"")
     db.conn.commit()
     db.meta_set(REDO_ID, datetime.now().isoformat(timespec="seconds"))
+    # only availability that couldn't be scheduled or sent needs you; a withdrawal that couldn't go out doesn't matter
+    done = [d for d in done if not (d.startswith("Withdrawal:") and "NEEDS YOU" in d)]
     needs = [d for d in done if "NEEDS YOU" in d]
     rest = [d for d in done if "NEEDS YOU" not in d]
     report = (("COULDN'T SCHEDULE OR SEND (these need you):\n" + "\n".join(needs) + "\n\n" if needs else
