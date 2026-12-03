@@ -499,17 +499,80 @@ def fill_pay(db, rows):
 def schedule_list(db, company_name=None) -> list[str]:
     """(2026-12-03, your request) The jobs whose employer asked you to interview, newest first, each as
     'Position @ Company, Location, Wage' and then the link to the listing. You schedule them yourself."""
-    rows = db.conn.execute("SELECT * FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
-                           "ORDER BY outcome_at DESC").fetchall()
-    fill_pay(db, rows)
-    rows = db.conn.execute("SELECT * FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
-                           "ORDER BY outcome_at DESC").fetchall()
+    q = ("SELECT * FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
+         "AND coalesce(iv_state,'')='' ORDER BY outcome_at DESC")
+    fill_pay(db, db.conn.execute(q).fetchall())
+    rows = db.conn.execute(q).fetchall()
     out = []
     for i, r in enumerate(rows, 1):
         co = company_name(r) if company_name else (r["company"] or "")
         pay = (r["pay"] if "pay" in r.keys() else "") or "pay not listed"
         out.append(f"{i}. {r['title'].strip()} @ {co} — {r['location'] or 'location not listed'} — {pay}\n   {r['url'] or r['apply_url']}")
     return out
+
+
+WITHDRAW_RX = re.compile(r"withdraw|no longer (interested|pursuing|considering)|decline (the|this|your) (interview|invitation)|"
+                         r"accepted (another|a different) (offer|position)|not (be )?moving forward", re.I)
+
+
+def living_list(cfg: dict, db, company_name, log=print, search=None, send=None, now: float | None = None) -> int:
+    """(2026-12-03, your request) A living list of interviews you can schedule, emailed to you whenever a new invitation
+    arrives. An invitation leaves the list once you have answered it: an email from you to that employer after the
+    invitation (availability sent; one saying you withdraw counts as withdrawn), a booking confirmation or calendar
+    invitation from them, or a time booked by the bot. Returns how many are still open."""
+    import os
+    from . import mailbox, outcomes
+    if not mailbox.configured():
+        return 0
+    now = now or time.time()
+    if search is None and now - float(db.meta_get("living_list_at", "0") or 0) < 30 * 60:
+        return -1
+    db.meta_set("living_list_at", str(now))
+    ensure(db)
+    rows = db.conn.execute("SELECT * FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
+                           "AND coalesce(iv_state,'')=''").fetchall()
+    if not rows:
+        return 0
+    oldest = min(datetime.fromisoformat(r["outcome_at"]).timestamp() for r in rows if r["outcome_at"]) - 86400
+    srch = search or mailbox.search
+    try:
+        sent = srch(oldest, "", ("[Gmail]/Sent Mail",), max_n=300)
+        inbox = srch(oldest, "invitation OR confirmed OR scheduled OR booked OR accepted", ("INBOX",), max_n=200)
+    except Exception as e:
+        log(f"  interview list: inbox not read ({str(e)[:80]})")
+        return -1
+    me = os.environ.get("IMAP_USER", "").lower()
+    for r in rows:
+        co = company_name(r)
+        at = datetime.fromisoformat(r["outcome_at"]).timestamp() if r["outcome_at"] else 0
+        mine = [m for m in sent if m["ts"] > at and me not in (m.get("to") or "").lower()
+                and mailbox.names_employer(co, {"subject": m.get("subject"), "from": m.get("to"), "body": m.get("body")})]
+        state = ""
+        if any(WITHDRAW_RX.search(outcomes.plain(m.get("body") or "")[:1500]) for m in mine):
+            state = "withdrawn"
+        elif any(m["ts"] > at and re.search(r"\b(invitation|confirmed|scheduled|booked|accepted)\b", m.get("subject") or "", re.I)
+                 and mailbox.names_employer(co, m) for m in inbox):
+            state = "scheduled"
+        elif mine:
+            state = "replied"
+        elif db.conn.execute("SELECT 1 FROM interviews WHERE job_key=? AND action='booked'", (r["key"],)).fetchone():
+            state = "scheduled"
+        if state:
+            db.conn.execute("UPDATE jobs SET iv_state=? WHERE key=?", (state, r["key"]))
+    db.conn.commit()
+    open_rows = db.conn.execute("SELECT key FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
+                                "AND coalesce(iv_state,'')=''").fetchall()
+    keys = {r["key"] for r in open_rows}
+    told = set(filter(None, (db.meta_get("living_list_told", "") or "").split("|")))
+    if keys - told:                       # a new invitation: the whole current list goes to you
+        lines = schedule_list(db, company_name)
+        text = ("Interviews you can schedule right now (position @ company - place - pay, then the listing):\n\n" +
+                "\n".join(lines) + "\n\nEach one leaves this list once you send availability, book a time or withdraw. "
+                "Tell me in chat which numbers to schedule.\n")
+        (send or _send)(cfg, me, f"Interviews to schedule ({len(lines)})", text, "")
+        log(f"  interview list: emailed to you ({len(keys - told)} new)")
+    db.meta_set("living_list_told", "|".join(sorted(keys)))
+    return len(keys)
 
 
 def answer_query(cfg: dict, db, company_name, log=print, search=None, send=None) -> bool:

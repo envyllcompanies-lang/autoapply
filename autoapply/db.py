@@ -35,7 +35,8 @@ class DB:
                           ("submitted_at", "TEXT"),    # when Submit was clicked; set BEFORE the click, never cleared by a retry rule
                           ("followup", "TEXT"),        # an email from the employer asking for something more
                           ("posted", "TEXT"),          # when the posting went up, where the source says so (newer ones are checked first)
-                          ("pay", "TEXT")):            # the pay the posting names ('$70,000 - $85,000 a year'), kept for your interview list         # when the posting went up, where the source says so (newer ones are checked first)
+                          ("pay", "TEXT"),
+                          ("iv_state", "TEXT")):       # an interview invitation: '' open, replied / scheduled / withdrawn            # the pay the posting names ('$70,000 - $85,000 a year'), kept for your interview list         # when the posting went up, where the source says so (newer ones are checked first)
             try:
                 self.conn.execute(f"ALTER TABLE jobs ADD COLUMN {col} {kind}")
             except sqlite3.OperationalError:
