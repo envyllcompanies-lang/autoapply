@@ -609,3 +609,98 @@ if __name__ == "__main__":       # python -m autoapply.interviews list
     from .db import DB
     for line in schedule_list(DB(sys.argv[2] if len(sys.argv) > 2 else "applications.db")) or ["No interview invitations right now."]:
         print(line)
+
+
+# --------------------------------------------------------------------------------------------- replies you approved
+APPROVED = {   # (2026-12-03) the replies you read and approved in chat; each is sent once, in the employer's own thread
+    "id": "2026-12-03-a",
+    "schedule": {
+        "greenhouse:affirm:8215380003": (
+            "Thanks for reaching out, I'm excited to talk about the Licensing Specialist role. Keeping a company's licenses "
+            "organized and on schedule across a lot of states is the kind of detail work I like.\n\n"
+            "I'm free weekdays after 4:15 PM Mountain. Monday, Tuesday or Wednesday next week anytime from 4:15 to 7:00 would "
+            "work, but I can make another time work if that's easier for you.", "Thanks,"),
+        "bamboohr:curtinmaritime:412": (
+            "Thank you for getting back to me. I'd really like to learn more about the Associate Project Manager role, "
+            "especially how projects are run on the marine construction side.\n\n"
+            "I'm available weekdays after 4:15 PM Mountain (3:15 PM your time). Next Monday through Wednesday are all open for "
+            "me after then, and I'm happy to adjust if something else fits better.", "Best,"),
+        "greenhouse:branch:8207561003": (
+            "Thanks for the note. I'd love to talk about the Compliance Analyst role. My background in industrial and systems "
+            "engineering is a lot of process and documentation work, so this felt like a natural fit.\n\n"
+            "I'm open weekdays after 4:15 PM Mountain. Monday, Tuesday or Wednesday next week would all work, and I can move "
+            "things around if you need a different time.", "Thanks,"),
+        "workday:onni:R-102444": (
+            "Thank you for reaching out about the Development Coordinator position. I'm very interested, and the chance to "
+            "work on projects in LA is a big part of why I applied.\n\n"
+            "I'm available weekdays after 4:15 PM Mountain, which is 3:15 PM in LA. Next Monday through Wednesday all work for "
+            "me after that time, and I'm flexible if another day is better.", "Best,"),
+    },
+    "withdraw": ["workday:ryder:R186486", "greenhouse:careerteam:4752925005", "greenhouse:spacex:8961601002",
+                 "greenhouse:redpeak:4478572009", "workday:mksinst:R21941-1",
+                 "greenhouse:freedomcare:jb-https-freedomcare-com-jobs-8046120003-gh_jid-8046120003",
+                 "paylocity:Gunnison County:jb-s-recruiting-paylocity-com-recruiting-Jobs-Details-4657268"],
+}
+ROLE_NAMES = {"workday:ryder:R186486": "Operations Management Trainee", "greenhouse:careerteam:4752925005": "Systems Analyst",
+              "greenhouse:spacex:8961601002": "Production Coordinator",
+              "greenhouse:redpeak:4478572009": "Resident Services Specialist", "workday:mksinst:R21941-1": "Associate Production Planner",
+              "greenhouse:freedomcare:jb-https-freedomcare-com-jobs-8046120003-gh_jid-8046120003": "Credentialing and Office Operations Specialist",
+              "paylocity:Gunnison County:jb-s-recruiting-paylocity-com-recruiting-Jobs-Details-4657268": "Administrative Generalist"}
+
+
+def send_approved(cfg: dict, db, company_name, log=print, search=None, send=None) -> dict:
+    """Send the replies in APPROVED once: each as a reply to that employer's interview invitation (found in your inbox),
+    opening with the recruiter's first name ('Hi there,' for a team inbox). An employer whose invitation can't be found,
+    or whose invitation came from a no-reply address, gets nothing. You get one email saying exactly what went out."""
+    import os
+    from . import mailbox, outcomes
+    if not mailbox.configured() or db.meta_get("approved_sent", "") == APPROVED["id"]:
+        return {}
+    try:
+        msgs = (search or mailbox.search)(time.time() - 45 * 86400, outcomes.GMAIL_QUERY, ("INBOX",), max_n=400)
+    except Exception as e:
+        log(f"  approved replies: inbox not read ({str(e)[:80]}), tried next run")
+        return {}
+    full = str((cfg.get("facts") or {}).get("full_name") or "").strip()
+    first_me = full.split()[0] if full else ""
+    sent, skipped = [], []
+    plan = [(k, "schedule") for k in APPROVED["schedule"]] + [(k, "withdraw") for k in APPROVED["withdraw"]]
+    for key, kind in plan:
+        r = db.conn.execute("SELECT * FROM jobs WHERE key=?", (key,)).fetchone()
+        if not r:
+            skipped.append(f"{key}: not in your history")
+            continue
+        co = company_name(r)
+        inv = [m for m in msgs if mailbox.names_employer(co, m) and outcomes.classify(m.get("subject", ""), m.get("body", "")) == "interview"]
+        if not inv:
+            skipped.append(f"{r['title'].strip()} @ {co}: its invitation email was not found")
+            continue
+        m = max(inv, key=lambda x: x["ts"])
+        if NO_REPLY.search(parseaddr(m.get("from") or "")[1]):
+            skipped.append(f"{r['title'].strip()} @ {co}: the invitation came from a no-reply address ({parseaddr(m.get('from'))[1]})")
+            continue
+        greet = f"Hi {_first_name(m.get('from') or '')}," if _first_name(m.get("from") or "") else "Hi there,"
+        if kind == "schedule":
+            body, close = APPROVED["schedule"][key]
+            text = f"{greet}\n\n{body}\n\n{close}\n{full}\n"
+        else:
+            role = ROLE_NAMES.get(key) or r["title"].strip()
+            text = (f"{greet}\n\nThank you for reaching out about the {role} position. I've decided to withdraw my application, "
+                    f"so I don't want to take up a spot on your schedule.\n\nThanks again for considering me.\n\n{first_me}\n")
+        try:
+            (send or _send)(cfg, m.get("from") or "", m.get("subject") or "", text, m.get("message_id") or "")
+        except Exception as e:
+            skipped.append(f"{r['title'].strip()} @ {co}: sending failed ({str(e)[:60]})")
+            continue
+        db.conn.execute("UPDATE jobs SET iv_state=? WHERE key=?", ("replied" if kind == "schedule" else "withdrawn", key))
+        sent.append(f"{'Availability' if kind == 'schedule' else 'Withdrawal'}: {r['title'].strip()} @ {co} -> {parseaddr(m.get('from'))[1]}")
+    db.conn.commit()
+    db.meta_set("approved_sent", APPROVED["id"])
+    me = os.environ.get("IMAP_USER", "")
+    report = "Sent:\n" + ("\n".join(sent) or "(none)") + "\n\nNot sent (handle these yourself):\n" + ("\n".join(skipped) or "(none)") + "\n"
+    try:
+        (send or _send)(cfg, me, "Interview replies sent", report, "")
+    except Exception:
+        pass
+    log(f"  approved replies: {len(sent)} sent, {len(skipped)} not sent (report emailed to you)")
+    return {"sent": sent, "skipped": skipped}
