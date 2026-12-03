@@ -528,6 +528,16 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
             interviews.living_list(cfg, db, co_name, log)    # ...and on its own whenever a new invitation arrives
         except Exception as e:
             log(f"  interviews: skipped this run ({str(e)[:100]})")
+            try:          # a failure here could mean an interview went unscheduled: you hear about it once a day at most
+                from . import interviews as _iv
+                me = os.environ.get("IMAP_USER", "")
+                day = datetime.now().strftime("%Y-%m-%d")
+                if me and db.meta_get("interviews_fail_told", "") != day:
+                    db.meta_set("interviews_fail_told", day)
+                    _iv._send(cfg, me, "Interview scheduling hit an error",
+                              f"The interview step failed this run and will try again next run:\n{str(e)[:300]}\n", new_thread=True)
+            except Exception:
+                pass
     try:                  # cold outreach to Los Angeles employers (sends only when outreach.send is true)
         OUTREACH.update(outreach.run(cfg, db, co_name, base, log, OUTREACH_NOTES, dry_run=dry_run) or {})
     except Exception as e:

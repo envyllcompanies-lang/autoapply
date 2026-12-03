@@ -815,10 +815,16 @@ def redo_approved(cfg: dict, db, company_name, log=print, search=None, send=None
         done.append(f"{label}: sent to {their}, as a reply to their email \"{(m.get('subject') or '')[:70]}\"")
     db.conn.commit()
     db.meta_set(REDO_ID, datetime.now().isoformat(timespec="seconds"))
-    report = ("Some of this morning's interview replies went to your own inbox instead of the employer (the bot mistook its "
-              "own summary email for their invitation). That's fixed. Here's where each one stands now:\n\n" + "\n".join(done) + "\n")
+    needs = [d for d in done if "NEEDS YOU" in d]
+    rest = [d for d in done if "NEEDS YOU" not in d]
+    report = (("COULDN'T SCHEDULE OR SEND (these need you):\n" + "\n".join(needs) + "\n\n" if needs else
+               "Everything went through, nothing needs you.\n\n") +
+              "Done:\n" + ("\n".join(rest) or "(none)") + "\n\n"
+              "Why this email: some of this morning's interview replies went to your own inbox instead of the employer "
+              "(the bot mistook its own summary email for their invitation). That's fixed, and this is where each one stands now.\n")
+    subject = f"Interview replies: {len(needs)} couldn't be scheduled or sent" if needs else "Interview replies: all done"
     try:
-        (send or _send)(cfg, os.environ.get("IMAP_USER", ""), "Interview replies: corrected", report, new_thread=True)
+        (send or _send)(cfg, os.environ.get("IMAP_USER", ""), subject, report, new_thread=True)
     except Exception:
         pass
     log(f"  approved replies check: {len(done)} reviewed (report emailed to you)")
@@ -857,9 +863,25 @@ def send_one_off(cfg: dict, db, log=print, send=None) -> bool:
     me = os.environ.get("IMAP_USER", "")
     if not phone:
         log("  one-off email: held, facts.phone is missing from your config")
+        if me and not db.meta_get("one_off_held_told", ""):
+            db.meta_set("one_off_held_told", "1")
+            (send or _send)(cfg, me, f"Not sent: {ONE_OFF['subject']}",
+                            f"The email to {ONE_OFF['to']} is on hold: your phone number is missing from your config.\n", new_thread=True)
         return False
     text = ONE_OFF["body"].format(phone=phone)
-    (send or _send)(cfg, ONE_OFF["to"], ONE_OFF["subject"], text, new_thread=True, sender=ONE_OFF["sender"])
+    try:
+        (send or _send)(cfg, ONE_OFF["to"], ONE_OFF["subject"], text, new_thread=True, sender=ONE_OFF["sender"])
+    except Exception as e:
+        log(f"  one-off email: sending failed ({str(e)[:80]}), tried again next run")
+        if me and not db.meta_get("one_off_fail_told", ""):
+            db.meta_set("one_off_fail_told", "1")
+            try:
+                (send or _send)(cfg, me, f"Not sent yet: {ONE_OFF['subject']}",
+                                f"Sending the email to {ONE_OFF['to']} failed ({str(e)[:120]}). The bot tries again next run.\n",
+                                new_thread=True)
+            except Exception:
+                pass
+        return False
     db.meta_set("one_off_sent", ONE_OFF["id"])
     log(f"  one-off email: sent to {ONE_OFF['to']}")
     if me:
