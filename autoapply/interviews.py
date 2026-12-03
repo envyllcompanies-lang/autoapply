@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 import time
 from datetime import datetime, timedelta, date
-from email.utils import parseaddr, make_msgid
+from email.utils import parseaddr
 
 DEFAULTS = {"enabled": True, "book_links": True, "reply_with_times": True, "timezone": "America/Denver",
             "days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "hours": "09:00-17:00", "min_notice_hours": 24,
@@ -454,20 +454,22 @@ def _book_in_own_browser(url: str, s: dict, facts: dict, booked: list, log):
             b.close()
 
 
-def _send(cfg: dict, to: str, subject: str, text: str, reply_to_id: str = ""):
+def _send(cfg: dict, to: str, subject: str, text: str, reply_to_id: str = "", new_thread: bool = False, sender: str = ""):
     import os
     import smtplib
     import ssl
     from email.message import EmailMessage
-    from email.utils import formatdate
     user, pw = os.environ["IMAP_USER"], os.environ["IMAP_PASS"]
     f = cfg.get("facts") or {}
     msg = EmailMessage()
-    msg["From"] = f"{f.get('full_name', '')} <{user}>" if f.get("full_name") else user
+    shown = sender or f.get("full_name") or ""
+    msg["From"] = f"{shown} <{user}>" if shown else user
     msg["To"] = to
-    msg["Subject"] = subject if subject.lower().startswith("re:") else f"Re: {subject}"
-    msg["Date"] = formatdate(localtime=False)
-    msg["Message-ID"] = make_msgid()
+    msg["Subject"] = subject if new_thread or subject.lower().startswith("re:") else f"Re: {subject}"
+    # Your local time and no Message-ID of our own: Gmail adds its own, so the headers match an email sent from Gmail.
+    from email.utils import format_datetime
+    from zoneinfo import ZoneInfo
+    msg["Date"] = format_datetime(datetime.now(ZoneInfo("America/Denver")))
     if reply_to_id:
         msg["In-Reply-To"] = reply_to_id
         msg["References"] = reply_to_id
@@ -705,3 +707,50 @@ def send_approved(cfg: dict, db, company_name, log=print, search=None, send=None
         pass
     log(f"  approved replies: {len(sent)} sent, {len(skipped)} not sent (report emailed to you)")
     return {"sent": sent, "skipped": skipped}
+
+
+# ------------------------------------------------------------------------------------------ one-off emails you approved
+ONE_OFF = {   # (2026-12-03) approved in chat; sent once from your inbox, on a weekday during business hours. {phone} comes from facts.phone in your private config.
+    "id": "2026-12-03-audia",
+    "to": "baudia@goaudia.com",
+    "subject": "Following up from Cornerstone",
+    "sender": "Brian Delgado-Ortega",
+    "body": (
+        "Hi Brian,\n\n"
+        "Thank you for coming out to Cornerstone, and for taking a few minutes to talk with me after the presentation. "
+        "I'm the USC Industrial and Systems Engineering grad who mentioned I was interested in consulting.\n\n"
+        "I really enjoyed the talk. Working with companies that make a positive impact is something I care a lot about, "
+        "and I'd love to hear more about what you do and how you got into it.\n\n"
+        "You mentioned your assistant could help set up a call, so I'm happy to work around your schedule. I'm usually "
+        "free weekdays after 4:15 PM MST, and my cell is {phone}.\n\n"
+        "Looking forward to talking.\n\n"
+        "Best,\nBrian Delgado-Ortega\n"),
+}
+
+
+def send_one_off(cfg: dict, db, log=print, send=None) -> bool:
+    """Send ONE_OFF once, then email you a copy of exactly what went out. Held (and reported) if the phone is missing."""
+    import os
+    from . import mailbox
+    if not mailbox.configured() or db.meta_get("one_off_sent", "") == ONE_OFF["id"]:
+        return False
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo("America/Denver"))
+    if now.weekday() >= 5 or not (8 * 60 <= now.hour * 60 + now.minute <= 17 * 60 + 30):
+        log("  one-off email: waiting for weekday business hours (8:00 AM to 5:30 PM MST)")
+        return False
+    phone = str((cfg.get("facts") or {}).get("phone") or "").strip()
+    me = os.environ.get("IMAP_USER", "")
+    if not phone:
+        log("  one-off email: held, facts.phone is missing from your config")
+        return False
+    text = ONE_OFF["body"].format(phone=phone)
+    (send or _send)(cfg, ONE_OFF["to"], ONE_OFF["subject"], text, new_thread=True, sender=ONE_OFF["sender"])
+    db.meta_set("one_off_sent", ONE_OFF["id"])
+    log(f"  one-off email: sent to {ONE_OFF['to']}")
+    if me:
+        try:
+            (send or _send)(cfg, me, f"Sent: {ONE_OFF['subject']}", f"This went to {ONE_OFF['to']}:\n\n{text}", new_thread=True)
+        except Exception:
+            pass
+    return True
