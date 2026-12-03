@@ -1177,6 +1177,12 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
                 files = {"RESUME": (fixed if use_fixed else render.resume_pdf(browser, resume_md, d / f"{name}_resume.pdf")),
                          "_LETTER_MAKER": (lambda txt, _d=d, _n=name: render.letter_pdf(browser, txt, _d / f"{_n}_cover_letter.pdf", name=profile.get("name", ""), contact=profile.get("contact_line", ""))),
                          "_DOC_MAKER": (lambda txt, fname, _d=d, _n=name: render.letter_pdf(browser, txt, _d / f"{_n}_{fname}", name=profile.get("name", ""), contact=profile.get("contact_line", "")))}
+                try:              # the posting's pay, for your list of interviews to schedule
+                    _lo, _hi = level.pay_range(job.description or "")
+                    if _lo:
+                        db.conn.execute("UPDATE jobs SET pay=? WHERE key=?", (pay_text(_lo, _hi), job.key))
+                except Exception:
+                    pass
                 result = sub.apply(page, job, brain, letter, files, d / "form.png", dry_run, log, acc,
                                    on_click=(None if dry_run else (lambda _k=job.key, _a=row["attempts"]: (clicked.append(1), db.mark_submit(_k, _a + 1)))),
                                    on_stage=note_stage)
@@ -1395,6 +1401,12 @@ def _handoff_past(db: DB, min_fit: int, days: int = 14) -> int:
             n += 1
     db.conn.commit()
     return n
+
+
+def pay_text(lo, hi) -> str:
+    if hi and hi != lo:
+        return f"${lo:,.0f} - ${hi:,.0f} a year"
+    return f"${lo:,.0f} a year"
 
 
 def _refilter_dec2(db: DB, s: dict, log):

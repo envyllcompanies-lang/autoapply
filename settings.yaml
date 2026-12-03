@@ -234,8 +234,8 @@ interviews:                 # (2026-12-02) interview scheduling (autoapply/inter
                             # or, when the email asks for your availability, a reply with open times goes back from your inbox.
                             # Each one is at the top of your summary email.
   enabled: true
-  book_links: true          # book the earliest open time inside the hours below
-  reply_with_times: true    # reply to 'what times work for you?' with three open stretches of the hours below
+  book_links: false         # (2026-12-03) semi-manual: you schedule yourself; the bot books nothing
+  reply_with_times: false   # (2026-12-03) semi-manual: the bot sends no replies; your email lists the invitations instead
   timezone: America/Denver
   days: [Mon, Tue, Wed, Thu, Fri]
   hours: "16:15-19:00"      # (2026-12-03, your answer) weekdays after 4:15 PM Mountain; nothing is booked or offered earlier

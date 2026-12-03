@@ -474,3 +474,24 @@ def _send(cfg: dict, to: str, subject: str, text: str, reply_to_id: str = ""):
     with smtplib.SMTP_SSL(os.environ.get("SMTP_HOST", "smtp.gmail.com"), 465, context=ssl.create_default_context(), timeout=30) as smtp:
         smtp.login(user, pw)
         smtp.send_message(msg)
+
+
+# ------------------------------------------------------------------------------------------- your list to schedule from
+def schedule_list(db, company_name=None) -> list[str]:
+    """(2026-12-03, your request) The jobs whose employer asked you to interview, newest first, each as
+    'Position @ Company, Location, Wage' and then the link to the listing. You schedule them yourself."""
+    rows = db.conn.execute("SELECT * FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
+                           "ORDER BY outcome_at DESC").fetchall()
+    out = []
+    for i, r in enumerate(rows, 1):
+        co = company_name(r) if company_name else (r["company"] or "")
+        pay = (r["pay"] if "pay" in r.keys() else "") or "pay not listed"
+        out.append(f"{i}. {r['title'].strip()} @ {co} — {r['location'] or 'location not listed'} — {pay}\n   {r['url'] or r['apply_url']}")
+    return out
+
+
+if __name__ == "__main__":       # python -m autoapply.interviews list
+    import sys
+    from .db import DB
+    for line in schedule_list(DB(sys.argv[2] if len(sys.argv) > 2 else "applications.db")) or ["No interview invitations right now."]:
+        print(line)
