@@ -9,6 +9,7 @@ from __future__ import annotations
 import email
 import html
 import imaplib
+from email.utils import parseaddr
 import os
 import re
 import time
@@ -232,10 +233,12 @@ def _recent(since_ts: float, n: int = 25, folders=("INBOX",)):
             pass
 
 
-def search(since_ts: float, gmail_query: str = "", folders=("INBOX",), max_n: int = 400) -> list[dict]:
+def search(since_ts: float, gmail_query: str = "", folders=("INBOX",), max_n: int = 400, include_own: bool = False) -> list[dict]:
     """Parsed emails (newest first, at most max_n per folder) that arrived after since_ts. On Gmail, gmail_query (Gmail's
     own search words, e.g. 'interview OR unfortunately') narrows the list on the server first, so a month of mail costs a
-    few dozen downloads instead of thousands; elsewhere every email since that day is read."""
+    few dozen downloads instead of thousands; elsewhere every email since that day is read.
+    Emails from your own address (the bot's summaries and lists, anything you sent yourself) are left out of every folder
+    except Sent, so they are never taken for an employer's email; include_own=True keeps them (your 'interviews' request)."""
     user, pw = os.environ["IMAP_USER"], os.environ["IMAP_PASS"]
     imap = imaplib.IMAP4_SSL(os.environ.get("IMAP_HOST", "imap.gmail.com"), timeout=30)
     out: list[dict] = []
@@ -263,6 +266,9 @@ def search(since_ts: float, gmail_query: str = "", folders=("INBOX",), max_n: in
                     _, d = imap.uid("fetch", u, "(BODY.PEEK[])")
                     info = parse_message(next(part[1] for part in d if isinstance(part, tuple)))
                 except Exception:
+                    continue
+                own = parseaddr(info.get("from") or "")[1].lower() == user.lower()
+                if own and not include_own and "sent" not in folder.lower():
                     continue
                 if info["ts"] >= since_ts - 60:
                     out.append(dict(info, folder=folder))

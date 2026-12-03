@@ -150,6 +150,11 @@ def track(db, company_name, log=print, notes: list | None = None, every_minutes:
         db.meta_set("outcomes_scanned_at", "")
         if had:
             db.meta_set("outcomes_redo_note", "1")
+    if db.once("outcomes-v3-own-mail-2026-12-03"):
+        # the bot's own summary and list emails (from your address) could be read as an employer's answer: they're now
+        # left out of the search, and the last 30 days are read again without them
+        db.conn.execute("UPDATE jobs SET outcome = NULL, outcome_at = NULL WHERE outcome IS NOT NULL")
+        db.meta_set("outcomes_scanned_at", "")
     last = db.meta_get("outcomes_scanned_at", "")
     try:
         last_ts = datetime.fromisoformat(last).timestamp() if last else 0.0

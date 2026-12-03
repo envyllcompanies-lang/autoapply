@@ -522,6 +522,7 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
             from . import interviews
             interviews.run(cfg, db, co_name, log, OUTCOME_NOTES)
             interviews.send_approved(cfg, db, co_name, log)  # the replies you approved in chat, sent once
+            interviews.redo_approved(cfg, db, co_name, log)  # ...and any of them that went to your own inbox, fixed once
             interviews.send_one_off(cfg, db, log)            # a one-off email you approved in chat, sent once
             interviews.answer_query(cfg, db, co_name, log)   # the list when you ask: email yourself "interviews"
             interviews.living_list(cfg, db, co_name, log)    # ...and on its own whenever a new invitation arrives

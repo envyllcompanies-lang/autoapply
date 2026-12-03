@@ -578,6 +578,11 @@ def living_list(cfg: dict, db, company_name, log=print, search=None, send=None, 
     return len(keys)
 
 
+# Only a short request you type yourself ('interviews', 'interview list?'). The bot's own emails ('Interviews to schedule
+# (6)', 'Re: ...', 'Sent: ...') never match, so it can't answer itself (it did on 2026-12-03).
+ASK_SUBJECT = re.compile(r"\s*(fwd?:\s*)?interviews?(\s+list)?\s*[?.!]*\s*", re.I)
+
+
 def answer_query(cfg: dict, db, company_name, log=print, search=None, send=None) -> bool:
     """(2026-12-03, your request) The numbered list of interviews to schedule is sent only when you ask for it: an email
     from your own address to your application inbox with 'interviews' in the subject. The answer arrives on the next run
@@ -589,12 +594,12 @@ def answer_query(cfg: dict, db, company_name, log=print, search=None, send=None)
     me = os.environ.get("IMAP_USER", "").lower()
     since = float(db.meta_get("interview_query_at", "0") or 0) or time.time() - 2 * 86400
     try:
-        msgs = (search or mailbox.search)(since, "subject:interviews", ("INBOX",), max_n=20)
+        msgs = (search or mailbox.search)(since, "subject:interviews", ("INBOX",), max_n=20, include_own=True)
     except Exception as e:
         log(f"  interview list request: inbox not read ({str(e)[:80]})")
         return False
     asks = [m for m in msgs if m["ts"] > since and me and me in (m.get("from") or "").lower()
-            and re.search(r"\binterviews?\b", m.get("subject") or "", re.I) and not re.match(r"\s*re:", m.get("subject") or "", re.I)]
+            and ASK_SUBJECT.fullmatch(m.get("subject") or "")]
     if not asks:
         return False
     m = max(asks, key=lambda x: x["ts"])
@@ -709,6 +714,117 @@ def send_approved(cfg: dict, db, company_name, log=print, search=None, send=None
     return {"sent": sent, "skipped": skipped}
 
 
+# ------------------------------------------------------------------------------------- fixing the 2026-12-03 replies
+REDO_ID = "approved-redo-2026-12-03"
+
+
+def business_hours(now: datetime | None = None) -> bool:
+    """A weekday between 8:00 AM and 5:30 PM in Denver: emails you approved go out when a person would send them."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.now(ZoneInfo("America/Denver"))
+    return now.weekday() < 5 and 8 * 60 <= now.hour * 60 + now.minute <= 17 * 60 + 30
+
+
+def redo_approved(cfg: dict, db, company_name, log=print, search=None, send=None, book_fn=None, now: datetime | None = None) -> dict:
+    """(2026-12-03) The approved replies could match the bot's own summary emails as if they were the employer's invitation,
+    so some went to your own inbox instead of the employer. This goes through the same list once more:
+    - a reply that really reached the employer (your Sent folder has it, to their address) is left alone;
+    - otherwise the reply goes to the employer's invitation, now that your own emails can't match;
+    - an availability reply whose invitation has a scheduling link books the earliest open time inside your interview hours
+      on that page instead of emailing (you approved scheduling these); a page it can't finish is handed to you with the link;
+    - an invitation from a no-reply address, or one that can't be found, is handed to you.
+    You get one email listing exactly what happened to each. Runs once, on a weekday during business hours."""
+    import os
+    import time as _t
+    from . import mailbox, outcomes
+    if not mailbox.configured() or db.meta_get(REDO_ID, ""):
+        return {}
+    if not business_hours(now):
+        return {}
+    ensure(db)
+    me = os.environ.get("IMAP_USER", "").lower()
+    srch = search or mailbox.search
+    try:
+        sent_box = srch(datetime(2026, 12, 3, 13, 0, tzinfo=__import__("datetime").timezone.utc).timestamp(), "",
+                        ("[Gmail]/Sent Mail",), max_n=300)
+        inbox = srch(_t.time() - 45 * 86400, outcomes.GMAIL_QUERY, ("INBOX",), max_n=400)
+    except Exception as e:
+        log(f"  approved replies check: inbox not read ({str(e)[:80]}), tried next run")
+        return {}
+    inbox = [m for m in inbox if parseaddr(m.get("from") or "")[1].lower() != me]
+    s, facts = settings(cfg), cfg.get("facts") or {}
+    booked = booked_times(db)
+    full = str(facts.get("full_name") or "").strip()
+    first_me = full.split()[0] if full else ""
+    done: list[str] = []
+    plan = [(k, "schedule") for k in APPROVED["schedule"]] + [(k, "withdraw") for k in APPROVED["withdraw"]]
+    for key, kind in plan:
+        r = db.conn.execute("SELECT * FROM jobs WHERE key=?", (key,)).fetchone()
+        if not r:
+            continue
+        co, title = company_name(r), r["title"].strip()
+        label = f"{'Availability' if kind == 'schedule' else 'Withdrawal'}: {title} @ {co}"
+        inv = [m for m in inbox if mailbox.names_employer(co, m)
+               and outcomes.classify(m.get("subject", ""), m.get("body", "")) == "interview"]
+        m = max(inv, key=lambda x: x["ts"]) if inv else None
+        their = parseaddr(m.get("from") or "")[1].lower() if m else ""
+        reached = [x for x in sent_box if me not in (x.get("to") or "").lower() and (
+            (their and their in (x.get("to") or "").lower())
+            or mailbox.names_employer(co, {"subject": x.get("subject"), "from": x.get("to"), "body": x.get("body")}))]
+        if reached:
+            done.append(f"{label}: already reached them earlier ({parseaddr(reached[0].get('to') or '')[1]}), left alone")
+            continue
+        db.conn.execute("UPDATE jobs SET iv_state='' WHERE key=?", (key,))
+        if not m:
+            done.append(f"{label}: NEEDS YOU, the employer's invitation email wasn't found in your inbox")
+            continue
+        book_url, _ = links(m)
+        if kind == "schedule" and book_url:
+            try:
+                start, why = (book_fn or _book_in_own_browser)(book_url, s, facts, booked, log)
+            except Exception as e:
+                start, why = None, f"the scheduling page failed ({str(e).splitlines()[0][:80]})"
+            if start:
+                booked.append(start)
+                db.conn.execute("UPDATE jobs SET iv_state='scheduled' WHERE key=?", (key,))
+                db.conn.execute("INSERT OR REPLACE INTO interviews (msg_id, job_key, action, starts, at) VALUES (?,?,?,?,?)",
+                                (f"redo-{key}"[:60], key, "booked", start.isoformat(timespec="minutes"),
+                                 datetime.now().isoformat(timespec="seconds")))
+                done.append(f"{label}: BOOKED {start.strftime('%a %b %-d, %-I:%M %p')} MST on their scheduling page ({book_url})")
+            else:
+                done.append(f"{label}: NEEDS YOU, pick a time on their scheduling page ({why}): {book_url}")
+            continue
+        if NO_REPLY.search(their):
+            extra = f" Their link: {book_url}" if book_url else ""
+            done.append(f"{label}: NEEDS YOU, the invitation came from a no-reply address ({their}).{extra}")
+            continue
+        greet = f"Hi {_first_name(m.get('from') or '')}," if _first_name(m.get("from") or "") else "Hi there,"
+        if kind == "schedule":
+            body, close = APPROVED["schedule"][key]
+            text = f"{greet}\n\n{body}\n\n{close}\n{full}\n"
+        else:
+            role = ROLE_NAMES.get(key) or title
+            text = (f"{greet}\n\nThank you for reaching out about the {role} position. I've decided to withdraw my application, "
+                    f"so I don't want to take up a spot on your schedule.\n\nThanks again for considering me.\n\n{first_me}\n")
+        try:
+            (send or _send)(cfg, m.get("from") or "", m.get("subject") or "", text, m.get("message_id") or "")
+        except Exception as e:
+            done.append(f"{label}: NEEDS YOU, sending failed ({str(e)[:60]})")
+            continue
+        db.conn.execute("UPDATE jobs SET iv_state=? WHERE key=?", ("replied" if kind == "schedule" else "withdrawn", key))
+        done.append(f"{label}: sent to {their}, as a reply to their email \"{(m.get('subject') or '')[:70]}\"")
+    db.conn.commit()
+    db.meta_set(REDO_ID, datetime.now().isoformat(timespec="seconds"))
+    report = ("Some of this morning's interview replies went to your own inbox instead of the employer (the bot mistook its "
+              "own summary email for their invitation). That's fixed. Here's where each one stands now:\n\n" + "\n".join(done) + "\n")
+    try:
+        (send or _send)(cfg, os.environ.get("IMAP_USER", ""), "Interview replies: corrected", report, new_thread=True)
+    except Exception:
+        pass
+    log(f"  approved replies check: {len(done)} reviewed (report emailed to you)")
+    return {"done": done}
+
+
 # ------------------------------------------------------------------------------------------ one-off emails you approved
 ONE_OFF = {   # (2026-12-03) approved in chat; sent once from your inbox, on a weekday during business hours. {phone} comes from facts.phone in your private config.
     "id": "2026-12-03-audia",
@@ -734,9 +850,7 @@ def send_one_off(cfg: dict, db, log=print, send=None) -> bool:
     from . import mailbox
     if not mailbox.configured() or db.meta_get("one_off_sent", "") == ONE_OFF["id"]:
         return False
-    from zoneinfo import ZoneInfo
-    now = datetime.now(ZoneInfo("America/Denver"))
-    if now.weekday() >= 5 or not (8 * 60 <= now.hour * 60 + now.minute <= 17 * 60 + 30):
+    if not business_hours():
         log("  one-off email: waiting for weekday business hours (8:00 AM to 5:30 PM MST)")
         return False
     phone = str((cfg.get("facts") or {}).get("phone") or "").strip()
