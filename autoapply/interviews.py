@@ -485,9 +485,12 @@ def fill_pay(db, rows):
         if "pay" in r.keys() and r["pay"]:
             continue
         try:
-            lo, hi = pay_range(fetch_description(r["url"] or r["apply_url"]) or "")
+            desc = fetch_description(r["url"] or r["apply_url"]) or ""
         except Exception:
-            lo = hi = None
+            desc = ""
+        if not desc:
+            continue                     # the posting could not be read this time: tried again next time
+        lo, hi = pay_range(desc)
         val = (f"${lo:,.0f} - ${hi:,.0f} a year" if hi and hi != lo else f"${lo:,.0f} a year") if lo else "not listed in the posting"
         db.conn.execute("UPDATE jobs SET pay=? WHERE key=?", (val, r["key"]))
     db.conn.commit()
@@ -507,6 +510,35 @@ def schedule_list(db, company_name=None) -> list[str]:
         pay = (r["pay"] if "pay" in r.keys() else "") or "pay not listed"
         out.append(f"{i}. {r['title'].strip()} @ {co} — {r['location'] or 'location not listed'} — {pay}\n   {r['url'] or r['apply_url']}")
     return out
+
+
+def answer_query(cfg: dict, db, company_name, log=print, search=None, send=None) -> bool:
+    """(2026-12-03, your request) The numbered list of interviews to schedule is sent only when you ask for it: an email
+    from your own address to your application inbox with 'interviews' in the subject. The answer arrives on the next run
+    (within about an hour), as a reply to your email."""
+    import os
+    from . import mailbox
+    if not mailbox.configured():
+        return False
+    me = os.environ.get("IMAP_USER", "").lower()
+    since = float(db.meta_get("interview_query_at", "0") or 0) or time.time() - 2 * 86400
+    try:
+        msgs = (search or mailbox.search)(since, "subject:interviews", ("INBOX",), max_n=20)
+    except Exception as e:
+        log(f"  interview list request: inbox not read ({str(e)[:80]})")
+        return False
+    asks = [m for m in msgs if m["ts"] > since and me and me in (m.get("from") or "").lower()
+            and re.search(r"\binterviews?\b", m.get("subject") or "", re.I) and not re.match(r"\s*re:", m.get("subject") or "", re.I)]
+    if not asks:
+        return False
+    m = max(asks, key=lambda x: x["ts"])
+    lines = schedule_list(db, company_name) or ["No interview invitations right now."]
+    text = ("Interviews you can schedule (position @ company - place - pay, then the listing):\n\n" + "\n".join(lines) +
+            "\n\nTell me in chat which numbers you want to schedule.\n")
+    (send or _send)(cfg, me, m.get("subject") or "interviews", text, m.get("message_id") or "")
+    db.meta_set("interview_query_at", str(m["ts"]))
+    log("  interview list: sent to you (you asked by email)")
+    return True
 
 
 if __name__ == "__main__":       # python -m autoapply.interviews list
