@@ -477,9 +477,28 @@ def _send(cfg: dict, to: str, subject: str, text: str, reply_to_id: str = ""):
 
 
 # ------------------------------------------------------------------------------------------- your list to schedule from
+def fill_pay(db, rows):
+    """The pay of each invitation's posting, read from the posting itself when it was not saved with the application."""
+    from .prescreen import fetch_description
+    from .level import pay_range
+    for r in rows:
+        if "pay" in r.keys() and r["pay"]:
+            continue
+        try:
+            lo, hi = pay_range(fetch_description(r["url"] or r["apply_url"]) or "")
+        except Exception:
+            lo = hi = None
+        val = (f"${lo:,.0f} - ${hi:,.0f} a year" if hi and hi != lo else f"${lo:,.0f} a year") if lo else "not listed in the posting"
+        db.conn.execute("UPDATE jobs SET pay=? WHERE key=?", (val, r["key"]))
+    db.conn.commit()
+
+
 def schedule_list(db, company_name=None) -> list[str]:
     """(2026-12-03, your request) The jobs whose employer asked you to interview, newest first, each as
     'Position @ Company, Location, Wage' and then the link to the listing. You schedule them yourself."""
+    rows = db.conn.execute("SELECT * FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
+                           "ORDER BY outcome_at DESC").fetchall()
+    fill_pay(db, rows)
     rows = db.conn.execute("SELECT * FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
                            "ORDER BY outcome_at DESC").fetchall()
     out = []

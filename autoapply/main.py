@@ -521,6 +521,9 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
         try:              # interview invitations: book a time through their link, or reply with your open times
             from . import interviews
             interviews.run(cfg, db, co_name, log, OUTCOME_NOTES)
+            _iv = interviews.schedule_list(db, co_name)      # numbered, so you can answer 'schedule 1, 3, 7'
+            if _iv:
+                OUTCOME_NOTES.insert(0, "INTERVIEWS TO SCHEDULE (position @ company — place — pay, then the listing):\n" + "\n".join(_iv))
         except Exception as e:
             log(f"  interviews: skipped this run ({str(e)[:100]})")
     try:                  # cold outreach to Los Angeles employers (sends only when outreach.send is true)
