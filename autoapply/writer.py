@@ -25,6 +25,9 @@ BANNED = [
     "spearhead", "leverage", "navigate the", "landscape", "it is important to note", "in conclusion", "furthermore",
     "moreover", "seamless", "holistic", "dynamic environment", "proven track record", "results-driven",
     "detail-oriented", "team player", "hit the ground running", "i am confident that", "deeply committed",
+    # from the applicant's own voice guide: phrases he'd never say
+    "resonated with me", "stuck with me", "i'd be grateful for the opportunity", "the kind of work i want to be part of",
+    "i hope this email finds you well", "excited to", "eager to", "dream company", "align with",
 ]
 
 HEDGE_RX = re.compile(r"(wouldn'?t|would not) want to overstate|\b(while|although|though) i (haven'?t|have not|do not have|don'?t have)\b|"
@@ -307,6 +310,9 @@ class Writer:
         # checks, so the application answers always have allowance left.
         self.match_names = tuple(w.get("match_providers") or ("groq-qwen", "groq-20b"))
         self.match_share = float(w.get("match_share", 0.6))
+        # the strongest free writers go first for written answers and cover letters (GitHub Models' daily allowance is
+        # small but these are few); short boxes and picks keep using the fast models
+        self.write_prefer = tuple(w.get("write_prefer") or ("github-big", "github-mini"))
         if not any(p.get("role") == "match" or p.get("match_first") or p["name"] in self.match_names for p in self.providers):
             # a configuration that sets no model aside for match checks: any model may do them, as before
             self.match_names = tuple(p["name"] for p in self.providers)
@@ -512,7 +518,10 @@ class Writer:
             if match:
                 return 0 if (q.get("role") == "match" or q.get("match_first")) else 1
             return 2 if q.get("match_first") else 0 if q["name"] in prefer else 1
-        idx = sorted(range(len(live)), key=lambda i: (self.limiters[live[i]["name"]].delay(est) > 5, tier(live[i]), i))
+
+        def rank(q):              # among the preferred models, the order they're listed in
+            return list(prefer).index(q["name"]) if (not match and q["name"] in prefer) else 0
+        idx = sorted(range(len(live)), key=lambda i: (self.limiters[live[i]["name"]].delay(est) > 5, tier(live[i]), rank(live[i]), i))
         return [live[i] for i in idx]
 
     def ready(self, match: bool = False) -> bool:
@@ -546,6 +555,7 @@ class Writer:
 
     def status_line(self) -> str:
         names = [p["name"] for p in self.providers if p.get("role") != "match"]
+        names = [n for n in self.write_prefer if n in names] + [n for n in names if n not in self.write_prefer]
         if names:
             out = "Writer: essays, cover letters and unusual multiple-choice questions use " + ", ".join(names) + " (free tiers, in that order)"
             only = [p["name"] for p in self.providers if p.get("role") == "match"]
@@ -647,7 +657,7 @@ class Writer:
             msgs += [{"role": "assistant", "content": text},
                      {"role": "user", "content": "Revise. " + "; ".join(issues) + ". Output only the revised answer."}]
             try:
-                fixed = self._clean(self._complete(msgs, max_tokens, log))
+                fixed = self._clean(self._complete(msgs, max_tokens, log, prefer=self.write_prefer))
             except WriterUnavailable:
                 break                                  # keep the draft we have
             if fixed and not fixed.upper().startswith("CANNOT_ANSWER"):
@@ -672,7 +682,7 @@ class Writer:
         extra = job.description[:2200] + " " + question
         msgs = [{"role": "system", "content": self.system}, {"role": "user", "content": user}]
         self._ctx = f"{company} {job.title}"
-        first = self._complete(msgs, 1000, log)
+        first = self._complete(msgs, 1000, log, prefer=self.write_prefer)
         return self._finish(first, user, max_chars, extra, 1000, log)
 
     def short_answer(self, job, company: str, question: str, max_chars: int = 150, log=print) -> str | None:
@@ -729,7 +739,7 @@ class Writer:
         extra = job.description[:2500]
         msgs = [{"role": "system", "content": self.system}, {"role": "user", "content": user}]
         self._ctx = f"{company} {job.title}"
-        text = self._finish(self._complete(msgs, 1400, log), user, 3300, extra, 1400, log)
+        text = self._finish(self._complete(msgs, 1400, log, prefer=self.write_prefer), user, 3300, extra, 1400, log)
         if text and len(text.split()) < min_w:
             log(f"      writer: cover letter only {len(text.split())} words, asking for a fuller letter")
             msgs = [{"role": "system", "content": self.system}, {"role": "user", "content": user},
@@ -738,7 +748,7 @@ class Writer:
                                                 "from my background (a fuller example, what it shows, how it fits this role), "
                                                 "without filler. Output only the letter."}]
             try:
-                longer = self._finish(self._complete(msgs, 1400, log), user, 3300, extra, 1400, log, rounds=0)
+                longer = self._finish(self._complete(msgs, 1400, log, prefer=self.write_prefer), user, 3300, extra, 1400, log, rounds=0)
                 if longer and len(longer.split()) > len(text.split()):
                     text = longer
             except WriterUnavailable:
