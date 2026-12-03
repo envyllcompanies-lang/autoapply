@@ -416,7 +416,7 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
         for b in broken[:15]:
             log(f"  - {b}")
         if not dry_run:
-            notify.send_email(cfg, "autoapply could not start: its code needs a fix",
+            notify.send_email({**cfg, "notify": {}}, "autoapply could not start: its code needs a fix",
                               "This run stopped before applying to anything, because the bot's code has a mistake in it:\n\n"
                               + "\n".join("  - " + b for b in broken[:15]) + f"\n\n(build {__version__})", log)
         raise SystemExit("code check failed: " + broken[0])
