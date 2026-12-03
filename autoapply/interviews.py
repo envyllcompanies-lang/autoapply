@@ -158,7 +158,8 @@ def reply_text(s: dict, facts: dict, role: str, company: str, windows: list[str]
     hello = f"Hi {greeting}," if greeting else "Hello,"
     lines = [hello, "",
              f"Thank you for reaching out. I'd be glad to interview for the {role} role" + (f" at {company}" if company else "") + ".",
-             "", "Here are some times that work for me:", ""] + [f"- {w}" for w in windows] + \
+             ""] + ([str(s.get("availability_note")).strip(), ""] if s.get("availability_note") else []) + \
+            ["Here are some times that work for me:", ""] + [f"- {w}" for w in windows] + \
             ["", "If none of these work, I'm happy to find another time that suits you." +
              (f" You can also reach me at {phone}." if phone else ""), "", "Best regards,", name]
     return "\n".join(lines).strip() + "\n"
