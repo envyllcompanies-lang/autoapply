@@ -108,7 +108,7 @@ def open_windows(s: dict, booked: list[datetime], n: int = 3, now: datetime | No
     lo, hi = _hours(s)
     days = [str(d)[:3].title() for d in s.get("days") or DEFAULTS["days"]]
     abbr = now.strftime("%Z") or ""
-    abbr = {"MST": "MT", "MDT": "MT", "PST": "PT", "PDT": "PT", "EST": "ET", "EDT": "ET", "CST": "CT", "CDT": "CT"}.get(abbr, abbr)
+    abbr = {"MST": "MST", "MDT": "MST", "PST": "PT", "PDT": "PT", "EST": "ET", "EDT": "ET", "CST": "CT", "CDT": "CT"}.get(abbr, abbr)
     out = []
     d = (now + timedelta(hours=float(s.get("min_notice_hours", 24)))).date()
     for _ in range(int(s.get("max_days_ahead", 10)) + 7):
@@ -618,22 +618,22 @@ APPROVED = {   # (2026-12-03) the replies you read and approved in chat; each is
         "greenhouse:affirm:8215380003": (
             "Thanks for reaching out, I'm excited to talk about the Licensing Specialist role. Keeping a company's licenses "
             "organized and on schedule across a lot of states is the kind of detail work I like.\n\n"
-            "I'm free weekdays after 4:15 PM Mountain. Monday, Tuesday or Wednesday next week anytime from 4:15 to 7:00 would "
+            "I'm free weekdays after 4:15 PM MST. Monday, Tuesday or Wednesday next week anytime from 4:15 to 7:00 would "
             "work, but I can make another time work if that's easier for you.", "Thanks,"),
         "bamboohr:curtinmaritime:412": (
             "Thank you for getting back to me. I'd really like to learn more about the Associate Project Manager role, "
             "especially how projects are run on the marine construction side.\n\n"
-            "I'm available weekdays after 4:15 PM Mountain (3:15 PM your time). Next Monday through Wednesday are all open for "
+            "I'm available weekdays after 4:15 PM MST (3:15 PM your time). Next Monday through Wednesday are all open for "
             "me after then, and I'm happy to adjust if something else fits better.", "Best,"),
         "greenhouse:branch:8207561003": (
             "Thanks for the note. I'd love to talk about the Compliance Analyst role. My background in industrial and systems "
             "engineering is a lot of process and documentation work, so this felt like a natural fit.\n\n"
-            "I'm open weekdays after 4:15 PM Mountain. Monday, Tuesday or Wednesday next week would all work, and I can move "
+            "I'm open weekdays after 4:15 PM MST. Monday, Tuesday or Wednesday next week would all work, and I can move "
             "things around if you need a different time.", "Thanks,"),
         "workday:onni:R-102444": (
             "Thank you for reaching out about the Development Coordinator position. I'm very interested, and the chance to "
             "work on projects in LA is a big part of why I applied.\n\n"
-            "I'm available weekdays after 4:15 PM Mountain, which is 3:15 PM in LA. Next Monday through Wednesday all work for "
+            "I'm available weekdays after 4:15 PM MST, which is 3:15 PM in LA. Next Monday through Wednesday all work for "
             "me after that time, and I'm flexible if another day is better.", "Best,"),
     },
     "withdraw": ["workday:ryder:R186486", "greenhouse:careerteam:4752925005", "greenhouse:spacex:8961601002",

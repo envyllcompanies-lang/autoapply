@@ -1008,7 +1008,7 @@ def dec2_checks():
     s = IV.settings({})
     tz = ZoneInfo("America/Denver")
     now = datetime(2026, 12, 2, 9, 0, tzinfo=tz)
-    check(IV.open_windows(s, [], now=now)[:1] == ["Thursday, Dec 3: 9:00 AM - 5:00 PM MT"], f"open times: {IV.open_windows(s, [], now=now)[:1]}")
+    check(IV.open_windows(s, [], now=now)[:1] == ["Thursday, Dec 3: 9:00 AM - 5:00 PM MST"], f"open times: {IV.open_windows(s, [], now=now)[:1]}")
     booked = [datetime(2026, 12, 3, 10, 0, tzinfo=tz)]
     check(not IV.fits(datetime(2026, 12, 3, 10, 30, tzinfo=tz), s, booked, now=now), "no interview on top of another")
     check(IV.fits(datetime(2026, 12, 3, 14, 0, tzinfo=tz), s, booked, now=now), "a later time that day is fine")
@@ -1016,7 +1016,7 @@ def dec2_checks():
     check(not IV.fits(datetime(2026, 12, 2, 15, 0, tzinfo=tz), s, [], now=now), "at least a day's notice")
     bk, mt = IV.links({"body": '<a href="https://calendly.com/acme/30min">Pick a time</a> https://zoom.us/j/1'})
     check(bk == "https://calendly.com/acme/30min" and mt == "https://zoom.us/j/1", "booking and meeting links")
-    txt = IV.reply_text(s, {"full_name": "Pat Doe", "phone": "555"}, "Analyst", "Acme", ["Thursday, Dec 3: 9:00 AM - 5:00 PM MT"], "Dana")
+    txt = IV.reply_text(s, {"full_name": "Pat Doe", "phone": "555"}, "Analyst", "Acme", ["Thursday, Dec 3: 9:00 AM - 5:00 PM MST"], "Dana")
     check(txt.startswith("Hi Dana,") and "Analyst role at Acme" in txt and "Pat Doe" in txt, "the reply")
     print("ok  2026-12-02: held Workable submits, Greenhouse's own form, consent boxes, race, references, full-time, shifts, age, degree, "
           "filters, interview scheduling")
