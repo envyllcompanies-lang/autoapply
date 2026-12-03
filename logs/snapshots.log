@@ -1,91 +1,3 @@
-=== 2026-12-02 12:41:47  blocked  Trading Specialist @ triplelift
-url: https://job-boards.greenhouse.io/embed/job_board
-stage: page 1
-why: not a real application form (3 fields, no résumé upload); page shows: 
-  text: The job you are looking for is no longer open.
-# Current openings at TripleLift
-  text: Level-up your career by having opportunities at TripleLift sent directly to your inbox.
-label: Search
-  <input:text #keyword-filter empty>
-label: Department
-  text: option Revenue - NA Sales, selected.
-  [button] 
-  <input:text #department-filter empty>
-  [button] 
-label: Office
-  <input:text #office-filter empty>
-  [button] 
-# 3 jobs
-# Revenue - NA Sales
-  text: Los Angeles, CA, United States
-  text: New York, New York, United States
-  text: Chicago, IL, United States
-
-=== 2026-12-02 12:42:22  skipped  Outside Sales - Window/Siding Specialist (114) @ abcsupply
-url: https://abcsupply.wd1.myworkdayjobs.com/abcsupplycareers/job/114-Colorado-Springs-CO/Outside-Sales-Representative--114-_68437/apply/applyManually
-stage: Application Questions
-why: can't truthfully answer required: How long have you lived at your current address? (Pick the c
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [link]  {logoLink}
-# Welcome to ABC Careers!
-  [button] Sign In {utilityButtonSignIn}
-  [button] ABC Supply Careers {navigationItem-ABC Supply Careers}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Outside Sales - Window/Siding Specialist (114)
-label: completed step 1 of 5
-label: My Information
-label: completed step 2 of 5
-label: My Experience
-{progressBarActiveStep} current step 3 of 5 Application Questions
-label: current step 3 of 5
-label: Application Questions
-label: step 4 of 5
-label: Voluntary Disclosures
-label: step 5 of 5
-label: Review
-# Application Questions
-{applyFlowPrimaryQuestionsPage}
- {formField-a403a657d6431001f36b3bd061ea0000}
-label: Are you legally eligible for employment in the US?*
-  [dropdown] nothing chosen #primaryQuestionnaire--a403a657d6431001f36b3bd061ea0000
- {formField-a403a657d6431001f36b3d04cd8c0001}
-label: Are you 18 years of age or older?*
-  [dropdown] nothing chosen #primaryQuestionnaire--a403a657d6431001f36b3d04cd8c0001
- {formField-a403a657d6431001f36b3d9ef51e0000}
-label: Have you ever applied for employment with us before?*
-  [dropdown] nothing chosen #primaryQuestionnaire--a403a657d6431001f36b3d9ef51e0000
- {formField-a403a657d6431001f36b3d9ef51e0003}
-label: Have you ever worked for this company or any affiliated company?*
-  [dropdown] nothing chosen #primaryQuestionnaire--a403a657d6431001f36b3d9ef51e0003
- {formField-a403a657d6431001f36b3e38ebb70001}
-label: What is the earliest date you can start employment?*
-  text: current value is MM/DD/YYYY
-  <input #primaryQuestionnaire--a403a657d6431001f36b3e38ebb70001-dateS {dateSectionMonth-input} required empty>
-  <input #primaryQuestionnaire--a403a657d6431001f36b3e38ebb70001-dateS {dateSectionDay-input} required empty>
-  <input #primaryQuestionnaire--a403a657d6431001f36b3e38ebb70001-dateS {dateSectionYear-input} required empty>
-  [button]  {dateIcon}
- {formField-a403a657d6431001f36b3e38ebb70002}
-label: Will you work overtime if necessary?*
-  [dropdown] nothing chosen #primaryQuestionnaire--a403a657d6431001f36b3e38ebb70002
- {formField-a403a657d6431001f36b3ed3d66e0000}
-label: What is your desired rate of pay for this position?*
-  <textarea #primaryQuestionnaire--a403a657d6431001f36b3ed3d66e0000 required empty>
- {formField-a403a657d6431001f36b3ed3d66e0001}
-label: How long have you lived at your current address? (Pick the closest option)*
-  text: How long have you lived at your current address?
-  [dropdown] nothing chosen #primaryQuestionnaire--a403a657d6431001f36b3ed3d66e0001
- {formField-a403a657d6431001f36b40a371a40003}
-label: Please provide your Veteran Status.*
-  [dropdown] nothing chosen #primaryQuestionnaire--a403a657d6431001f36b40a371a40003
- {formField-a403a657d6431001f36b413ed7f20004}
-label: CONSENT TO RECEIVING TEXT MESSAGES With your consent, ABC Supply and its affiliates and vendors would like to 
-  text: CONSENT TO RECEIVING TEXT MESSAGES
-  [dropdown] nothing chosen #primaryQuestionnaire--a403a657d6431001f36b413ed7f20004
-  [button] Back {pageFooterBackButton}
-  [button] Next {pageFooterNextButton}
-  text: © 2026 Workday, Inc. All rights reserved.
-
 === 2026-12-02 12:44:01  skipped  Accounts Payable @ GenServe LLC
 url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4624736
 stage: page 2
@@ -5657,4 +5569,62 @@ why: DataDome check (a human check: the bot stops here)
 url: https://jobs.smartrecruiters.com/oneclick-ui/company/AspenSkiingCompany/publication/14f984cd-184a-4f3d-8597-bf3f79a4bc3f
 why: DataDome check (a human check: the bot stops here)
 <iframe https://geo.captcha-delivery.com/captcha/>
+
+=== 2026-12-03 02:12:13  skipped  Associate, Digital Marketing @ talos-trading
+url: https://jobs.ashbyhq.com/Talos-Trading/ac1aaa86-9f3c-4c99-af70-7ea4b470cf8e/application
+why: posting restricts AI-assisted applications: "refrain from using AI"
+# Associate, Digital Marketing
+# Location
+# Employment Type
+# Location Type
+# Department
+# Compensation
+  text: $100K – $125K • Offers Equity • Offers Bonus
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Full Name
+  <input:text #_systemfield_name required empty>
+label: Email
+  <input:email #_systemfield_email required empty>
+label: Resume
+  <input:file #_systemfield_resume required no-file>
+  [button] Upload File
+label: Location
+  text: Where are you currently located?
+  <input empty>
+  [button] 
+label: LinkedIn
+  <input:text #5799ecfb-306a-4208-9ddd-d896005a18e5 empty>
+label: Will you now or in the future require visa sponsorship for employment at Talos?
+  [button] Yes
+  [button] No
+  <input:checkbox name=1ad55da2-addb-4e2c-b929-f916ba6f93b0 question-unanswered>
+label: Are you legally authorized to work in the country in which the job you are applying for is located?
+  [button] Yes
+  [button] No
+  <input:checkbox name=c91ef29c-f101-4674-8378-66590dc9e0fd question-unanswered>
+# About You
+label: AI Policy for Application
+  text: While we support the use of AI tools to enhance productivity in your role, we ask that you refrain from using AI assistants during the appli
+  [button] Yes
+  [button] No
+  <input:checkbox name=a4ca73d4-f0de-4a62-add4-adc349619008 question-unanswered>
+label: Please confirm you have experience in the core competencies listed
+  text: If not, please don't apply as we won't proceed your application. If you're not suitable for this role, we encourage you to apply to our Open
+  [button] Yes
+  [button] No
+  <input:checkbox name=7b356b30-8d92-406e-af6f-3b449cd4e84c question-unanswered>
+label: Talos operates on a hybrid working model, requiring three days in the office per week, with flexibility on whi
+  [button] Yes
+  [button] No
+  <input:checkbox name=1344959a-56af-4fe0-a73a-fe56e5c56778 question-unanswered>
+label: What excites you about the opportunity to join Talos?
+  <input:text #c2b27edc-aa94-4266-b8fc-9df822f563e4 required empty>
+label: Talos would like you to share a highlight from your experience that involved working in Capital Markets. Pleas
+  text: Great answers are often 100 - 200 words
+  <textarea #5861cbbf-ed2d-496e-9e8e-c558b67e5130 required empty>
+  [button] Submit Application
+  [button] Cookie Preferences
 
