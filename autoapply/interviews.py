@@ -153,15 +153,16 @@ def links(m: dict) -> tuple[str | None, str | None]:
 
 
 def reply_text(s: dict, facts: dict, role: str, company: str, windows: list[str], greeting: str = "") -> str:
+    """A short availability reply in your voice: plain thanks, the role, your times, an easy way to reach you."""
     name = str(facts.get("full_name") or "").strip()
     phone = str(facts.get("phone") or "").strip()
-    hello = f"Hi {greeting}," if greeting else "Hello,"
-    lines = [hello, "",
-             f"Thank you for reaching out. I'd be glad to interview for the {role} role" + (f" at {company}" if company else "") + ".",
-             ""] + ([str(s.get("availability_note")).strip(), ""] if s.get("availability_note") else []) + \
-            ["Here are some times that work for me:", ""] + [f"- {w}" for w in windows] + \
-            ["", "If none of these work, I'm happy to find another time that suits you." +
-             (f" You can also reach me at {phone}." if phone else ""), "", "Best regards,", name]
+    hello = f"Hi {greeting}," if greeting else "Hi there,"
+    where = f" at {company}" if company else ""
+    lines = [hello, "", f"Thank you for reaching out. I'd love to talk about the {role} role{where}.", ""] + \
+            ([str(s.get("availability_note")).strip(), ""] if s.get("availability_note") else []) + \
+            ["These times work for me:", ""] + [f"- {w}" for w in windows] + \
+            ["", "I'm happy to work around your schedule if another time is easier." +
+             (f" My cell is {phone}." if phone else ""), "", "Looking forward to it.", "", "Best,", name]
     return "\n".join(lines).strip() + "\n"
 
 

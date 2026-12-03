@@ -116,7 +116,7 @@ anything tied to another country (for example "Belize (Remote)") is dropped. Add
   cue), and a "Desired Pay Rate Type" list (Salary).
 - Other sites: multi-page forms (Next / Save and Continue) and one-page forms are read field by field and filled the same way.
 - Uploads **your own résumé file** (`briandelgado_resume.pdf`, set by `resume_file` in `config.yaml`) unchanged on every application. No résumé is generated.
-- **Cover letters:** when a form has a cover-letter upload or box, the bot writes a full one-page letter (about 320 to 380 words, four paragraphs, letterhead, date, signed with your name) from your real background only. If the writer can't: an optional letter is left out and it applies with the résumé alone; a **required** one gets `cover_letter_template` from `config.yaml` (a full, true one-page letter with the company and role filled in).
+- **Cover letters:** when a form has a cover-letter upload or box, the bot writes a one-page letter in your voice (letterhead, date, signed with your name; it aims for substance, not a word count) from your real background only. If the writer can't: an optional letter is left out and it applies with the résumé alone; a **required** one gets `cover_letter_template` from `config.yaml` (a full, true one-page letter with the company and role filled in).
 - **Résumé upload is checked:** styled upload boxes (Greenhouse, Lever, Workday) must show the file name before it moves on; if they don't, it
   uses the site's own Attach button. If a site still answers the submit with "Resume/CV is required", nothing was sent, so it attaches the
   résumé again and submits once more; if that fails too, the job is retried in a later run instead of being counted as submitted.
@@ -223,7 +223,7 @@ contact details, and the public posting). When no model has allowance left for a
 thrown away: it stays queued and is tried again when there is allowance.
 - **Truth first.** The writer is told to use only your facts. An answer that mentions a number or tool not in your facts is sent back once
   for a fix; it is never thrown away and a job is never skipped because of it.
-- **Your voice.** `voice.md` sets the style (answer first, 75 to 200 words, no buzzwords, no em dashes); `about_me.md` and `profile.yaml`
+- **Your voice.** `autoapply/voice_default.md` sets the style for every answer and cover letter the writer drafts (plain and direct, substance over length, no buzzwords, no em dashes); an optional private `voice.md` adds your own notes on top; `about_me.md` and `profile.yaml`
   hold the true stories and which experience to use for which kind of question.
 - It doesn't try to fool AI detectors (no fake typos or tangents) and never hides AI use.
 

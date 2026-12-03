@@ -322,7 +322,9 @@ class Writer:
             return f.read_text() if name and f.exists() else fallback
 
         default_voice = (Path(__file__).parent / "voice_default.md").read_text()
-        self.voice = read(w.get("voice_file", "voice.md"), default_voice)
+        # The built-in voice always applies; a private voice.md adds to it (its own notes come after, so they refine it).
+        extra_voice = read(w.get("voice_file", "voice.md")).strip()
+        self.voice = default_voice + (f"\n\nMore notes on how I write:\n{extra_voice}" if extra_voice else "")
         self.about = read(w.get("about_file", "about_me.md"))
         cap = w.get("max_context_chars", 10000)
         self.digest = resume_digest(profile)                # full résumé: used by the grounding checks, not sent in full
@@ -663,7 +665,7 @@ class Writer:
     # ------------------------------------------------------------------ public API
     def answer(self, job, company: str, question: str, max_chars: int | None = None, log=print) -> str | None:
         limit = (f"Hard limit: {max_chars} characters. Stay comfortably under it." if max_chars
-                 else "Length: 70-130 words unless the question clearly asks for more or less.")
+                 else "Length: answer fully and specifically, then stop. Concise but not oversimplified: cut filler, keep substance.")
         stories = f"\n\nTRUE STORIES YOU MAY USE:\n{self.stories}" if self.stories and BEHAVIORAL_RX.search(question) else ""
         user = (f"Role: {job.title} at {company}\nJob description (excerpt):\n{job.description[:2200]}{stories}\n\n"
                 f"Application question:\n{question}\n\n{limit}\nWrite my answer.")
@@ -705,18 +707,23 @@ class Writer:
         return picks if multi else picks[0]
 
     def cover_letter(self, job, company: str, log=print) -> str | None:
-        """A full one-page letter (about 320-380 words, four paragraphs), signed with the full name. At most three calls."""
-        min_w = int(self.cfg.get("cover_letter_min_words", 270))
+        """A one-page letter in my voice, signed with the full name. At most three calls. cover_letter_min_words is only a
+        floor that catches a broken or cut-off reply; the prompt itself asks for substance, not a word count."""
+        min_w = int(self.cfg.get("cover_letter_min_words", 200))
         parts = self.name.split()
         signed = f"{parts[0]} {parts[-1]}" if len(parts) > 1 else self.name
         user = (f"Role: {job.title} at {company}\nJob description (excerpt):\n{job.description[:2500]}\n\n"
-                f"Write my cover letter as a full one-page business letter: 320 to 380 words, plain text, exactly four paragraphs "
-                f"separated by blank lines. Start with 'Dear {company} hiring team,' then:\n"
-                "1) Opening: why this specific role and company interest me and what I bring, in two or three sentences. Not 'I am writing'.\n"
-                "2) One concrete example from my background (real numbers only from my facts) that maps to the biggest need in the posting, and what it shows.\n"
-                "3) A second, different example (school project, coursework or other work) that maps to another requirement, "
-                "plus the tools I actually use. Where I lack direct experience, say so plainly and name the transferable foundation.\n"
-                f"4) Close: what I would want to do in the first months, that I would welcome a conversation, and thanks. "
+                f"Write my cover letter as a plain-text business letter that fits on one page, in my voice. Start with "
+                f"'Dear {company} hiring team,'. Short paragraphs separated by blank lines.\n"
+                "What it needs to do, in whatever order reads most naturally for this role:\n"
+                "- Make clear early why this role fits me, through my real experience rather than praise for the company. "
+                "Never open with 'I am writing'.\n"
+                "- Show the one or two parts of my background that best match what this posting needs most, with the concrete, "
+                "true details that make them believable (numbers only from my facts). Each example should do different work.\n"
+                "- Where I lack something the posting asks for, say so plainly once and name what carries over.\n"
+                "- Close simply: that I'd welcome a conversation, and thanks. No grand statements.\n"
+                "Concise but not oversimplified: cut filler and anything that repeats, keep every detail that adds substance. "
+                "Don't follow a stock cover-letter formula; let this posting decide what to lead with. "
                 f"End with 'Sincerely,' on its own line and then '{self.first}' on the next line.\n"
                 "No bullet points, no headings. Only facts from my background; do not name tools or numbers that are not in it.")
         extra = job.description[:2500]
@@ -724,10 +731,12 @@ class Writer:
         self._ctx = f"{company} {job.title}"
         text = self._finish(self._complete(msgs, 1400, log), user, 3300, extra, 1400, log)
         if text and len(text.split()) < min_w:
-            log(f"      writer: cover letter only {len(text.split())} words, asking for a full page")
+            log(f"      writer: cover letter only {len(text.split())} words, asking for a fuller letter")
             msgs = [{"role": "system", "content": self.system}, {"role": "user", "content": user},
                     {"role": "assistant", "content": text},
-                    {"role": "user", "content": "Too short. Expand to 320-380 words and four full paragraphs using only my real background. Output only the letter."}]
+                    {"role": "user", "content": "This is too thin for a one-page letter. Add the real substance that's missing "
+                                                "from my background (a fuller example, what it shows, how it fits this role), "
+                                                "without filler. Output only the letter."}]
             try:
                 longer = self._finish(self._complete(msgs, 1400, log), user, 3300, extra, 1400, log, rounds=0)
                 if longer and len(longer.split()) > len(text.split()):
