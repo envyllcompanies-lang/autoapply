@@ -1,69 +1,3 @@
-=== 2026-12-02 15:08:35  skipped  Quality Assurance Technician @ huntsman
-url: https://huntsman.wd1.myworkdayjobs.com/en-US/Huntsman/job/USA---CA---Los-Angeles/Quality-Assurance-Technician_J-020498/apply
-stage: Application Questions
-why: can't truthfully answer required: Do you meet the minimum years of experience requirements for
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [button] English #languageSelectorButton {utilityMenuButton}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Quality Assurance Technician
-label: completed step 1 of 5
-label: My Information
-label: completed step 2 of 5
-label: My Experience
-{progressBarActiveStep} current step 3 of 5 Application Questions
-label: current step 3 of 5
-label: Application Questions
-label: step 4 of 5
-label: Voluntary Disclosures
-label: step 5 of 5
-label: Review
-# Application Questions
-{applyFlowPrimaryQuestionsPage}
- {formField-0c89ef85901b1000f54a1d10df0a0001}
-label: Are you legally authorized to work in the United States?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1d10df0a0001
- {formField-0c89ef85901b1000f54a1daacf930000}
-label: Will you now or in the future require “sponsorship for an immigration-related employment benefit”?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1daacf930000
- {formField-0c89ef85901b1000f54a1daacf930003}
-label: Do you meet the minimum years of experience requirements for this position, as described in the job descriptio
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1daacf930003
- {formField-0c89ef85901b1000f54a1daacf930006}
-label: Do you satisfy the minimum education requirements for this position, as described in the job description?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1daacf930006
- {formField-0c89ef85901b1000f54a1e44a9580001}
-label: Are you willing to meet the travel requirements for this position, as described in the job description?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1e44a9580001
- {formField-0c89ef85901b1000f54a1e44a9580004}
-label: What is your annual base salary expectation?*
-  <textarea #primaryQuestionnaire--0c89ef85901b1000f54a1e44a9580004 required empty>
- {formField-0c89ef85901b1000f54a1ede57260000}
-label: If you are a Maryland resident, please acknowledge: UNDER MARYLAND LAW, AN EMPLOYER MAY NOT REQUIRE OR DEMAND,
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1ede57260000
- {formField-0c89ef85901b1000f54a1ede57260003}
-label: If you are a California resident, please acknowledge: I further understand Huntsman may obtain Public Records 
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1ede57260003
- {formField-0c89ef85901b1000f54e940d84780000}
-label: Do you hold a non-compete that would cause you not to be able to work for Huntsman?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54e940d84780000
- {formField-0c89ef85901b1000f54e940d84780003}
-label: Do you have a partner, spouse, or any family member who works for Huntsman?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54e940d84780003
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  text: © 2026 Workday, Inc. All rights reserved.
-
 === 2026-12-02 15:10:24  skipped  Personal Banker Associate I - Cypress @ fifththird
 url: https://fifththird.wd5.myworkdayjobs.com/en-US/53careers/job/Anaheim-CA/Personal-Banker-Associate-I---Cypress_R73469/apply
 stage: Take Assessment
@@ -5742,4 +5676,162 @@ label: What are your salary expectations for your next opportunity? (Variable + 
   [button] Next Step {btnNext}
   text: SMS Terms and Conditions and Privacy Policy
   [button] 
+
+=== 2026-12-04 18:31:26  not sent  Fraud Intelligence Analyst @ sentilink
+url: https://jobs.ashbyhq.com/sentilink/5f0acd76-011e-448a-bd75-ddd48463d83c/application
+stage: page 1
+why: the form was rejected, not sent; page errors: ['Your form needs corrections\n\nMissing entry for required field: Where did you lea', 'Missing entry for required field: Where did you learn about this job?', 'Missing entry for required field: Where did you learn about this job?', 'Where did you learn about this job?']
+# Fraud Intelligence Analyst
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+! Your form needs corrections Missing entry for required field: Where did you learn about this job?
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Location
+  <input filled>
+  [button] 
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone Number
+  <input:tel #b49432ee-52fb-4263-ad1f-1cbb67d8ada2 required filled>
+label: Yes - I consent to receiving text messages
+label: No - I do not consent to receiving text messages
+label: What is your most recent job title (if applicable)?
+  <input:text #60446113-f175-4bd6-8210-b0d31252ca64 required filled>
+label: What is your most recent company?
+  <input:text #0561a3f9-ea54-4cc3-9c6a-a616c5c6924e required filled>
+label: How many years of work experience do you have?
+  <input:number #cf61e096-7fa5-479a-b2b6-bfff9f6e78d6 required filled>
+label: What is your highest level of education?
+  <input:radio #7295e42d-d652-4837-b967-cc922cec9535_85fc8efc-de7f-4253-9e4a question-answered>
+label: High School Diploma
+  <input:radio #7295e42d-d652-4837-b967-cc922cec9535_85fc8efc-de7f-4253-9e4a question-answered>
+label: Associate's Degree
+  <input:radio #7295e42d-d652-4837-b967-cc922cec9535_85fc8efc-de7f-4253-9e4a question-answered>
+label: Bachelor's Degree
+  <input:radio #7295e42d-d652-4837-b967-cc922cec9535_85fc8efc-de7f-4253-9e4a question-answered>
+label: Master's Degree
+  <input:radio #7295e42d-d652-4837-b967-cc922cec9535_85fc8efc-de7f-4253-9e4a question-answered>
+label: Doctorate
+label: What is your degree?
+  text: For example: Bachelor of Arts, Master's in Data Science
+  <input:text #d5278b27-981b-449d-9202-f8fce850b54e required filled>
+label: Please add your LinkedIn profile
+  <input:text #62b50df9-f459-4d9c-8b0f-90858dbeb137 required filled>
+label: Are you legally authorized to work in the United States? (This includes OPT and all work visas.)
+  [button] Yes
+  [button] No
+  <input:checkbox name=ee909397-d54f-4e9e-9062-c10f65847aac question-answered>
+label: Will you now or in the future require SentiLink to sponsor an immigration case in order to employ you?
+  text: If you’ll require SentiLink to commence, i.e., “sponsor,” an immigration or work permit case in order to employ you, either now or at some p
+  [button] Yes
+  [button] No
+  <input:checkbox name=a765cef1-05a6-434b-9522-d3528a786879 question-unanswered>
+label: Do you live in the US or plan to live in the US by the time you start working?
+  [button] Yes
+  [button] No
+  <input:checkbox name=98e8f796-5600-4073-bb80-2679da5f67ef question-answered>
+label: Where did you learn about this job?
+  <input empty>
+  [button] 
+  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
+  text: SentiLink provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientati
+  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
+label: Gender
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_gende question-answered>
+label: Male
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_gende question-answered>
+label: Female
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_gende question-answered>
+label: Decline to self-identify
+label: Race
+  text: Native Hawaiian or Other Pacific Islander
+  text: American Indian or Alaska Native
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_race- question-answered>
+label: Hispanic or Latino
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_race- question-answered>
+label: White (Not Hispanic or Latino)
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_race- question-answered>
+label: Black or African American (Not Hispanic or Latino)
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_race- question-answered>
+label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_race- question-answered>
+label: Asian (Not Hispanic or Latino)
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_race- question-answered>
+label: American Indian or Alaska Native (Not Hispanic or Latino)
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_race- question-answered>
+label: Two or More Races (Not Hispanic or Latino)
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_race- question-answered>
+  text: SELF-IDENTIFICATION OF VETERAN STATUS
+  text: If you believe that you belong to any of the following categories of protected veterans, please indicate by making the appropriate selection
+  text: Recently separated veteran
+  text: Active duty wartime or campaign badge veteran
+  text: Armed forces service medal veteran
+label: Veteran Status
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_veter question-answered>
+label: I identify as one or more of the classifications of protected veteran listed above
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_veter question-answered>
+label: I am not a protected veteran
+  <input:radio #960237a6-33a6-47e5-bcef-423f669a39d3__systemfield_eeoc_veter question-answered>
+label: I decline to self-identify for protected veteran status
+  [button] Submit Application
+
+=== 2026-12-04 18:37:01  blocked  Operations & Member Experience Team Member @ breuckelen-athletic
+url: https://breuckelenathletic.bamboohr.com/careers/48
+why: reCAPTCHA checkbox (a human check: the bot stops here)
+# Operations & Member Experience Team Member
+label: Please leave this field blank
+  <input:text #nickname_hpcsaf empty>
+label: First Name *
+  <input:text #firstName empty>
+label: Last Name *
+  <input:text #lastName empty>
+label: Email *
+  <input:text #email empty>
+label: Phone *
+  <input:text #phone empty>
+label: Address *
+  <input:text #FabricTextField-66 empty>
+label: City *
+  <input:text #FabricTextField-67 empty>
+label: State *
+  [dropdown] chosen
+label: ZIP *
+  <input:text #FabricTextField-69 empty>
+label: Country *
+  [dropdown] chosen
+  [button] 
+  [button] Choose File*
+  <input:file required no-file>
+  [button] Choose File*
+  <input:file required no-file>
+label: Date Available
+  <input:text #FabricTextField-50 empty>
+  [button]  opens-dialog
+label: Desired Pay *
+  <input:text #desiredPay empty>
+label: Website, Blog or Portfolio
+  <input:text #websiteUrl empty>
+label: LinkedIn URL
+  <input:text #linkedinUrl empty>
+<iframe https://www.google.com/recaptcha/api2/anchor>
+  [button] View Job Description
+label: Link to This Job
+  <input:text #FabricTextField-41 filled>
+  [button] 
+  [button] 
+  [button] 
+  [button] Submit Application
+  [button] Cancel
 
