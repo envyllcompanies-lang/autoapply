@@ -1,837 +1,3 @@
-=== 2026-12-02 14:30:09  skipped  Global Recruiter @ Propio
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4665998
-stage: page 1
-why: can't truthfully answer required: We may use SMS during the hiring process. Do you give us per
-(dialog)
-(dialog)
-# Apply with resume
-  text: Upload your resume and we'll automatically fill out your application
-  <input:file #btn-forceResume no-file>
-  [button] Upload Resume {btn-forceResume}
-label: Offshore (International) Remote Worker, COL
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-  <input:file #btn-resume no-file>
-  [button] Select Resume to Upload {btn-resume}
-  <input:checkbox #useAttachedResumeToFillOutApplication question-answered>
-label: Fill out application with my resume
-  text: Propio is an Equal Opportunity Employer. All applicants will be considered for employment without attention to race, color, religion, sex, s
-  text: All applicants must be able to complete onboarding requirements (if selected) which may include any/all of the following: criminal backgroun
-label: First Name (required)
-  <input:text #info.firstName {infoFirstName} empty>
-label: Last Name (required)
-  <input:text #info.lastName {infoLastName} empty>
-label: Middle Name
-  <input:text #info.middleName {infoMiddleName} empty>
-label: Preferred First Name
-  <input:text #info.preferredName {infoPreferredName} empty>
-label: Email Address (required)
-  <input:text #info.email {infoEmail} empty>
-label: Mobile Number (required)
-  <input:text #info.cellPhone {infoCellPhone} empty>
-  text: For international numbers, start with a + and then the country code (e.g., +57 for Colombia)
-label: We may use SMS during the hiring process. Do you give us permission to text you? (required)
-  text: SMS Terms and Conditions and Privacy Policy
-label: Country United States
-label: Address Line 1
-label: Address Line 2(optional)
-label: City
-label: County
-label: State Select a state
-label: Zip Code
-label: LinkedIn Profile URL
-  <input:text #info.linkedIn {infoLinkedIn} empty>
-label: Desired Salary (required)
-  <input:text #info.desiredSalaryDescription {infoDesiredSalaryDescription} empty>
-label: How did you hear about us?(optional) I was referred by a current Propio employee (other than a Recruiter).
-label: Referred by
-  <input:text #info.referredBy {infoReferredBy} empty>
-  [button] Add Work History {btnAddWorkHistory}
-  [button] Add Education {btnAddEducationHistory}
-  [button] Next Step {btnNext}
-  [button] 
-
-=== 2026-12-02 14:31:56  unconfirmed  Interconnection Specialist @ Longroad Energy Management LLC
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4669171
-stage: page 5
-why: no confirmation after submit; page errors: ['I have read and accept the above acknowledgement (required)\nPlease accept the ac']; page ends: 'rticipates in E-Verify, the federal program for electronic verification of employment eligibility. Learn More Powered by Paylocity Privacy Policy|Payroll & HR Software SMS Terms and Conditions and Privacy Policy success:'
-  text: Interconnection Specialist
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-# My Information
-# <first> <last>
-# Address
-# Preferred First Name
-# Middle Name
-# Referred By
-# How did you hear about us?
-# Do you give us permission to text you?
-# Have you applied for a job with us before?
-# Skills
-  text: Excel (advanced), PowerPoint, Word, Google Workspace, SQL, Python, C++, Microsoft Project, QuickBooks, PostgreSQL, SQLite, Flask, Git/GitHub
-# Have you worked with us before?
-# Resume (required)
-# Additional Questions
-# Are you currently legally authorized to work in the United States?
-  text: Yes, I am legally authorized to work in the United States
-# Do you now or will you in the future require sponsorship for a work visa?
-  text: No, I do not require sponsorship to work in the US
-# Do you have at least 2 years of experience in generation development, electric transmission, energy markets, o
-  text: Yes, I have at least 2 years experience in experience in generation development, electric transmission, energy markets, or electricity regul
-# Equal Employment Opportunity
-# Gender
-# Ethnicity
-# Disability
-  text: No, I do not have a disability and have not had one in the past
-# Veteran
-  text: I am not a protected veteran
-  text: It is unlawful in Massachusetts to require or administer a lie detector test as a condition of employment or continued employment. An employ
-  <input:checkbox #applyAcknowledgement question-unanswered>
-label: I have read and accept the above acknowledgement (required)
-  text: Please accept the acknowledgement
-  [button] Submit {btnSubmit}
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
-=== 2026-12-02 14:41:01  skipped  Outside Sales Representative - Construction @ graybar
-url: https://graybar.wd1.myworkdayjobs.com/en-US/careers/job/Rochester-NY/Outside-Sales-Representative---Construction_R262603-1/apply
-stage: Application Questions 1 of 2
-why: stuck on Workday's 'Application Questions 1 of 2' page; Workday says: ['Error: The field Enter Amount is required and must have a value.', 'Error-Enter Amount The field Enter Amount is required and must have a value.']; fields flagged: ['Enter Amount']
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [link]  {logoLink}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Careers {navigationItem-Careers}
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-  [button] Job Alerts {navigationItem-Job Alerts}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Outside Sales Representative - Construction
-label: completed step 1 of 6
-label: My Information
-label: completed step 2 of 6
-label: My Experience
-{progressBarActiveStep} current step 3 of 6 Application Questions 1 of 2
-label: current step 3 of 6
-label: Application Questions 1 of 2
-label: step 4 of 6
-label: Application Questions 2 of 2
-label: step 5 of 6
-label: Voluntary Disclosures
-label: step 6 of 6
-label: Review
-# Application Questions 1 of 2
-# Errors Found
-! Error-Enter Amount The field Enter Amount is required and must have a value. {errorHeading}
-{applyFlowPrimaryQuestionsPage}
- {formField-0e269fc5e058100115413f16723a0001}
-label: Are you legally eligible to work in the country to which you are applying?*
-  [dropdown] chosen #primaryQuestionnaire--0e269fc5e058100115413f16723a0001
- {formField-0e269fc5e058100115413fb0abb20002}
-label: Will you now, or in the future, require visa sponsorship for employment?*
-  [dropdown] chosen #primaryQuestionnaire--0e269fc5e058100115413fb0abb20002
- {formField-0e269fc5e058100115413fb0abb20005}
-label: Please indicate your requested pay for the position for which you are applying.*
-  [dropdown] chosen #primaryQuestionnaire--0e269fc5e058100115413fb0abb20005
- {formField-0e269fc5e0581001155e0580c23b0000}
-label: Enter Amount*
-  <input:text #primaryQuestionnaire--0e269fc5e0581001155e0580c23b0000 required INVALID empty>
-! Error: The field Enter Amount is required and must have a value. {inputAlert}
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  text: © 2026 Workday, Inc. All rights reserved.
-
-=== 2026-12-02 14:49:23  skipped  Divisional Compliance Officer @ nbtbancorp
-url: https://nbtbancorp.wd12.myworkdayjobs.com/nbt-b/job/Norwich-New-York/Divisional-Compliance-Officer_JR5111/apply/applyManually
-stage: Application Questions 2 of 2
-why: can't truthfully answer required: In connection with my application for employment with NBT Ba
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [link]  {logoLink}
-# Careers@NBT
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] NBT Bank {navigationItem-NBT Bank}
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-  [button] Job Alerts {navigationItem-Job Alerts}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Divisional Compliance Officer
-label: completed step 1 of 6
-label: My Information
-label: completed step 2 of 6
-label: My Experience
-label: completed step 3 of 6
-label: Application Questions 1 of 2
-{progressBarActiveStep} current step 4 of 6 Application Questions 2 of 2
-label: current step 4 of 6
-label: Application Questions 2 of 2
-label: step 5 of 6
-label: Voluntary Disclosures
-label: step 6 of 6
-label: Review
-# Application Questions 2 of 2
-{applyFlowSecondaryQuestionsPage}
-# For all questions below that apply to you, please indicate your agreement to statements by responding with tod
- {formField-27e229b43e230118b7166a8e2d2a0000}
-label: Are you a Current Resident of New York State?*
-  [dropdown] nothing chosen #secondaryQuestionnaire--27e229b43e230118b7166a8e2d2a0000
- {formField-bf3058632c74011f2e6a0f1166410000}
-label: In connection with my application for employment with NBT Bancorp or its affiliate(s), I authorize the Company
-  text: current value is MM/DD/YYYY
-  <input #secondaryQuestionnaire--bf3058632c74011f2e6a0f1166410000-dat {dateSectionMonth-input} required empty>
-  <input #secondaryQuestionnaire--bf3058632c74011f2e6a0f1166410000-dat {dateSectionDay-input} required empty>
-  <input #secondaryQuestionnaire--bf3058632c74011f2e6a0f1166410000-dat {dateSectionYear-input} required empty>
-  [button]  {dateIcon}
- {formField-bf3058632c74011f2e6a0f1166410001}
-label: I certify that the answers given herein are true and complete. I understand that false or misleading informati
-  <input #secondaryQuestionnaire--bf3058632c74011f2e6a0f1166410001-dat {dateSectionMonth-input} required empty>
-  <input #secondaryQuestionnaire--bf3058632c74011f2e6a0f1166410001-dat {dateSectionDay-input} required empty>
-  <input #secondaryQuestionnaire--bf3058632c74011f2e6a0f1166410001-dat {dateSectionYear-input} required empty>
-  [button]  {dateIcon}
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link] NBT | Privacy Policy {privacyLink}
-  text: © 2026 Workday, Inc. All rights reserved.
-
-=== 2026-12-02 14:52:11  unconfirmed  Community Engagement Specialist @ Ibero
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4581095
-stage: page 6
-why: no confirmation after submit; page errors: ['I have read and accept the above acknowledgement (required)\nPlease accept the ac']; page ends: ' This employer uses AI to analyze applications. To learn more or opt-out, click here. Submit Edit Application Powered by Paylocity Privacy Policy|Payroll & HR Software SMS Terms and Conditions and Privacy Policy success:'
-  text: Community Engagement Specialist
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-# My Information
-# <first> <last>
-# Preferred First Name
-# Middle Name
-# Referred By
-# How did you hear about us?
-# Do you give us permission to text you?
-# Have you applied for a job with us before?
-# Skills
-  text: Excel (advanced), PowerPoint, Word, Google Workspace, SQL, Python, C++, Microsoft Project, QuickBooks, PostgreSQL, SQLite, Flask, Git/GitHub
-# Have you worked with us before?
-# Resume (required)
-# Work History
-# Company
-  text: Roaring Fork Property Group
-# Position
-# Dates
-# Company URL
-# Contact
-# Responsibilities
-  text: Designed standard operating procedures for maintenance, property management, and housekeeping departments. Performed property maintenance ac
-# Company
-# Position
-# Dates
-# Company URL
-# Contact
-# Responsibilities
-  text: Established a dual-channel distribution operation for European performance parts, securing 5+ brand partnerships in 6 months. Generated reve
-# Company
-# Position
-  text: Data Clerk & Community Volunteer
-# Dates
-# Company URL
-# Contact
-# Responsibilities
-  text: Designed community surveys and analyzed quantitative data for the Colorado Department of Community Support Services. Produced resource-alloc
-# Company
-  text: A. Hernandez Construction Inc.
-# Position
-# Dates
-# Company URL
-# Contact
-# Responsibilities
-  text: Developed financial tracking systems in QuickBooks and Excel to automate invoicing, payroll, and receipt management. Maintained accounts for
-# Education History
-# School Name
-  text: University of Southern California
-# Location
-# School Type
-# Graduated
-# Degree Obtained
-# Graduation Date
-# Area of Study
-  text: Industrial and Systems Engineering
-# Additional Questions
-# Do you speak Spanish fluently?
-# Do you read and write English fluently?
-# Do you have a valid NY State Driver’s License?
-# Do you have a HS Diploma or GED?
-# Do you have an original copy of HS Diploma or GED?
-# Are you related to someone who works at Ibero?
-# If yes, how are you related?
-# Are you willing to consent to pre-employment background checks for the following:
-# References
-# <full>
-# <full>
-# <full>
-# Equal Employment Opportunity
-# Gender
-# Ethnicity
-# Veteran
-  text: I am not a protected veteran
-label: Are you authorized to work lawfully in the United States?
-  text: In compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and to co
-  <input:checkbox #applyAcknowledgement question-unanswered>
-label: I have read and accept the above acknowledgement (required)
-  text: Please accept the acknowledgement
-  [button] Submit {btnSubmit}
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
-=== 2026-12-02 14:59:06  blocked  Case Study Proctor Associate - NYC @ accenture
-url: https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/New-York-One-Manhattan-West-Corp/Case-Study-Proctor-Associate---NYC_R00371489/apply/applyManually
-stage: account
-why: account: Workday refused the sign-in and the password could not be reset through your email: sign in there once yourself (make the account, or use 'Forgot your password?') with your ACCOUNT_PASSWORD and it will work from then on
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [link]  {logoLink}
-  [button] English #languageSelectorButton {utilityMenuButton}
-  [button] Sign In {utilityButtonSignIn}
-  [button] Search Careers {navigationItem-Search Careers}
-  [button] Introduce Yourself {navigationItem-Introduce Yourself}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Case Study Proctor Associate - NYC
-{progressBarActiveStep} current step 1 of 6 Create Account/Sign In
-label: current step 1 of 6
-label: Create Account/Sign In
-label: step 2 of 6
-label: My Information
-label: step 3 of 6
-label: My Experience
-label: step 4 of 6
-label: Application Questions
-label: step 5 of 6
-label: Voluntary Disclosures
-label: step 6 of 6
-label: Review
-{signInContent}
-# Sign In
- {formField-email}
-label: Email Address*
-  <input:text #input-6 {email} required filled>
- {formField-password}
-label: Password*
-  <input:password #input-7 {password} required>
-  [button]  {click_filter}
-  [button] Sign In {signInSubmitButton}
-  [button] Create Account {createAccountLink}
-  [button] Forgot your password? {forgotPasswordLink}
-label: Enter website. This input is for robots only, do not enter if you're human.
-  <input:text #169f90e2-d14c-4e1d-9378-6e04a6006f9a {beecatcher} empty>
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link] Accenture Privacy Policy {privacyLink}
-  text: © 2026 Workday, Inc. All rights reserved.
-(dialog)
-  [button] 
-{signInContent}
-# Sign In
-  text: You may choose to sign in using your Google account as an alternative authentication method. Where selected, authentication is handled by th
-  text: Accenture’s privacy policy
-  text: Recruitment and Hiring Privacy Statement
-  text: Security features such as multi-factor authentication is strongly encouraged to be enabled, however are governed by the respective provider 
-  [button] Sign in with Google {GoogleSignInButton}
-  [button] Sign in with email {SignInWithEmailButton}
-
-=== 2026-12-02 15:02:17  blocked  Sales Recruiter @ urbancompass
-url: https://job-boards.greenhouse.io/embed/job_board
-stage: page 1
-why: not a real application form (3 fields, no résumé upload); page shows: 
-  text: The job you are looking for is no longer open.
-# Current openings at Compass
-  text: Level-up your career by having opportunities at Compass sent directly to your inbox.
-label: Search
-  <input:text #keyword-filter empty>
-label: Department
-  <input:text #department-filter empty>
-  [button] 
-label: Office
-  <input:text #office-filter empty>
-  [button] 
-# 162 jobs
-# Agent Operations
-  text: Agent Experience Coordinator
-  text: Saint Petersburg, Florida, United States
-  text: Naples, Florida, United States
-  text: Barrington, Illinois, United States
-  text: Philadelphia, Pennsylvania, United States
-  text: Boulder, Colorado, United States
-  text: RI - Newport - 2 Marlborough Street
-  text: Customer Success Coordinator / Office Manager
-  text: Customer Success & Office Coordinator
-  text: Carmel by the Sea, California, United States
-  text: Boston, Massachusetts, United States
-  text: Danville, California, United States
-# Business Operations
-  text: Lead, Inventory Operations
-# Data & Analytics
-# Engineering
-  text: Bellevue; Boca Raton; Boston; New York City
-  text: Director of Engineering, Technical Infrastructure
-  text: Seattle, Washington, United States
-  text: Manhattan, New York, United States
-  text: Manager, Business Systems Engineering - Oracle Human Capital Management (HCM)
-  text: Boca Raton; Boston; New York City; Seattle
-  text: Senior Engineering Manager
-  text: Senior Software Engineer I - Front End
-  text: Senior Software Engineer II
-  text: Senior Software Engineer II - Front End
-  text: Senior Software Engineer II - Mobile, iOS
-  text: Senior Software Engineer II - Streaming and Durability
-  text: Senior Software Engineer II- Streaming and Durability
-  text: Software Engineer II - Front End
-  text: Software Engineer II- Front End
-  [button] 
-  [button] 1
-  [button] 2
-  [button] 3
-  [button] 4
-  [button] 
-
-=== 2026-12-02 15:03:01  skipped  Production Technician [C] @ novanta
-url: https://novanta.wd5.myworkdayjobs.com/en-US/novanta-careers/job/North-Syracuse-NY/Production-Technician--C-_R009910/apply
-stage: Application Questions 1 of 2
-why: can't truthfully answer required: Within the United States; United Kingdom; Germany; Czech Republic; China; Netherlands; France; Spain; Italy; Other Country Not Listed
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [link]  {logoLink}
-  [button] English #languageSelectorButton {utilityMenuButton}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Production Technician [C]
-label: completed step 1 of 7
-label: My Information
-label: completed step 2 of 7
-label: My Experience
-{progressBarActiveStep} current step 3 of 7 Application Questions 1 of 2
-label: current step 3 of 7
-label: Application Questions 1 of 2
-label: step 4 of 7
-label: Application Questions 2 of 2
-label: step 5 of 7
-label: Voluntary Disclosures
-label: step 6 of 7
-label: Self Identify
-label: step 7 of 7
-label: Review
-# Application Questions 1 of 2
-# Errors Found
-! Error-To which countries? The field To which countries? is required and must have a value. {errorHeading}
-{applyFlowPrimaryQuestionsPage}
- {formField-838f10534c020110c002de1e0002a04d}
-label: Are you legally eligible for employment in the country where the job is located?*
-  [dropdown] chosen #primaryQuestionnaire--838f10534c020110c002de1e0002a04d
- {formField-838f10534c0201d5a76bd39d0002d64d}
-label: What is your required notice period with your current employer?
-  <textarea #primaryQuestionnaire--838f10534c0201d5a76bd39d0002d64d filled>
- {formField-838f10534c020106e479d39d0002d74d}
-label: Are you available to relocate?*
-  [dropdown] chosen #primaryQuestionnaire--838f10534c020106e479d39d0002d74d
- {formField-838f10534c0201ccb7b11caf0002ef4d}
-label: To which countries?*
-  <input:checkbox #838f10534c0201d2525687ad0002db4d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: Within the United States
-  <input:checkbox #838f10534c0201aac67687ad0002dd4d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: United Kingdom
-  <input:checkbox #838f10534c02013f2d9187ad0002df4d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: Germany
-  <input:checkbox #838f10534c02010f37ac87ad0002e14d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: Czech Republic
-  <input:checkbox #838f10534c020161392288ad0002e34d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: China
-  <input:checkbox #838f10534c02011f656688ad0002e54d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: Netherlands
-  <input:checkbox #838f10534c020173828288ad0002e74d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: France
-  <input:checkbox #838f10534c020132aa9d88ad0002e94d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: Spain
-  <input:checkbox #838f10534c02012106ba88ad0002eb4d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: Italy
-  <input:checkbox #838f10534c02014087d388ad0002ed4d-838f10534c0201ccb7b11caf000 required question-unanswered>
-label: Other Country Not Listed
-! Error: The field To which countries? is required and must have a value. {inputAlert}
- {formField-838f10534c020141e074c0b90002f74d}
-label: Does a family member currently work for Novanta?*
-  [dropdown] chosen #primaryQuestionnaire--838f10534c020141e074c0b90002f74d
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link] Privacy Policy {privacyLink}
-  text: © 2026 Workday, Inc. All rights reserved.
-
-=== 2026-12-02 15:05:10  skipped  Production Underwriter @ amynta
-url: https://amynta.wd5.myworkdayjobs.com/en-US/global/job/KS---Remote/Production-Underwriter_2507-0548/apply
-stage: Application Questions
-why: can't truthfully answer required: Call - Mobile Phone; Call - Home Phone; Call - Work Phone; Email
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Production Underwriter
-label: completed step 1 of 6
-label: My Information
-label: completed step 2 of 6
-label: My Experience
-{progressBarActiveStep} current step 3 of 6 Application Questions
-label: current step 3 of 6
-label: Application Questions
-label: step 4 of 6
-label: Voluntary Disclosures
-label: step 5 of 6
-label: Self Identify
-label: step 6 of 6
-label: Review
-# Application Questions
-{applyFlowPrimaryQuestionsPage}
- {formField-4eaa740958f11001b03d525411a60000}
-label: Are you currently employed by Amynta Group or one of Amynta's family of affiliated brands? If Yes, you will ne
-  [dropdown] nothing chosen #primaryQuestionnaire--4eaa740958f11001b03d525411a60000
- {formField-2b8bcaf7a96b1001b0289586be420001}
-label: Are you at least 18 years old?*
-  [dropdown] nothing chosen #primaryQuestionnaire--2b8bcaf7a96b1001b0289586be420001
- {formField-2b8bcaf7a96b1001b0289620d5860002}
-label: Are you eligible to work in the country in which this position is located?*
-  [dropdown] nothing chosen #primaryQuestionnaire--2b8bcaf7a96b1001b0289620d5860002
- {formField-2b8bcaf7a96b1001b0289620d5860005}
-label: Do you now, or will you in the future require immigration sponsorship for work Authorization (e.g.H-1B)?*
-  [dropdown] nothing chosen #primaryQuestionnaire--2b8bcaf7a96b1001b0289620d5860005
- {formField-2b8bcaf7a96b1001b02896bba7f20004}
-label: Have you worked for Amynta Group or one of the firms in the Amynta portfolio before?*
-  [dropdown] nothing chosen #primaryQuestionnaire--2b8bcaf7a96b1001b02896bba7f20004
- {formField-2b8bcaf7a96b1001b02896bba7f20007}
-label: Do you have any relatives employed by Amynta or any of the firms in the Amynta Group portfolio?*
-  [dropdown] nothing chosen #primaryQuestionnaire--2b8bcaf7a96b1001b02896bba7f20007
- {formField-2b8bcaf7a96b1001b028975665ce0002}
-label: What are your preferred methods of communication?*
-  <input:checkbox #519f2f60edaf01324f3da5bbfc300879-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Call - Mobile Phone
-  <input:checkbox #519f2f60edaf01393a4aa5bbfc300979-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Call - Home Phone
-  <input:checkbox #519f2f60edaf016ba057a5bbfc300a79-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Call - Work Phone
-  <input:checkbox #519f2f60edaf01522164a5bbfc300b79-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Text Message (Carrier charges may apply)
-  <input:checkbox #519f2f60edaf01491171a5bbfc300c79-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Email
- {formField-2b8bcaf7a96b1001b028975665ce0008}
-label: What is the best time of day to reach you?*
-  <input:checkbox #519f2f60edaf015e275da4bbfc30fd78-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Morning
-  <input:checkbox #519f2f60edaf0192156da4bbfc30fe78-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Afternoon
-  <input:checkbox #519f2f60edaf018755a9a4bbfc30ff78-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Evening
-  <input:checkbox #519f2f60edaf01fa6cbea4bbfc300079-2b8bcaf7a96b1001b028975665c required question-unanswered>
-label: Night
- {formField-2b8bcaf7a96b1001b02897f146c00003}
-label: Are you willing to travel for business?*
-  [dropdown] nothing chosen #primaryQuestionnaire--2b8bcaf7a96b1001b02897f146c00003
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  text: © 2026 Workday, Inc. All rights reserved.
-
-=== 2026-12-02 15:05:33  skipped  RFP Administrator @ keepersecurity
-url: https://job-boards.greenhouse.io/keepersecurity/jobs/4412987009
-stage: page 1
-why: can't truthfully answer required: Will you now or at any time in the future require our compan
-# RFP Administrator
-  [button] Apply
-  text: Keeper is hiring an execution-oriented RFP Administrator. This can be a 100% remote position from select locations, with an opportunity to w
-  text: Keeper’s cybersecurity software is trusted by millions of people and thousands of organizations globally. Keeper is published in 23 language
-  text: As an RFP Administrator, you will own the coordination, development, and submission of high-quality RFP, RFI, and security questionnaire res
-  text: Own the end-to-end RFP/RFI response process, from intake and qualification to final submission
-  text: Review RFP/bid requirements and manage fulfillment of all requirements to ensure compliance and responsiveness
-  text: Manage timelines, coordinate cross-functional contributors, and ensure on-time delivery of high-quality proposals
-  text: Draft, edit, and tailor compelling responses that clearly articulate Keeper’s value proposition, differentiators, and technical capabilities
-  text: Maintain and continuously improve a centralized RFP content library, including reusable boilerplate and approved responses
-  text: Partner with Sales and Account Teams to align proposals with customer requirements and strategic deal objectives
-  text: Collaborate with Product, Engineering, Security, and Legal teams to gather accurate and compliant technical and contractual information
-  text: Manage and respond to customer security questionnaires and due diligence requests
-  text: Ensure proposals comply with formatting, legal, and regulatory requirements
-  text: Identify opportunities to improve response efficiency, quality, and win rates through process optimization
-  text: Track and report on RFP metrics, including submission volume, turnaround time, and win/loss insights
-  text: Support strategic enterprise opportunities with customized executive summaries and value narratives
-  text: Contribute to the continuous improvement of Keeper’s proposal management processes and tools
-  text: 3+ years of experience in proposal writing, RFP management, bid coordination, or related roles (preferably in SaaS or cybersecurity)
-  text: Strong writing, editing, and proofreading skills with exceptional attention to detail
-  text: Experience responding to enterprise-level RFPs and security questionnaires
-  text: Ability to translate technical concepts into clear, business-friendly language
-  text: Proven ability to manage multiple deadlines in a fast-paced environment
-  text: Strong project management and organizational skills
-  text: Experience working cross-functionally with Sales, Product, Legal, and Security teams
-  text: Proficiency with Salesforce.com and/or proposal management tools preferred
-  text: Familiarity with cybersecurity, IAM, SaaS, or enterprise software is strongly preferred
-  text: Undergraduate degree preferred (BA/BS in Communications, English, Business, or related field)
-  text: State and/or Federal RFP process experience is highly beneficial
-  text: Medical, Dental & Vision (Inclusive of domestic partnerships)
-  text: Employer Paid Life Insurance & Employee/Spouse/Child Supplemental life
-  text: Voluntary Short/Long Term Disability Insurance
-  text: A generous PTO plan that celebrates your commitment and seniority (including paid Bereavement/Jury Duty, etc)
-  text: Above market annual bonuses
-  text: Keeper Security, Inc. is an equal opportunity employer and participant in the U.S. Federal
-  text: E-Verify program. We celebrate diversity and are committed to creating an inclusive environment for all employees.
-  text: Classification: Non-Exempt
-  text: Keeper Candidate Privacy Notice
-  text: This notice explains how Keeper Security processes your personal data during recruitment. Depending on the role and location, the Controller
-  text: Contact details, CV/resume, cover letter
-  text: Employment history, qualifications, work eligibility
-  text: Application responses and uploaded documents
-  text: Interview notes, assessments, communications
-  text: Recruiter/referral information who submit your profile
-  text: References (with your consent, before final offer)
-  text: Public professional profiles
-  text: Background verification (post offer)
-  text: Voluntary Diversity and Equal Opportunity Information
-  text: We may ask you to voluntarily provide diversity information including race/ethnicity, gender, disability status and veteran status (US). Pro
-  text: Assess your application and suitability
-  text: Manage interviews and recruitment workflow
-  text: Consider you for other/future roles (we may seek your consent to keep your information on our systems beyond the retention period specified)
-  text: Comply with employment law obligations
-  text: Legitimate Interests (recruitment management, security and integrity of the hiring process)
-  text: Contracting steps (for progressed candidates)
-  text: Legal and regulatory compliance obligations; explicit consent where required
-  text: Who We Share Information With
-  text: HR, hiring managers, interviewers*, IT support for system administration
-  text: *Note - diversity and equal opportunity data is not shared with hiring managers.
-  text: Service providers who assist with:
-  text: Applicant tracking, recruitment systems and assessment providers
-  text: Background verification vendors (post offer)
-  text: Recruitment agencies (where applicable)
-  text: Tools to support communication, collaboration and to securely store your data
-  text: Keeper ensures that all our third parties are contractually bound to protect your personal data with adequate safeguards in place.
-  text: Your data may be accessed by Keeper entities globally as needed for the purposes of hiring and decision making. We protect any such data tra
-  text: We implement appropriate technical and organizational measures to protect your data, consistent with our industry leading security standards
-  text: We keep your data for 24 months from your last application activity, then delete or anonymize it.
-  text: You opt into our talent database for further retention by providing consent (extended retention)
-  text: You're hired (transfers to employee records)
-  text: You have the following rights and can contact us at the email below to exercise them:
-  text: Access, correct, or delete your data, subject to applicable law and retention requirements
-  text: Object to or restrict processing
-  text: Withdraw consent (where applicable)
-  text: Lodge a complaint with your data protection authority
-  text: If you become an employee, your rights regarding your employee record are governed by our internal Employee Privacy Notice and certain data 
-  text: When you request access to your personal data, some information may be redacted if it includes the personal data of other individuals or inf
-  text: Keeper does not make hiring decisions using solely automated processing.
-  text: - Candidates can send privacy questions to: <email>
-  text: Interested in building your career at Keeper Security? Get f
-
-=== 2026-12-02 15:07:34  skipped  HR & Site Operations Specialist @ huntsman
-url: https://huntsman.wd1.myworkdayjobs.com/en-US/Huntsman/job/USA---CA---Los-Angeles/HR---Site-Operations-Specialist_J-019772/apply
-stage: Application Questions
-why: can't truthfully answer required: Do you meet the minimum years of experience requirements for
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [button] English #languageSelectorButton {utilityMenuButton}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# HR & Site Operations Specialist
-label: completed step 1 of 5
-label: My Information
-label: completed step 2 of 5
-label: My Experience
-{progressBarActiveStep} current step 3 of 5 Application Questions
-label: current step 3 of 5
-label: Application Questions
-label: step 4 of 5
-label: Voluntary Disclosures
-label: step 5 of 5
-label: Review
-# Application Questions
-{applyFlowPrimaryQuestionsPage}
- {formField-0c89ef85901b1000f54a1d10df0a0001}
-label: Are you legally authorized to work in the United States?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1d10df0a0001
- {formField-0c89ef85901b1000f54a1daacf930000}
-label: Will you now or in the future require “sponsorship for an immigration-related employment benefit”?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1daacf930000
- {formField-0c89ef85901b1000f54a1daacf930003}
-label: Do you meet the minimum years of experience requirements for this position, as described in the job descriptio
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1daacf930003
- {formField-0c89ef85901b1000f54a1daacf930006}
-label: Do you satisfy the minimum education requirements for this position, as described in the job description?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1daacf930006
- {formField-0c89ef85901b1000f54a1e44a9580001}
-label: Are you willing to meet the travel requirements for this position, as described in the job description?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1e44a9580001
- {formField-0c89ef85901b1000f54a1e44a9580004}
-label: What is your annual base salary expectation?*
-  <textarea #primaryQuestionnaire--0c89ef85901b1000f54a1e44a9580004 required empty>
- {formField-0c89ef85901b1000f54a1ede57260000}
-label: If you are a Maryland resident, please acknowledge: UNDER MARYLAND LAW, AN EMPLOYER MAY NOT REQUIRE OR DEMAND,
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1ede57260000
- {formField-0c89ef85901b1000f54a1ede57260003}
-label: If you are a California resident, please acknowledge: I further understand Huntsman may obtain Public Records 
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54a1ede57260003
- {formField-0c89ef85901b1000f54e940d84780000}
-label: Do you hold a non-compete that would cause you not to be able to work for Huntsman?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54e940d84780000
- {formField-0c89ef85901b1000f54e940d84780003}
-label: Do you have a partner, spouse, or any family member who works for Huntsman?*
-  [dropdown] nothing chosen #primaryQuestionnaire--0c89ef85901b1000f54e940d84780003
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  text: © 2026 Workday, Inc. All rights reserved.
-
-=== 2026-12-02 15:07:49  skipped  Structural Analyst I @ quantumspacellc
-url: https://job-boards.greenhouse.io/quantumspacellc/jobs/4509811009
-stage: page 1
-why: can't truthfully answer required: Please select your preferred office location.*
-# Structural Analyst I
-  text: Rockville, MD or Hawthorne, CA
-  [button] Apply
-  text: Quantum Space is redefining mobility and maneuverability in space. Our high-mobility spacecraft platforms support national security, civil, 
-  text: You will assist with structural analyses, finite element model development, and engineering assessments to help ensure spacecraft structures
-  text: You will collaborate with mechanical, propulsion, avionics, guidance, navigation and control (GNC), thermal, and systems engineering teams t
-  text: Where You’ll Make an Impact
-  text: Structural Design & Analysis
-  text: Assist with structural analysis and design efforts for spacecraft primary and secondary structures.
-  text: Support static, modal, vibration, shock, acoustic, and thermal-structural analyses under the guidance of senior engineers.
-  text: Evaluate structural strength, stiffness, and margins to support spacecraft design requirements.
-  text: Assist in assessing structural performance across launch and on-orbit environments.
-  text: Document analysis assumptions, methodologies, results, and recommendations.
-  text: Structural Modeling & Simulation
-  text: Develop, update, and maintain finite element models (FEM) using tools such as NASTRAN, FEMAP, ANSYS, or equivalent.
-  text: Support the development of analysis-ready models from CAD assemblies using Creo or similar software.
-  text: Assist with model setup, material property definition, boundary conditions, loading, and results post-processing.
-  text: Compare analysis configurations with design configurations to help maintain model accuracy and consistency.
-  text: Structural Verification & Test Support
-  text: Support structural testing activities, including vibration, acoustic, shock, and static load testing.
-  text: Assist with test planning, instrumentation, data collection, and test result evaluation.
-  text: Support correlation of finite element model predictions with hardware test data.
-  text: Assist with updating structural models and documenting findings based on test results.
-  text: Cross-Functional Integration
-  text: Collaborate with mechanical, propulsion, avionics, GNC, thermal, and systems engineering teams to support spacecraft structural integration.
-  text: Participate in design reviews, technical discussions, and program milestones.
-  text: Communicate analysis results and identify potential structural concerns to senior engineering team members.
-  text: Support the development and continuous improvement of structural analysis methods, tools, and processes.
-  text: Bachelor's degree in Aerospace Engineering, Mechanical Engineering, Structural Engineering, or a related engineering discipline.
-  text: 0–2 years of relevant engineering experience, including internships, academic projects, or professional experience in structural analysis or
-  text: Foundational understanding of structural mechanics, materials, strength of materials, and engineering fundamentals.
-  text: Familiarity with finite element analysis (FEA) tools such as NASTRAN, FEMAP, ANSYS, Abaqus, or similar.
-  text: Basic experience with CAD software such as Creo, SolidWorks, NX, or equivalent.
-  text: Understanding of structural loading conditions, including static, dynamic, and vibration environments.
-  text: Ability to interpret engineering drawings, technical requirements, and analysis results.
-  text: Strong analytical, problem-solving, written, and verbal communication skills.
-  text: Ability to work effectively in a multidisciplinary team environment and willingness to learn from experienced engineers.
-  text: Internship, academic project, or research experience involving spacecraft, launch vehicles, aerospace structures, or mechanical systems.
-  text: Familiarity with spacecraft structural environments and launch vehicle loads.
-  text: Exposure to finite element modeling and structural analysis of aerospace hardware.
-  text: Familiarity with metallic and composite aerospace materials, structural joints, fasteners, and lightweight structural design.
-  text: Exposure to environmental testing, including vibration, acoustic, shock, or static load testing.
-  text: Familiarity with Python or MATLAB for engineering calculations, analysis automation, or post-processing.
-  text: Basic knowledge of fracture mechanics and fatigue analysis.
-  text: Familiarity with aerospace structural standards such as NASA-STD-5001, SMC-S-016, or MIL-STD-1540.
-  text: Experience with a fast-paced engineering development environment.
-  text: Rockville, MD: $85,000-110,000
-  text: The salary range for this role is an estimate based on a wide range of compensation factors. Actual salary offer may vary based on (but not 
-  text: To comply with U.S. Government space technology export regulations, including ITAR, applicants must be a U.S. citizen, lawful permanent resi
-  text: Apply now. Join us in building the next generation of spacecraft.
-  text: Interested in building your career at Quantum Space? Get future opportunities sent straight to your email.
-# Apply for this job
-  text: indicates a required field
-label: First Name*
-  <input:text #first_name required empty>
-label: Last Name*
-  <input:text #last_name required empty>
-label: Preferred First Name
-  <input:text #preferred_name empty>
-label: Email*
-  <input:text #email required empty>
-label: Phone
-label: Country*
-  <input:text #country required empty>
-  [button] 
-  <input required empty>
-  <input:tel #phone required empty>
-label: Location (City)*
-  <input:text #candidate-location required empty>
-  <input required empty>
-  [button] Locate me
-  [button] Attach
-label: Attach
-  <input:file #resume no-file>
-  [button] Dropbox
-  [button] Google Drive
-  [button] Enter manually
-label: Enter manually
-  text: Accepted file types: pdf, doc, docx, txt, rtf
-  [button] Attach
-  <input:file #cover_letter no-file>
-  [button] Dropbox
-  [button] Google Drive
-  [button] Enter manually
-label: LinkedIn Profile
-  <input:text #question_8539292009 empty>
-label: Website
-  <input:text #question_8539293009 empty>
-label: Are you currently living in the United States?*
-  <input:text #question_8539294009 required empty>
-  [button] 
-  <input required empty>
-label: What is your street address?*
-  <input:text #question_8539295009 required empty>
-label: What is your City, State and Zip Code?*
-  <input:text #question_8539296009 required empty>
-label: This position requires working on-site at one of our offices in Rockville, MD or Hawthorne, CA. Are you curren
-  <input:text #question_8539297009 required empty>
-  [button] 
-  <input required empty>
-label: Please select your preferred office location.*
-  <input:text #question_8539298009 required empty>
-  [button] 
-  <input required empty>
-label: For the sole purpose of determining eligibility to access export-controlled information and technology under U
-  <input:text #question_8539299009 empty>
-  [button] 
-label: Desired Pay*
-  <input:text #question_8539300009 required empty>
-label: Please select 
-
 === 2026-12-02 15:08:35  skipped  Quality Assurance Technician @ huntsman
 url: https://huntsman.wd1.myworkdayjobs.com/en-US/Huntsman/job/USA---CA---Los-Angeles/Quality-Assurance-Technician_J-020498/apply
 stage: Application Questions
@@ -5815,4 +4981,765 @@ label: By submitting your information to us, you agree to our Workforce Privacy 
   <input required empty>
   [button] Submit application
 <iframe https://www.recaptcha.net/recaptcha/enterprise/anchor>
+
+=== 2026-12-04 17:41:12  unconfirmed  GTM Strategy & Operations @ stedi
+url: https://jobs.ashbyhq.com/stedi/b49b4c25-191c-4a57-bce7-b0ca83ee14a1/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'd States-based applicants: Do you now or in the future require a visa to continue working in the United States? Yes No I am not based in the US Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# GTM Strategy & Operations
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+# About you
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: LinkedIn profile
+  <input:text #0776d204-d3bf-45a5-a016-738c0d617e94 required filled>
+# Stedi
+label: How did you find us?
+  <textarea #f911b34d-d5be-4875-be82-fab5b430b8e8 required filled>
+label: What interests you in working at Stedi?
+  <textarea #0f5fd07d-8a2e-4b77-bb0f-9b4e91837d23 required filled>
+# Work authorization
+label: For United States-based applicants: Are you currently authorized to work in the US?
+  <input:radio #f9829df6-61d0-4f00-81b7-132eb86c0633_f661c3ca-0a97-4ad2-be53 question-answered>
+label: Yes
+  <input:radio #f9829df6-61d0-4f00-81b7-132eb86c0633_f661c3ca-0a97-4ad2-be53 question-answered>
+label: No
+  <input:radio #f9829df6-61d0-4f00-81b7-132eb86c0633_f661c3ca-0a97-4ad2-be53 question-answered>
+label: I am not based in the US
+label: For United States-based applicants: Do you now or in the future require a visa to continue working in the Unit
+  <input:radio #f9829df6-61d0-4f00-81b7-132eb86c0633_c737b386-e7fb-4c98-9c37 question-answered>
+  <input:radio #f9829df6-61d0-4f00-81b7-132eb86c0633_c737b386-e7fb-4c98-9c37 question-answered>
+  <input:radio #f9829df6-61d0-4f00-81b7-132eb86c0633_c737b386-e7fb-4c98-9c37 question-answered>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-04 17:45:57  unconfirmed  Customer Strategy & Operations Associate @ duet
+url: https://jobs.ashbyhq.com/duet/42c869dd-4ece-41ae-aa3a-7b6708e0f70f/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'rop here Phone Number Linkedin URL Location Are you located in NYC and able to work hybrid in office M-W? Yes No Where did you hear about Duet? Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Customer Strategy & Operations Associate
+# Location
+# Employment Type
+# Location Type
+# Department
+  text: Customer Strategy & Operations
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Phone Number
+  <input:tel #333f1101-7d80-428e-9197-f72e260f3108 required filled>
+label: Linkedin URL
+  <input:text #94683726-5fb9-4fd9-91da-2df6aa10ebfb required filled>
+label: Location
+  <input filled>
+  [button] 
+label: Are you located in NYC and able to work hybrid in office M-W?
+  <input:radio #029fdc2c-018b-4145-91eb-bcf38e1e95f8_dcc15b3f-acdc-4832-9062 question-answered>
+label: Yes
+  <input:radio #029fdc2c-018b-4145-91eb-bcf38e1e95f8_dcc15b3f-acdc-4832-9062 question-answered>
+label: No
+label: Where did you hear about Duet?
+  <input:text #d33c670c-5a42-4294-b3a9-4d24a0256d82 required filled>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-04 17:53:50  unconfirmed  People Operations @ warp
+url: https://jobs.ashbyhq.com/warp/79ea3141-3bdc-4bcf-8375-6078532455cf/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: '2024 / earlier Are you currently authorized to work in the United States? Yes No Will you now or in the future require visa sponsorship? Yes No Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# People Operations
+# Location
+# Employment Type
+# Location Type
+# Department
+# Deadline to Apply
+  text: December 21, 2026 at 5:00 AM UTC
+# Compensation
+  text: $80K – $100K • Offers Equity
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+# We're excited to have you on our team
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: What is your Linkedin URL?
+  <input:text #d774ca38-618b-4efe-b06a-186fc6bdecf3 required filled>
+label: Why do you want to work for Warp?
+  <textarea #fab2bffa-c6e4-46c5-ac0d-d05f8c965fe5 required filled>
+label: How did you hear about us?
+  <input:checkbox #0b10cd57-3e68-4e15-a7df-e7193ac86e12_afabed64-dd87-4ac1-92d1 question-unanswered>
+label: LinkedIn
+  <input:checkbox #0b10cd57-3e68-4e15-a7df-e7193ac86e12_afabed64-dd87-4ac1-92d1 question-unanswered>
+label: X (formerly Twitter)
+  <input:checkbox #0b10cd57-3e68-4e15-a7df-e7193ac86e12_afabed64-dd87-4ac1-92d1 question-unanswered>
+label: Friend or Coworker
+  <input:checkbox #0b10cd57-3e68-4e15-a7df-e7193ac86e12_afabed64-dd87-4ac1-92d1 question-unanswered>
+label: Recruiter
+  <input:checkbox #0b10cd57-3e68-4e15-a7df-e7193ac86e12_afabed64-dd87-4ac1-92d1 question-unanswered>
+label: Other
+label: Bachelor's Graduation Year
+  <input:radio #0b10cd57-3e68-4e15-a7df-e7193ac86e12_75f5417b-fa0a-4725-9af4 question-answered>
+label: 2027 / later
+  <input:radio #0b10cd57-3e68-4e15-a7df-e7193ac86e12_75f5417b-fa0a-4725-9af4 question-answered>
+label: 2026
+  <input:radio #0b10cd57-3e68-4e15-a7df-e7193ac86e12_75f5417b-fa0a-4725-9af4 question-answered>
+label: 2025
+  <input:radio #0b10cd57-3e68-4e15-a7df-e7193ac86e12_75f5417b-fa0a-4725-9af4 question-answered>
+label: 2024 / earlier
+label: Are you currently authorized to work in the United States?
+  [button] Yes
+  [button] No
+  <input:checkbox name=a84ef023-8771-4d36-a6b2-f0a6fd32c791 question-answered>
+label: Will you now or in the future require visa sponsorship?
+  [button] Yes
+  [button] No
+  <input:checkbox name=09a6e309-1c2c-4c4a-a7e2-1a140800c118 question-unanswered>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-04 17:59:07  skipped  eDiscovery Project Analyst @ epiqsystems
+url: https://epiqsystems.wd503.myworkdayjobs.com/epiq_careers/job/United-States/eDiscovery-Project-Analyst_R0034909/apply/applyManually
+stage: Take Assessment
+why: stuck on Workday's 'Take Assessment' page; Workday says: ['Error-Page Error You must complete the assessment test to continue with your job application.']; fields flagged: none
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+  [button] English #languageSelectorButton {utilityMenuButton}
+  [button] Sign In {utilityButtonSignIn}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# eDiscovery Project Analyst
+label: completed step 1 of 6
+label: My Information
+label: completed step 2 of 6
+label: My Experience
+label: completed step 3 of 6
+label: Application Questions
+label: completed step 4 of 6
+label: Voluntary Disclosures
+{progressBarActiveStep} current step 5 of 6 Take Assessment
+label: current step 5 of 6
+label: Take Assessment
+label: step 6 of 6
+label: Review
+# Take Assessment
+# Errors Found
+! Error-Page Error You must complete the assessment test to continue with your job application. {errorHeading}
+  text: Providing information for the Work Opportunity Tax Credit (WOTC) is voluntary and is used solely to determine potential tax credit eligibili
+  [button] Take Assessment {inlineAssessmentButton}
+  [button] Back {pageFooterBackButton}
+  [button] Next {pageFooterNextButton}
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-04 18:02:28  not sent  Fraud Intelligence Analyst @ sentilink
+url: https://jobs.ashbyhq.com/sentilink/5f0acd76-011e-448a-bd75-ddd48463d83c/application
+stage: page 1
+why: the form was rejected, not sent; page errors: ['Your form needs corrections\n\nMissing entry for required field: Where did you lea', 'Missing entry for required field: Where did you learn about this job?', 'Missing entry for required field: Where did you learn about this job?', 'Where did you learn about this job?']
+# Fraud Intelligence Analyst
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+! Your form needs corrections Missing entry for required field: Where did you learn about this job?
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Location
+  <input filled>
+  [button] 
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone Number
+  <input:tel #b49432ee-52fb-4263-ad1f-1cbb67d8ada2 required filled>
+label: Yes - I consent to receiving text messages
+label: No - I do not consent to receiving text messages
+label: What is your most recent job title (if applicable)?
+  <input:text #60446113-f175-4bd6-8210-b0d31252ca64 required filled>
+label: What is your most recent company?
+  <input:text #0561a3f9-ea54-4cc3-9c6a-a616c5c6924e required filled>
+label: How many years of work experience do you have?
+  <input:number #cf61e096-7fa5-479a-b2b6-bfff9f6e78d6 required filled>
+label: What is your highest level of education?
+  <input:radio #dea7fa5c-7d52-4ea4-86b6-e322121e72e2_85fc8efc-de7f-4253-9e4a question-answered>
+label: High School Diploma
+  <input:radio #dea7fa5c-7d52-4ea4-86b6-e322121e72e2_85fc8efc-de7f-4253-9e4a question-answered>
+label: Associate's Degree
+  <input:radio #dea7fa5c-7d52-4ea4-86b6-e322121e72e2_85fc8efc-de7f-4253-9e4a question-answered>
+label: Bachelor's Degree
+  <input:radio #dea7fa5c-7d52-4ea4-86b6-e322121e72e2_85fc8efc-de7f-4253-9e4a question-answered>
+label: Master's Degree
+  <input:radio #dea7fa5c-7d52-4ea4-86b6-e322121e72e2_85fc8efc-de7f-4253-9e4a question-answered>
+label: Doctorate
+label: What is your degree?
+  text: For example: Bachelor of Arts, Master's in Data Science
+  <input:text #d5278b27-981b-449d-9202-f8fce850b54e required filled>
+label: Please add your LinkedIn profile
+  <input:text #62b50df9-f459-4d9c-8b0f-90858dbeb137 required filled>
+label: Are you legally authorized to work in the United States? (This includes OPT and all work visas.)
+  [button] Yes
+  [button] No
+  <input:checkbox name=ee909397-d54f-4e9e-9062-c10f65847aac question-answered>
+label: Will you now or in the future require SentiLink to sponsor an immigration case in order to employ you?
+  text: If you’ll require SentiLink to commence, i.e., “sponsor,” an immigration or work permit case in order to employ you, either now or at some p
+  [button] Yes
+  [button] No
+  <input:checkbox name=a765cef1-05a6-434b-9522-d3528a786879 question-unanswered>
+label: Do you live in the US or plan to live in the US by the time you start working?
+  [button] Yes
+  [button] No
+  <input:checkbox name=98e8f796-5600-4073-bb80-2679da5f67ef question-answered>
+label: Where did you learn about this job?
+  <input empty>
+  [button] 
+  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
+  text: SentiLink provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientati
+  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
+label: Gender
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_gende question-answered>
+label: Male
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_gende question-answered>
+label: Female
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_gende question-answered>
+label: Decline to self-identify
+label: Race
+  text: Native Hawaiian or Other Pacific Islander
+  text: American Indian or Alaska Native
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_race- question-answered>
+label: Hispanic or Latino
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_race- question-answered>
+label: White (Not Hispanic or Latino)
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_race- question-answered>
+label: Black or African American (Not Hispanic or Latino)
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_race- question-answered>
+label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_race- question-answered>
+label: Asian (Not Hispanic or Latino)
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_race- question-answered>
+label: American Indian or Alaska Native (Not Hispanic or Latino)
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_race- question-answered>
+label: Two or More Races (Not Hispanic or Latino)
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_race- question-answered>
+  text: SELF-IDENTIFICATION OF VETERAN STATUS
+  text: If you believe that you belong to any of the following categories of protected veterans, please indicate by making the appropriate selection
+  text: Recently separated veteran
+  text: Active duty wartime or campaign badge veteran
+  text: Armed forces service medal veteran
+label: Veteran Status
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_veter question-answered>
+label: I identify as one or more of the classifications of protected veteran listed above
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_veter question-answered>
+label: I am not a protected veteran
+  <input:radio #b9af3e03-08a5-4d3d-89ab-dcfab3af8e04__systemfield_eeoc_veter question-answered>
+label: I decline to self-identify for protected veteran status
+  [button] Submit Application
+
+=== 2026-12-04 18:02:45  skipped  Support Specialist @ redcircle
+url: https://job-boards.greenhouse.io/redcircle/jobs/5492021008
+stage: page 1
+why: can't truthfully answer required: I have *bonus* experience in:
+# Support Specialist
+  text: Los Angeles, California or Boston, Massachusetts, United States
+  [button] Apply
+  text: RedCircle is helping podcasters to turn their podcast into a business. As a Support Specialist, you’ll play an integral role in enabling our
+  text: If you love to bring order to chaos, have a customer-first mindset, and are interested in podcasting / media / influencers, this is a great 
+# Core Responsibilities
+  text: Answer customer questions via email. You’ll gather their feedback, help inform them of new features and functionality, and make sure they ha
+  text: Tailor responses to each audience appropriately across podcasters, subscribers, and podcast network teams.
+  text: Build a deep understanding of our platform and stay up to date on all new features.
+  text: Develop templates and automations to improve the quality and consistency of our customer experience.
+  text: Collect and summarize customer feedback and trends to help the team inform communications and product features.
+  text: Write and maintain help center articles and FAQs. Turn repeat questions into self-serve answers.
+  text: Collaborate with other customer-facing teams for ad hoc support.
+# A great candidate…
+  text: Has 2-3 years experience in relevant areas (e.g. customer service).
+  text: Has strong technical skills; if you’re not already an expert, you’re capable of understanding the tech behind podcasting and supporting podc
+  text: Has strong written and verbal communication skills, is very organized, and has good troubleshooting instincts (you dig in to the problem bef
+  text: Is passionate about providing high-quality customer service. We need someone who can help make sure every customer of the RedCircle platform
+  text: A self-starter who is excited about learning and testing new skills and tools and can effectively communicate to non-technical audiences.
+  text: Gets jazzed about owning projects from end-to-end. We’re a small team, so you’ll be responsible for a lot and you’ll need to operate autonom
+  text: Can work hybrid in-person at the RedCircle office in Los Angeles or Boston 3-4 days per week (1-2 days remote)
+# Bonus Points
+  text: Experience with Pylon (or similar ticketing software) and/or experience at a SaaS, tech, or media company.
+  text: Familiarity with podcasting: RSS feeds, hosting platforms, dynamic ad insertion.
+  text: Exposure to digital advertising, creator monetization or payments support.
+  text: Experience writing help-center content or building macros.
+  text: RedCircle is committed to providing competitive compensation, equity, and benefits. Compensation for this role will be based on multiple fac
+  text: With tools for analytics, growth, payments, and advertising revenue, podcast creators use RedCircle as their command center for their podcas
+  text: With over 100 million monthly downloads, RedCircle is growing its community of podcasters and helping deliver millions in revenue for its cr
+  text: RedCircle is an equal opportunity employer.
+  text: Interested in building your career at RedCircle? Get future opportunities sent straight to your email.
+# Apply for this job
+  text: indicates a required field
+  [button] Autofill my application
+label: First Name*
+  <input:text #first_name required empty>
+label: Last Name*
+  <input:text #last_name required empty>
+label: Email*
+  <input:text #email required empty>
+label: Phone
+label: Country*
+  <input:text #country required empty>
+  [button] 
+  <input required empty>
+  <input:tel #phone required empty>
+  [button] Attach
+label: Attach
+  <input:file #resume no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: Enter manually
+  text: Accepted file types: pdf, doc, docx, txt, rtf
+label: I understand that is a hybrid role in LA or Boston and I will need to work from the office 3-4 days per week.*
+  <input:text #question_19398299008 required empty>
+  [button] 
+  <input required empty>
+label: How many years of professional experience do you have after college / grad school?*
+  <input:text #question_19398301008[] required empty>
+  [button] 
+  <input required empty>
+label: Tell us a bit about why you're interested in this role / why you might be a good fit.*
+  <textarea #question_19398302008 required empty>
+label: LinkedIn Profile*
+  <textarea #question_19398304008 required empty>
+  text: If you don't have a LinkedIn, be sure to provide a resume above and enter N/A here.
+label: I have *bonus* experience in:
+  <input:checkbox #question_19398305008[]_47132075008 question-unanswered>
+label: Experience with Pylon (or similar ticketing software)
+  <input:checkbox #question_19398305008[]_47132076008 question-unanswered>
+label: Experience at a SaaS, tech, or media company.
+  <input:checkbox #question_19398305008[]_47132077008 question-unanswered>
+  <input:checkbox #question_19398305008[]_47132078008 question-unanswered>
+  <input:checkbox #question_19398305008[]_47132079008 question-unanswered>
+  [button] Submit application
+<iframe https://www.recaptcha.net/recaptcha/enterprise/anchor>
+
+=== 2026-12-04 18:06:35  blocked  Paid Media Coordinator @ nus
+url: https://nus.wd1.myworkdayjobs.com/careers/job/Remote-USA/Paid-Media-Coordinator_R20263730/apply/applyManually
+why: not a real application form: Workday's application page stayed empty for about two minutes; page shows: accessibilitySkipToMainContent:Skip to main content; header:National University Careers
+Si; logoLink:; logo:; headerTitle:National University Careers; navigationContainer:Sign In
+Employment at National; utilityButtonBar:Sign In; utilityButtonSignIn:Sign In; navigationItem-Employment at National 
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+# National University Careers
+  [button] Sign In {utilityButtonSignIn}
+  [button] Employment at National University {navigationItem-Employment at National University}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Introduce Yourself {navigationItem-Introduce Yourself}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# Paid Media Coordinator
+{progressBarActiveStep} current step 1 of 7 Create Account/Sign In
+label: current step 1 of 7
+label: Create Account/Sign In
+label: step 2 of 7
+label: My Information
+label: step 3 of 7
+label: My Experience
+label: step 4 of 7
+label: Application Questions 1 of 2
+label: step 5 of 7
+label: Application Questions 2 of 2
+label: step 6 of 7
+label: Voluntary Disclosures
+label: step 7 of 7
+label: Review
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-04 18:07:25  unconfirmed  Support Specialist, Contract @ handshake
+url: https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'onths? Recruiting Privacy Policy I agree Recruiting Privacy Policy Submit Application Handshake may use Artificial Intelligence with this application. Learn more. Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Support Specialist, Contract
+# Location
+# Employment Type
+# Location Type
+# Department
+# Compensation
+  text: For cash compensation, we set standard ranges for all U.S.-based roles based on function, level, and geographic location, benchmarked agains
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Name Pronunciation
+  text: Please share the phonetic spelling of your name to help our team pronounce it correctly.
+  <input:text #492f7b0f-3d8f-495c-8099-0975c38291a6 filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Phone
+  <input:text #phone required filled>
+label: Cover Letter
+  <input:file #cover_letter no-file>
+  [button] Upload File disabled
+label: Tell us about a time you had to troubleshoot technology or software. What was the issue and how did you resolv
+  <input:text #question_55918692 required filled>
+label: Handshake is a growing company whose culture can include ambiguity and change. Tell me about a time you had to
+  <input:text #question_55918693 required filled>
+label: What timezone do you reside in?
+  <input:text #question_55918694 required filled>
+label: Can you consistently work 40 hours per week during business hours of Monday through Friday (or make accommodat
+  <input:text #question_55918695 required filled>
+label: Will you be working from any of these US states? AZ, DC, CA, CO, CT, DE, FL, GA, ID, IL, IN, MA, MD, ME, MI, M
+  <input:text #question_55918696 required filled>
+label: Are you currently authorized to work in the United States?
+  [button] Yes
+  [button] No
+  <input:checkbox name=question_55918697 question-answered>
+label: Do you have any scheduled time off in the upcoming months that exceeds 2 weeks?
+  <input:text #question_55918698 required filled>
+label: How did you hear about this job?
+  <input:text #question_55918699 required filled>
+label: What is your desired annual salary (if converted to our permanent role)?
+  <input:text #question_55918700 required filled>
+label: Do you have any other jobs that you would plan to maintain simultaneously with this role, should the role be o
+  <input:text #question_55918978 filled>
+label: What is your desired start date?
+  <input:text #question_55918702 required filled>
+label: Your location (City, State/Country)
+  <input:text #question_55918703 required filled>
+  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
+  text: Handshake provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientati
+  text: Handshake is a federal contractor or subcontractor subject to certain governmental recordkeeping and reporting requirements for the administ
+  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
+label: Gender
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_gende question-answered>
+label: Male
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_gende question-answered>
+label: Female
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_gende question-answered>
+label: Decline to self-identify
+label: Race
+  text: Native Hawaiian or Other Pacific Islander
+  text: American Indian or Alaska Native
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
+label: Hispanic or Latino
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
+label: White (Not Hispanic or Latino)
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
+label: Black or African American (Not Hispanic or Latino)
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
+label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
+label: Asian (Not Hispanic or Latino)
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
+label: American Indian or Alaska Native (Not Hispanic or Latino)
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
+label: Two or More Races (Not Hispanic or Latino)
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
+  text: SELF-IDENTIFICATION OF VETERAN STATUS
+  text: Handshake is a Government contractor subject to Section 4212 of the Vietnam Era Veterans’ Readjustment Assistance Act of 1974, as amended by
+  text: Recently separated veteran
+  text: Active duty wartime or campaign badge veteran
+  text: Armed forces service medal veteran
+label: Veteran Status
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_veter question-answered>
+label: I identify as one or more of the classifications of protected veteran listed above
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_veter question-answered>
+label: I am not a protected veteran
+  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_veter question-answered>
+label: I decline to self-identify for protected veteran status
+  text: Do you agree to allow Handshake to contact you about job opportunities for up to 24 months?
+  <input:checkbox #12b1737f-47a0-4b68-a9fb-2fe5b55caa36__systemfield_data_conse question-answered>
+label: I agree
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-04 18:09:14  skipped  Associate, Billing @ excelsportsmanagement
+url: https://job-boards.greenhouse.io/excelsportsmanagement/jobs/4760845005
+stage: page 1
+why: can't truthfully answer required: Excel Sports Management is an equal opportunity employer and
+# Associate, Billing
+  text: New York, New York, United States
+  [button] Apply
+  text: is an industry-leading sports agency representing top-tier talent, blue-chip brands and marquee properties.
+  text: Our success is rooted in our people, our high character reputation and our commitment to creating a diverse and welcoming workplace. We focu
+  text: Excel Sports Management is an Equal Opportunity Employer (EOE).
+  text: If you are highly organized, thrive in a fast-paced environment, and are passionate about operational excellence and client service, we’d lo
+  text: Essential Duties & Responsibilities:
+  text: Processing new contracts, preparing invoices and billing schedules, assisting with vendor forms, and otherwise ensuring prompt and accurate 
+  text: Ensure accuracy in invoice details, payment terms, and remittance instructions;
+  text: Collaborate with internal stakeholders (e.g., legal, talent reps, finance) to confirm billing details and ensure compliance;
+  text: Accurately apply/post payments (ACH, wires, checks, etc.) to accounts in a timely manner;
+  text: Reconcile daily cash receipts with bank statements and internal financial systems.
+  text: Send internal communication reminders to facilitate the resolution of payments, and takes initiative to follow up individually as needed;
+  text: Onboard new clients and counterparties in a timely manner to ensure seamless integration into our payment system within our ERP;
+  text: Work with the finance and accounting teams during month-end close processes.
+  text: Identify process improvements to enhance the cash application and trust processes.
+  text: Maintain confidentiality and professionalism in handling sensitive financial data.
+  text: Bachelor’s degree in Accounting, Finance, or a related field, preferred.
+  text: Minimum of 1-3 years of experience in billing, accounts receivable, or cash application.
+  text: Prior experience with trust accounting or client fund management is a plus
+  text: Knowledge, Skills and Abilities:
+  text: Strong attention to detail and accuracy in handling financial data;
+  text: Excellent organizational and time management skills;
+  text: Advanced Microsoft Excel skills, strong working knowledge of other Microsoft Office Programs;
+  text: Strong understanding of cash application processes, including client trust account operations;
+  text: Team-oriented mindset and willingness to support cross-functional teams;
+  text: Excellent communication skills;
+  text: Exceptional time-management skills, able to execute tasks and responsibilities in an ever-changing environment;
+  text: High attention to detail and ability to manage multiple projects and priorities;
+  text: Capable of analyzing payment issues and identifying resolutions effectively;
+  text: Able to operate with discretion and confidentiality;
+  text: The pay range for this position is: $70,000 - $80,000 per year. This position is also eligible for benefits and discretionary bonus.
+  text: Please note that the foregoing compensation information is a good-faith assessment associated with this position only and is provided pursua
+  text: Ultimately, the salary may vary based upon, but not limited to, relevant experience, time in role, business sector, and geographic location,
+  text: This position is not eligible for sponsorship.
+  text: Excel Sports Management provides equal employment opportunities (EEO) to all employees and applicants for employment without regard to age, 
+  text: Interested in building your career at Excel Sports Management? Get future opportunities sent straight to your email.
+# Apply for this job
+  text: indicates a required field
+  [button] Autofill my application
+label: First Name*
+  <input:text #first_name required empty>
+label: Last Name*
+  <input:text #last_name required empty>
+label: Email*
+  <input:text #email required empty>
+label: Phone
+label: Country*
+  <input:text #country required empty>
+  [button] 
+  <input required empty>
+  <input:tel #phone required empty>
+  [button] Attach
+label: Attach
+  <input:file #resume no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: Enter manually
+  text: Accepted file types: pdf, doc, docx, txt, rtf
+  [button] Attach
+  <input:file #cover_letter no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: School*
+  <input:text #school--0 required empty>
+  [button] 
+  <input required empty>
+label: Degree*
+  <input:text #degree--0 required empty>
+  [button] 
+  <input required empty>
+label: Discipline*
+  <input:text #discipline--0 required empty>
+  [button] 
+  <input required empty>
+label: Start date month
+  <input:text #start-month--0 empty>
+  [button] 
+label: Start date year*
+  <input:number #start-year--0 required empty>
+label: End date month
+  <input:text #end-month--0 empty>
+  [button] 
+label: End date year*
+  <input:number #end-year--0 required empty>
+  [button] Add another
+label: LinkedIn Profile*
+  <input:text #question_9327140005 required empty>
+label: Website
+  <input:text #question_9327141005 empty>
+label: Have you ever worked under another name?*
+  <input:text #question_9327142005 required empty>
+  [button] 
+  <input required empty>
+label: If yes, under what name?
+  <input:text #question_9327143005 empty>
+label: Please provide your Street Address*
+  <input:text #question_9327144005 required empty>
+label: Please provide your City, State, and Zipcode*
+  <input:text #question_9327145005 required empty>
+label: Desired Salary:*
+  <input:text #question_9327146005 required empty>
+label: Available Start Date:*
+  <input:text #question_9327147005 required empty>
+label: If necessary, are you available to work any of the following?
+  <input:checkbox #question_9327148005[]_25303782005 question-unanswered>
+label: Overtime
+  <input:checkbox #question_9327148005[]_25303783005 question-unanswered>
+label: Holidays
+  <input:checkbox #question_9327148005[]_25303784005 question-unanswered>
+label: Work schedule other than M-F
+label: How did you hear about us?*
+  <input:text #question_9327149005 required empty>
+label: Desired Employment: *
+  <input:checkbox #question_9327150005[]_25303785005 required question-unanswered>
+label: Full-Time
+  <input:checkbox #question_9327150005[]_25303786005 required question-unanswered>
+label: Part-Time
+  <input:checkbox #question_9327150005[]_25303787005 required question-unanswered>
+label: Temporary
+label: Have you worked for or applied for a position at the company before?*
+  <input:text #question_9327151005 required empty>
+  [button] 
+  <input required empty>
+label: If yes, what position(s)?
+  <input:text #question_9327152005 empty>
+label: Do you have any relatives working here?*
+  <input:text #question_9327153005 required empty>
+  [button] 
+  <input required empty>
+label: If yes, who?
+  <input:text #question_9327154005 empty>
+label: If hired, can you submit verification of your legal right to work in the U.S.?*
+  <input:text #question_9327155005 required empty>
+  [button] 
+  <inpu
+
+=== 2026-12-04 18:13:34  unconfirmed  Customer Experience Analyst @ brale
+url: https://jobs.ashbyhq.com/brale/720721ea-a9d0-41f3-a855-f72aa4ab48ef/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 's of applications for this job. This is your opportunity to standout.) Submit Application Brale may use Artificial Intelligence with this application. Learn more. Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Customer Experience Analyst
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+# Standard Application Questions
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: LinkedIn Profile
+  <input:url #eeb8a155-49db-445a-a8db-7e990c82c9d5 required filled>
+label: How did you find Brale?
+  <input:text #bd83e6cb-a6e7-4258-acab-f11e81ee43b4 filled>
+label: Are you legally authorized to work in the United States?
+  <input:radio #05afac63-364c-4586-b046-2a6be1d806a5_afabe576-5704-4cc2-a407 question-answered>
+label: Yes
+  <input:radio #05afac63-364c-4586-b046-2a6be1d806a5_afabe576-5704-4cc2-a407 question-answered>
+label: No
+label: Do you now, or will you in the future, require sponsorship to work in the United States?
+  <input:radio #05afac63-364c-4586-b046-2a6be1d806a5_6d15eba7-167a-4834-a6fb question-answered>
+  <input:radio #05afac63-364c-4586-b046-2a6be1d806a5_6d15eba7-167a-4834-a6fb question-answered>
+label: Why do you want to work with the team at Brale?
+  <input:text #d1b3e00e-c612-4226-95f5-3cd5ff61f58f required filled>
+# Customer Experience Analyst
+label: Do you have 1+ years of recent experience in customer support in the fintech industry?
+  <input:radio #05afac63-364c-4586-b046-2a6be1d806a5_15f947f4-b66c-4a84-8cf5 question-answered>
+  <input:radio #05afac63-364c-4586-b046-2a6be1d806a5_15f947f4-b66c-4a84-8cf5 question-answered>
+label: Tell us about something useful you built or automated. What tools did you use?
+  <textarea #ba7341c1-037c-4cc2-8445-3dc2c907af43 required filled>
+label: Why are you a great fit for this job? (We will get hundreds of applications for this job. This is your opportu
+  <textarea #548a4ee8-1f34-4121-b334-d279afae7190 empty>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-04 18:16:52  skipped  Ford Quick Lane Field Performance Specialist, Central Missouri @ Jay R Slavsky LLC
+url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4709606
+stage: page 2
+why: can't truthfully answer required: My experience calling on Automotive Dealerships could be des
+  text: Ford Quick Lane Field Performance Specialist, Central Missouri
+  [button] 
+  [button] 
+  [button] 
+  [button] 
+  text: I can submit documentation to validate that I am legally entitled to work in the U.S. under any employer.
+  <input:radio #multiQuestionAnswer1116009_0 question-unanswered>
+label: Yes
+  <input:radio #multiQuestionAnswer1116009_1 question-unanswered>
+label: No
+  text: This position is 100% remote and requires overnight travel within the region. Based on the territory outlined, do you feel comfortable with 
+  <input:radio #multiQuestionAnswer1116010_0 question-unanswered>
+  <input:radio #multiQuestionAnswer1116010_1 question-unanswered>
+  text: Should I accept this role, I am comfortable submitting a drug screen and information to complete a background check
+  <input:radio #multiQuestionAnswer1116013_0 question-unanswered>
+  <input:radio #multiQuestionAnswer1116013_1 question-unanswered>
+  text: Are you comfortable using Microsoft products such as Excel, Outlook, and Teams?
+  <input:radio #multiQuestionAnswer1116012_0 question-unanswered>
+  <input:radio #multiQuestionAnswer1116012_1 question-unanswered>
+  text: My experience with Automotive process improvement is best described as:
+  <input:checkbox #multiQuestionAnswer1116015_0 question-unanswered>
+label: I would be new to the industry.
+  <input:checkbox #multiQuestionAnswer1116015_1 question-unanswered>
+label: I have some experience with process improvement at Automotive Dealerships.
+  <input:checkbox #multiQuestionAnswer1116015_2 question-unanswered>
+label: I have moderate experience with process improvement at Automotive Dealerships.
+  <input:checkbox #multiQuestionAnswer1116015_3 question-unanswered>
+label: I am experienced with process improvement at Automotive Dealerships.
+  text: My experience calling on Automotive Dealerships could be described as:
+  <input:checkbox #multiQuestionAnswer1194945_0 question-unanswered>
+label: I am a Hunter. I actively seek new sales opportunities and form fresh customers and leads for my organization.
+  <input:checkbox #multiQuestionAnswer1194945_1 question-unanswered>
+label: I am a Farmer. I am a specialist at nurturing the client relationship and servicing my existing customer base.
+  <input:checkbox #multiQuestionAnswer1194945_2 question-unanswered>
+label: I am a Passive Sales Person. I enjoy taking orders and providing customer service to my clients.
+  <input:checkbox #multiQuestionAnswer1194945_3 question-unanswered>
+label: I am a Closer. I often come in at the end of the sale to seal the deal.
+label: LinkedIn Profile (URL):
+  <textarea:text #screener-question-6-textarea empty>
+label: What are your salary expectations for your next opportunity? (Variable + Base salary)
+  <textarea:text #screener-question-7-textarea empty>
+  [button] Previous Step
+  [button] Next Step {btnNext}
+  text: SMS Terms and Conditions and Privacy Policy
+  [button] 
 
