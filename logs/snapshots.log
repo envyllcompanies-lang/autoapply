@@ -1,72 +1,3 @@
-=== 2026-12-02 15:26:19  skipped  Leasing Specialist – Earn $80k+ (Base + Uncapped Commission) @ Beach Front Property Management, Inc.
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4633860
-stage: page 2
-why: can't truthfully answer required: Approximately how many leases did you personally close per m; Describe ways in which you use AI. (required)
-  text: Leasing Specialist – Earn $80k+ (Base + Uncapped Commission)
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-label: Describe your experience conducting apartment tours and converting prospects into signed leases. (Open-ended -
-  <textarea:text #screener-question-0-textarea empty>
-  text: Are you comfortable working a Tuesday–Saturday schedule, including weekends?
-  <input:radio #multiQuestionAnswer1490278_0 question-unanswered>
-label: Yes
-  <input:radio #multiQuestionAnswer1490278_1 question-unanswered>
-label: No
-  text: This position requires regular travel between properties in Long Beach, South Bay, Orange County, and surrounding areas. Do you have reliabl
-  <input:radio #multiQuestionAnswer1490280_0 question-unanswered>
-  <input:radio #multiQuestionAnswer1490280_1 question-unanswered>
-  text: Approximately how many leases did you personally close per month in your most recent leasing role?
-  <input:radio #multiQuestionAnswer1490282_0 question-unanswered>
-label: 0-2
-  <input:radio #multiQuestionAnswer1490282_1 question-unanswered>
-label: 3-5
-  <input:radio #multiQuestionAnswer1490282_2 question-unanswered>
-label: 6-10
-  <input:radio #multiQuestionAnswer1490282_3 question-unanswered>
-label: 11+
-  text: Have you leased apartments for a multifamily property management company?
-  <input:radio #multiQuestionAnswer1490283_0 question-unanswered>
-  <input:radio #multiQuestionAnswer1490283_1 question-unanswered>
-  text: Are you comfortable working weekends and having a flexible schedule?
-  <input:radio #multiQuestionAnswer1490325_0 question-unanswered>
-label: yes
-  <input:radio #multiQuestionAnswer1490325_1 question-unanswered>
-label: no
-  text: How many years do you have of leasing in property management?
-  <input:radio #multiQuestionAnswer1490285_0 question-unanswered>
-label: 0
-  <input:radio #multiQuestionAnswer1490285_1 question-unanswered>
-label: 6 month - 1 year
-  <input:radio #multiQuestionAnswer1490285_2 question-unanswered>
-label: 2-3 years
-  <input:radio #multiQuestionAnswer1490285_3 question-unanswered>
-label: 3+ years
-  text: Are you authorized to work in the United States?
-  <input:radio #multiQuestionAnswer1490304_0 question-unanswered>
-  <input:radio #multiQuestionAnswer1490304_1 question-unanswered>
-  text: Are you willing to undergo a background check, in accordance with local laws and regulations?
-  <input:radio #multiQuestionAnswer1490315_0 question-unanswered>
-  <input:radio #multiQuestionAnswer1490315_1 question-unanswered>
-label: Have you used Yardi, AppFolio, or any similar system? If yes, which one and how many years?
-  <textarea:text #screener-question-9-textarea empty>
-  text: Describe ways in which you use AI.
-  <input:checkbox #multiQuestionAnswer1785001_0 question-unanswered>
-label: I actively use AI tools to improve my work
-  <input:checkbox #multiQuestionAnswer1785001_1 question-unanswered>
-label: I’ve tried AI tools and am interested in using them more
-  <input:checkbox #multiQuestionAnswer1785001_2 question-unanswered>
-label: I’m aware of AI but have little to no hands-on experience
-  <input:checkbox #multiQuestionAnswer1785001_3 question-unanswered>
-label: I’m not familiar with AI tools and Others
-label: How confident are you applyig your skills to to meet monthly leasing goals and working with commissions?
-  <textarea:text #screener-question-11-textarea empty>
-  [button] Previous Step
-  [button] Next Step {btnNext}
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
 === 2026-12-02 15:26:44  blocked  PMX: Publisher Operations Coordinator @ pmc
 url: https://job-boards.greenhouse.io/embed/job_board
 stage: page 1
@@ -5854,6 +5785,99 @@ label: I identify as one or more of the classifications of protected veteran lis
   <input:radio #9fcf189f-ff62-4753-9873-bccf7d483f30__systemfield_eeoc_veter question-answered>
 label: I am not a protected veteran
   <input:radio #9fcf189f-ff62-4753-9873-bccf7d483f30__systemfield_eeoc_veter question-answered>
+label: I decline to self-identify for protected veteran status
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-05 14:40:27  unconfirmed  Data QA Specialist (Full-Time, Hourly) @ spade
+url: https://jobs.ashbyhq.com/spade/e8b20c19-e6c5-458f-a6a7-1d40878768cf/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'o self-identify for protected veteran status Recruiting Privacy Policy Submit Application Spade may use Artificial Intelligence with this application. Learn more. Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Data QA Specialist (Full-Time, Hourly)
+# Location
+# Employment Type
+# Location Type
+# Department
+# Compensation
+  text: $30 – $35 per hour • Overtime (anything over 40 hours/week or other as required law) is paid at 1.5X
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Location
+  <input filled>
+  [button] 
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: LinkedIn
+  <input:url #81c0ea32-0f07-4fe2-beb4-e3c7614a72ce required filled>
+label: This role is remote, US only. Are you currently located in the United States with work authorization?
+  [button] Yes
+  [button] No
+  <input:checkbox name=9eeeb8b1-2989-49d3-bdc1-816570688d7b question-answered>
+label: Will you now or in the future require sponsorship for US employment (e.g., H1B visa)?
+  [button] Yes
+  [button] No
+  <input:checkbox name=31d7748e-9065-48e5-babc-dc2410f779b8 question-unanswered>
+label: Where did you hear about Spade?
+  <input empty>
+  [button] 
+label: If Referral or Other, please share additional details
+  <input:text #028f1c5f-76d0-45ae-a315-49066f79eda6 filled>
+label: Do you have prior experience in QA, data labeling, data review, or data entry?
+  [button] Yes
+  [button] No
+  <input:checkbox name=aa9ca065-b4e9-49be-bdf6-31b957fce3b2 question-unanswered>
+label: Describe your experience working with data in Excel, Google Sheets, or similar tools. What types of tasks have
+  <textarea #08926247-b44e-4d36-aea3-90223b93668f required filled>
+label: Describe a time you caught an error or inconsistency that others missed. What made you notice it? (2-3 sentenc
+  <textarea #30e0ecce-6022-439a-b07f-b22edf4d793b required filled>
+  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
+  text: Spade Data, Inc. provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual or
+  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
+label: Gender
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_gende question-answered>
+label: Male
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_gende question-answered>
+label: Female
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_gende question-answered>
+label: Decline to self-identify
+label: Race
+  text: Native Hawaiian or Other Pacific Islander
+  text: American Indian or Alaska Native
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_race- question-answered>
+label: Hispanic or Latino
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_race- question-answered>
+label: White (Not Hispanic or Latino)
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_race- question-answered>
+label: Black or African American (Not Hispanic or Latino)
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_race- question-answered>
+label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_race- question-answered>
+label: Asian (Not Hispanic or Latino)
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_race- question-answered>
+label: American Indian or Alaska Native (Not Hispanic or Latino)
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_race- question-answered>
+label: Two or More Races (Not Hispanic or Latino)
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_race- question-answered>
+  text: SELF-IDENTIFICATION OF VETERAN STATUS
+  text: If you believe that you belong to any of the following categories of protected veterans, please indicate by making the appropriate selection
+  text: Recently separated veteran
+  text: Active duty wartime or campaign badge veteran
+  text: Armed forces service medal veteran
+label: Veteran Status
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_veter question-answered>
+label: I identify as one or more of the classifications of protected veteran listed above
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_veter question-answered>
+label: I am not a protected veteran
+  <input:radio #24de9855-6097-4408-b27a-d29dae134feb__systemfield_eeoc_veter question-answered>
 label: I decline to self-identify for protected veteran status
   [button] Submit Application disabled
 <iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
