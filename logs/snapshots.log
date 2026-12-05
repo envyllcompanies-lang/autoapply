@@ -1,210 +1,3 @@
-=== 2026-12-02 15:10:24  skipped  Personal Banker Associate I - Cypress @ fifththird
-url: https://fifththird.wd5.myworkdayjobs.com/en-US/53careers/job/Anaheim-CA/Personal-Banker-Associate-I---Cypress_R73469/apply
-stage: Take Assessment
-why: stuck on Workday's 'Take Assessment' page; Workday says: ['Error-Page Error You must complete the assessment test to continue with your job application.']; fields flagged: none
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [link]  {logoLink}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-  [button] Job Alerts {navigationItem-Job Alerts}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Personal Banker Associate I - Cypress
-label: completed step 1 of 7
-label: My Information
-label: completed step 2 of 7
-label: My Experience
-label: completed step 3 of 7
-label: Application Questions 1 of 2
-label: completed step 4 of 7
-label: Application Questions 2 of 2
-label: completed step 5 of 7
-label: Voluntary Disclosures
-{progressBarActiveStep} current step 6 of 7 Take Assessment
-label: current step 6 of 7
-label: Take Assessment
-label: step 7 of 7
-label: Review
-# Take Assessment
-# Errors Found
-! Error-Page Error You must complete the assessment test to continue with your job application. {errorHeading}
-  [button] Take Assessment {inlineAssessmentButton}
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  text: © 2026 Workday, Inc. All rights reserved.
-
-=== 2026-12-02 15:11:21  skipped  Associate Specialist, Cell Therapy @ astrazeneca
-url: https://astrazeneca.wd3.myworkdayjobs.com/en-US/careers/job/US--Tarzana--CA/Associate-Specialist--Cell-Therapy_R-264664/apply
-stage: Application Questions
-why: can't truthfully answer required: Camera primarily on or off in screening and interview calls; More frequent and/or longer breaks; Extra time for the screening, interview or assessment proces; A separate, private quiet space for you to prepare; Pre-interview preparation call; Visual timer or clock to be present; An arranged visit to the assessment area earlier than the sc; Option to choose a prefe
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [link]  {logoLink}
-  [button] English #languageSelectorButton {utilityMenuButton}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Associate Specialist, Cell Therapy
-label: completed step 1 of 6
-label: My Information
-label: completed step 2 of 6
-label: My Experience
-{progressBarActiveStep} current step 3 of 6 Application Questions
-label: current step 3 of 6
-label: Application Questions
-label: step 4 of 6
-label: Voluntary Disclosures
-label: step 5 of 6
-label: Self Identify
-label: step 6 of 6
-label: Review
-# Application Questions
-# Errors Found
-! Error-Please indicate what your salary expectations are if successful with your application. E.g., 40,000 USD. (By asking this question we are not asking for any historical compensation information.)  {errorHeading}
-{applyFlowPrimaryQuestionsPage}
- {formField-540d25655ede10016f33649e093e0000}
-label: Please indicate what your salary expectations are if successful with your application. E.g., 40,000 USD. (By a
-  <textarea #primaryQuestionnaire--540d25655ede10016f33649e093e0000 required INVALID filled>
-! Error: The field Please indicate what your salary expectations are if successful with your application. E.g., 40,000 USD. (By asking this question we are not asking for any historical compensation inf {inputAlert}
- {formField-540d25655ede10016f33649e093e0001}
-label: Have you previously worked for the AstraZeneca Group as an employee or contractor?*
-  [dropdown] chosen #primaryQuestionnaire--540d25655ede10016f33649e093e0001
- {formField-540d25655ede10016f3365d113670000}
-label: If yes, please confirm your role and the name of your line manager.
-  <textarea #primaryQuestionnaire--540d25655ede10016f3365d113670000 filled>
- {formField-540d25655ede10016f3365d113670001}
-label: Are you legally authorised to work in the country(ies) in which this role is based?*
-  [dropdown] chosen #primaryQuestionnaire--540d25655ede10016f3365d113670001
- {formField-540d25655ede10016f33666a99870001}
-label: Will you now or in the future require sponsorship for employment visa/work permit status?*
-  [dropdown] chosen #primaryQuestionnaire--540d25655ede10016f33666a99870001
- {formField-540d25655ede10016f3367047bc80002}
-label: Do you have any restrictive clauses with your current or any previous employer that would limit your employmen
-  [dropdown] chosen #primaryQuestionnaire--540d25655ede10016f3367047bc80002
- {formField-540d25655ede10016f33679e08fc0002}
-label: Please let us know which of the following would be the preferred language of communication during your recruit
-  [dropdown] chosen #primaryQuestionnaire--540d25655ede10016f33679e08fc0002
- {formField-540d25655ede10016f336a05081b0002}
-label: Reasonable Adjustments for Applicants AZ is committed to making sure our selection process is fair for all app
-  text: Reasonable Adjustments for Applicants
-  text: AZ is committed to making sure our selection process is fair for all applicants. If you need any reasonable adjustments to be made to help m
-  [dropdown] chosen #primaryQuestionnaire--540d25655ede10016f336a05081b0002
- {formField-540d25655ede10016f336a9ea59f0001}
-label: The recruitment process could consist of multiple stages, and will depend on the role, some stages could be: <
-  text: * Introductory screening call.
-  text: * Assessment centre (one day event).
-  text: These could either be virtual using Microsoft Teams or on-site.
-  text: Below is a non-exhaustive list of adjustments, please tick the options that would support you. This will not have an impact on your consider
-  text: adjustments/accommodations,
-  <input:checkbox #104d37dae7e810003382c817f6e70000-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Camera primarily on or off in screening and interview calls
-  <input:checkbox #104d37dae7e810003382c8b1a4cd0000-540d25655ede10016f336a9ea59 required question-unanswered>
-label: More frequent and/or longer breaks
-  <input:checkbox #104d37dae7e810003382c8b1a4cd0001-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Extra time for the screening, interview or assessment process
-  <input:checkbox #104d37dae7e810003382c8b1a4cd0002-540d25655ede10016f336a9ea59 required question-unanswered>
-label: A separate, private quiet space for you to prepare
-  <input:checkbox #104d37dae7e810003382c8b1a4cd0003-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Pre-interview preparation call
-  <input:checkbox #104d37dae7e810003382c94b65360000-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Visual timer or clock to be present
-  <input:checkbox #104d37dae7e810003382c94b65360001-540d25655ede10016f336a9ea59 required question-unanswered>
-label: An arranged visit to the assessment area earlier than the scheduled interview
-  <input:checkbox #104d37dae7e810003382c94b65360002-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Option to choose a preference of virtual or in-person interviews
-  <input:checkbox #104d37dae7e810003382c94b65360003-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Ability to bring/use your own equipment/notes
-  <input:checkbox #104d37dae7e810003382c94b65360004-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Smaller number of panellists or groups (i.e. four people or less)
-  <input:checkbox #104d37dae7e810003382c9e560ed0000-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Chaperone to support site navigation
-  <input:checkbox #104d37dae7e810003382c9e560ed0001-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Customisable environment (adjustable heating, lighting and minimal sound interference*) *Whilst many of our si
-  <input:checkbox #104d37dae7e810003382c9e560ed0002-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Comfortable yet respectable clothing that reflects your personal style
-  <input:checkbox #104d37dae7e810003382c9e560ed0003-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Questions in advance of the interview
-  <input:checkbox #104d37dae7e810003382c9e560ed0004-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Audible support (i.e. written questions, slower speech, repetition of questions)
-  <input:checkbox #104d37dae7e810003382ca7f03a80000-540d25655ede10016f336a9ea59 required question-unanswered>
-label: Live captions to be activated
-  <input:checkbox #104d37dae7e810003382ca7f03a80001-540d25655ede10016f336a9ea59 required question-unanswered>
-label: On-site support in the form of ramps, lift access, or a larger room.
-  <input:checkbox #104d37dae7e810003382ca7f03a80002-540d25655ede10016f336a9ea59 required question-unanswered>
-label: I am unsure about what I may need, and would appreciate some guidance
-! Err
-
-=== 2026-12-02 15:12:11  skipped  Bilingual Loan Sales Specialist @ myhrhome
-url: https://myhrhome.wd1.myworkdayjobs.com/en-US/onemaincareers/job/Anaheim-CA/Bilingual-Loan-Sales-Specialist_R2610-53048/apply
-stage: Application Questions 1 of 2
-why: can't truthfully answer required: Is your ability to provide services as an employee of OneMai
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [link]  {logoLink}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Bilingual Loan Sales Specialist
-label: completed step 1 of 6
-label: My Information
-label: completed step 2 of 6
-label: My Experience
-{progressBarActiveStep} current step 3 of 6 Application Questions 1 of 2
-label: current step 3 of 6
-label: Application Questions 1 of 2
-label: step 4 of 6
-label: Application Questions 2 of 2
-label: step 5 of 6
-label: Voluntary Disclosures
-label: step 6 of 6
-label: Review
-# Application Questions 1 of 2
-{applyFlowPrimaryQuestionsPage}
- {formField-c209046e5e6a10016cb141d127ad0000}
-label: Have you worked for OneMain or one of its affiliates in the past?*
-  [dropdown] nothing chosen #primaryQuestionnaire--c209046e5e6a10016cb141d127ad0000
- {formField-c209046e5e6a10016cb141d127ad0003}
-label: If yes, please provide the name you used at the time you were employed at OneMain Financial
-  <textarea #primaryQuestionnaire--c209046e5e6a10016cb141d127ad0003 empty>
- {formField-c209046e5e6a10016cb141d127ad0004}
-label: If yes, please provide details including, dates of employment, position and Company Name
-  <textarea #primaryQuestionnaire--c209046e5e6a10016cb141d127ad0004 empty>
- {formField-c209046e5e6a10016cf443afe6580000}
-label: Are you at least 18 years of age or older?*
-  [dropdown] nothing chosen #primaryQuestionnaire--c209046e5e6a10016cf443afe6580000
- {formField-c209046e5e6a10016cefeaf540010000}
-label: Are you legally authorized to work in the United States, and can you, after employment, submit verification of
-  [dropdown] nothing chosen #primaryQuestionnaire--c209046e5e6a10016cefeaf540010000
- {formField-c209046e5e6a10016cea57e8f4f40000}
-label: Will you, now or in the future, require sponsorship for employment in the U.S.?*
-  [dropdown] nothing chosen #primaryQuestionnaire--c209046e5e6a10016cea57e8f4f40000
- {formField-c209046e5e6a10016ce4c4951b250000}
-label: Do you have a minimum of a H.S. Diploma or GED Equivalent?*
-  [dropdown] nothing chosen #primaryQuestionnaire--c209046e5e6a10016ce4c4951b250000
- {formField-c209046e5e6a10016cb14304ef130000}
-label: Is your ability to provide services as an employee of OneMain potentially restricted by (i) other employment, 
-  [dropdown] nothing chosen #primaryQuestionnaire--c209046e5e6a10016cb14304ef130000
- {formField-c209046e5e6a10016ce01d09b5800000}
-label: If you answered "Yes", please provide complete details of such agreement(s), contract(s), or understanding(s),
-  <textarea #primaryQuestionnaire--c209046e5e6a10016ce01d09b5800000 empty>
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  text: © 2026 Workday, Inc. All rights reserved.
-
 === 2026-12-02 15:18:10  skipped  Accounts Receivable Specialist @ EGO Inc DBA Brault
 url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4686960
 stage: page 2
@@ -5834,4 +5627,276 @@ label: Link to This Job
   [button] 
   [button] Submit Application
   [button] Cancel
+
+=== 2026-12-05 01:16:48  unconfirmed  Technical Education Specialist @ notion
+url: https://jobs.ashbyhq.com/notion/6f7c5ae6-9632-4436-8b1c-a1e4c1050633/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'f protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status Recruiting Privacy Policy Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Technical Education Specialist
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Full Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone
+  <input:tel #8039f8aa-c269-467e-bdea-dec068474224 required filled>
+label: Location
+  <input filled>
+  [button] 
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: LinkedIn Profile
+  <input:text #dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb required filled>
+label: What pronouns would you like our team to use when addressing you?
+  <input:radio #84fb63c4-ecda-4256-9b6d-885fab16f324_b0a5aba8-dbb7-41a9-b548 question-answered>
+label: He/Him
+  <input:radio #84fb63c4-ecda-4256-9b6d-885fab16f324_b0a5aba8-dbb7-41a9-b548 question-answered>
+label: She/Her
+  <input:radio #84fb63c4-ecda-4256-9b6d-885fab16f324_b0a5aba8-dbb7-41a9-b548 question-answered>
+label: They/Them
+  <input:radio #84fb63c4-ecda-4256-9b6d-885fab16f324_b0a5aba8-dbb7-41a9-b548 question-answered>
+label: Prefer not to say
+  <input:radio #84fb63c4-ecda-4256-9b6d-885fab16f324_b0a5aba8-dbb7-41a9-b548 question-answered>
+label: Not represented here
+label: We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’l
+  [button] Yes
+  [button] No
+  <input:checkbox name=e01a85db-feaa-42b3-a9ad-69b1dcbbab3f question-answered>
+label: Will you now or in the future require Notion to sponsor an immigration case in order to employ you?
+  [button] Yes
+  [button] No
+  <input:checkbox name=790b5934-74f5-46f5-897a-675b7f37f2f3 question-unanswered>
+label: How did you hear about this opportunity? (select all that apply)
+  <input:checkbox #84fb63c4-ecda-4256-9b6d-885fab16f324_0b3b7773-f6d9-4032-9ab1 question-unanswered>
+label: LinkedIn
+  <input:checkbox #84fb63c4-ecda-4256-9b6d-885fab16f324_0b3b7773-f6d9-4032-9ab1 question-unanswered>
+label: Glassdoor
+  <input:checkbox #84fb63c4-ecda-4256-9b6d-885fab16f324_0b3b7773-f6d9-4032-9ab1 question-unanswered>
+label: Notion Blog
+  <input:checkbox #84fb63c4-ecda-4256-9b6d-885fab16f324_0b3b7773-f6d9-4032-9ab1 question-unanswered>
+label: Notion Employee
+  <input:checkbox #84fb63c4-ecda-4256-9b6d-885fab16f324_0b3b7773-f6d9-4032-9ab1 question-unanswered>
+label: Notion Website
+  <input:checkbox #84fb63c4-ecda-4256-9b6d-885fab16f324_0b3b7773-f6d9-4032-9ab1 question-unanswered>
+label: Billboard/Outdoor Ads
+  <input:checkbox #84fb63c4-ecda-4256-9b6d-885fab16f324_0b3b7773-f6d9-4032-9ab1 question-unanswered>
+label: Conference or Meetup
+  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
+  text: Notion provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientation,
+  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
+label: Gender
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_gende question-answered>
+label: Male
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_gende question-answered>
+label: Female
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_gende question-answered>
+label: Decline to self-identify
+label: Race
+  text: Native Hawaiian or Other Pacific Islander
+  text: American Indian or Alaska Native
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_race- question-answered>
+label: Hispanic or Latino
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_race- question-answered>
+label: White (Not Hispanic or Latino)
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_race- question-answered>
+label: Black or African American (Not Hispanic or Latino)
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_race- question-answered>
+label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_race- question-answered>
+label: Asian (Not Hispanic or Latino)
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_race- question-answered>
+label: American Indian or Alaska Native (Not Hispanic or Latino)
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_race- question-answered>
+label: Two or More Races (Not Hispanic or Latino)
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_race- question-answered>
+  text: SELF-IDENTIFICATION OF VETERAN STATUS
+  text: If you believe that you belong to any of the following categories of protected veterans, please indicate by making the appropriate selection
+  text: Recently separated veteran
+  text: Active duty wartime or campaign badge veteran
+  text: Armed forces service medal veteran
+label: Veteran Status
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_veter question-answered>
+label: I identify as one or more of the classifications of protected veteran listed above
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_veter question-answered>
+label: I am not a protected veteran
+  <input:radio #91ae963c-999e-4b44-8803-a455fb377933__systemfield_eeoc_veter question-answered>
+label: I decline to self-identify for protected veteran status
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-05 01:18:28  blocked  Payroll Analyst (Time & Attendance) @ curtinmaritime
+url: https://curtinmaritime.bamboohr.com/careers/413
+why: reCAPTCHA checkbox (a human check: the bot stops here)
+# Payroll Analyst (Time & Attendance)
+  text: Accounting & Finance - Long Beach, California
+label: Please leave this field blank
+  <input:text #nickname_hpcsaf empty>
+label: First Name *
+  <input:text #firstName empty>
+label: Last Name *
+  <input:text #lastName empty>
+label: Email *
+  <input:text #email empty>
+label: Phone *
+  <input:text #phone empty>
+label: Address *
+  <input:text #FabricTextField-81 empty>
+label: City *
+  <input:text #FabricTextField-82 empty>
+label: State *
+  [dropdown] chosen
+label: ZIP *
+  <input:text #FabricTextField-84 empty>
+label: Country *
+  [dropdown] chosen
+  [button] 
+  [button] Choose File*
+  <input:file required no-file>
+label: Date Available
+  <input:text #FabricTextField-65 empty>
+  [button]  opens-dialog
+label: Desired Pay
+  <input:text #desiredPay empty>
+label: Website, Blog or Portfolio
+  <input:text #websiteUrl empty>
+label: LinkedIn URL
+  <input:text #linkedinUrl empty>
+label: Are you legally authorized to work in the United States?
+label: Yes
+label: No
+label: If you were referred by a Curtin Maritime employee, please tell us their name so we can thank them!
+  <input:text #customQuestionAnswers.short_1866 empty>
+label: How did you hear about Curtin Maritime?
+  <input:text #customQuestionAnswers.short_1867 empty>
+label: This position requires you to be in-office, full-time in Long Beach. Are you able to accomodate this requireme
+label: This position is not offering relocation. Do you currently live in commutable distance to Long Beach, CA? *
+<iframe https://www.google.com/recaptcha/api2/anchor>
+  [button] View Job Description
+label: Link to This Job
+  <input:text #FabricTextField-56 filled>
+  [button] 
+  [button] 
+  [button] 
+  text: $80,000 - $95,000 annually
+  [button] Submit Application
+  [button] Cancel
+
+=== 2026-12-05 01:18:55  blocked  Forward Deployed Enablement Engineer - Customer Success @ palantir
+url: https://jobs.lever.co/palantir/4cba9c95-d16f-440d-83e7-2352480f689f/apply
+stage: page 1
+why: hCaptcha (a human check: the bot stops here) after submit
+# Forward Deployed Enablement Engineer - Customer Success
+# SUBMIT YOUR APPLICATION
+label: Resume/CV ✱ <file> Success!
+label: Full name ✱
+label: Email ✱
+label: Phone
+label: Current location ✱
+label: Current company
+# LINKS
+label: LinkedIn URL
+label: GitHub URL
+label: Portfolio URL
+# SUPPLEMENTARY QUESTIONS
+label: English (ENG)
+label: Spanish (SPA)
+label: French (FRA)
+label: German (DEU)
+label: Japanese (JPN)
+label: Cantonese (CANT)
+label: Mandarin (MAN)
+label: Dutch (NLD)
+label: Hindi (HIN)
+label: Arabic (ARA)
+label: Danish (DAN)
+label: Turkish (TUR)
+label: Portuguese (POR)
+label: Hebrew (HEB)
+label: Swedish (SWE)
+label: Norwegian (NOR)
+label: Italian (ITA)
+label: Vietnamese (VIE)
+label: Tagalog (TGL)
+label: Khmer (KHM)
+label: Hmong (HMN)
+label: Telugu (TEL)
+label: Bengali (BNE)
+label: Marathi (MAR)
+label: Urdu (URD)
+label: Gujarati (GUJ)
+label: Lithuanian (LIT)
+label: Korean (KOR)
+label: American Sign Language (ASL)
+label: British Sign Language (BSL)
+label: Choose not to disclose
+label: Polish
+label: Other
+  text: Preferred Name | What would you like us to call you?
+  <input:text name=cards[a69a985a-eae9-4c14-90fb-b5a4b89152 filled>
+  text: Name Pronunciation | How do you pronounce your name?
+  <input:text name=cards[a69a985a-eae9-4c14-90fb-b5a4b89152 filled>
+# WORK AUTHORIZATION
+label: Yes
+label: No
+# UNIVERSITY
+  <select name=cards[3da58b41-acf5-40a1-945e-c7f047ef80 required filled options=3302>
+# HOW DID YOU HEAR ABOUT THIS OPPORTUNITY?
+  <select name=cards[a6197d84-549e-4a91-8bb0-6af9725100 required filled options=21>
+# ADDITIONAL FDEE QUESTIONS
+  text: What are the three most important things to you in your next role?
+  <textarea name=cards[0245f919-36c5-4289-a821-6ad5908bae empty>
+  text: Why do you want to work at Palantir?
+  <textarea name=cards[0245f919-36c5-4289-a821-6ad5908bae empty>
+  text: What stands out as most interesting to you about the role you are applying for?
+  <textarea name=cards[0245f919-36c5-4289-a821-6ad5908bae empty>
+  text: Tell us about a complex technical challenge you had to troubleshoot/debug? What was the problem statement and what were the steps taken to a
+  <textarea name=cards[0245f919-36c5-4289-a821-6ad5908bae empty>
+# AI NOTETAKER
+label: Yes, I consent
+label: No, I do not consent
+# PALANTIR IS COMMITTED TO MAKING THE JOB APPLICATION PROCESS ACCESSIBLE TO EVERYONE. IF YOU ARE LIVING WITH A D
+label: ADDITIONAL INFORMATION
+  <textarea #additional-information empty>
+# SELF-IDENTIFICATION OF VETERAN STATUS (Completion is voluntary and will not subject you to adverse treatment)
+  text: Palantir is a Government contractor subject to the Section 4212 of the Vietnam Era Veterans’ Readjustment Assistance Act of 1974, as amended
+label: Veteran status Select ... I identify as one or more of the classifications of protected veteran listed above I
+# VOLUNTARY SELF-IDENTIFICATION OF DISABILITY
+  text: Form CC-305 / OMB Control Number 1250-0005 / Expires 04/30/2026
+# Why are you being asked to complete this form?
+  text: We are a federal contractor or subcontractor. The law requires us to provide equal employment opportunity to qualified people with disabilit
+# How do you know if you have a disability?
+  text: Disabilities include, but are not limited to:
+  text: Alcohol or other substance use disorder (not currently using drugs illegally)
+  text: Autoimmune disorder, for example, lupus, fibromyalgia, rheumatoid arthritis, HIV/AIDS
+  text: Cardiovascular or heart disease
+  text: Deaf or serious difficulty hearing
+  text: Disfigurement, for example, disfigurement caused by burns, wounds, accidents, or congenital disorders
+  text: Epilepsy or other seizure disorder
+  text: Gastrointestinal disorders, for example, Crohn's Disease, irritable bowel syndrome
+  text: Intellectual or developmental disability
+  text: Mental health conditions, for example, depression, bipolar disorder, anxiety disorder, schizophrenia, PTSD
+  text: Missing limbs or partially missing limbs
+  text: Mobility impairment, benefiting from the use of a wheelchair, scooter, walker, leg brace(s) and/or other supports
+  text: Nervous system condition, for example, migraine headaches, Parkinson’s disease, multiple sclerosis (MS)
+  text: Neurodivergence, for example, attention-deficit/hyperactivity disorder (ADHD), autism spectrum disorder, dyslexia, dyspraxia, other learning
+  text: Partial or complete paralysis (any cause)
+  text: Pulmonary or respiratory conditions, for example, tuberculosis, asthma, emphysema
+label: Disability status Select ... Yes, I have a disability, or have had one in the past No, I do not have a disabil
+  text: PUBLIC BURDEN STATEMENT: According to the Paperwork Reduction Act of 1995 no persons are required to respond to a collection of information 
+label: Name
+label: Date
+  text: Note: Name and date are only required if you filled out Disability status.
+<iframe https://newassets.hcaptcha.com/captcha/v1/5709b5d202568c64611af441c4b884400a142a>
+  [button] SUBMIT APPLICATION
+  text: Palantir Technologies Home Page
 
