@@ -5640,3 +5640,39 @@ label: Gender
   <input:text #gender empty>
   [button
 
+=== 2026-12-07 03:29:06  unconfirmed  Operations @ silnahealth.com
+url: https://jobs.ashbyhq.com/silnahealth.com/ff0fc433-fc26-4237-ba3d-086357b2475a/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'y and eligibility to work in the United States and to complete the required employment eligibility verification document form upon hire. Yes No Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Operations
+# Location
+# Employment Type
+# Department
+# Compensation
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: LinkedIn
+  <input:text #b042635f-7730-4fa1-82bc-c66a2ffdd89d required filled>
+label: Are you legally authorized to work in the United States?
+  <input:radio #a8924d9a-f61f-490c-9409-0ae9c0d7f0a8_831d3fda-92b3-41b3-b5b5 question-answered>
+label: Yes
+  <input:radio #a8924d9a-f61f-490c-9409-0ae9c0d7f0a8_831d3fda-92b3-41b3-b5b5 question-answered>
+label: No
+label: Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?
+  text: Note: In compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and
+  <input:radio #a8924d9a-f61f-490c-9409-0ae9c0d7f0a8_61e60df6-3b56-4254-9cbb question-answered>
+  <input:radio #a8924d9a-f61f-490c-9409-0ae9c0d7f0a8_61e60df6-3b56-4254-9cbb question-answered>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
