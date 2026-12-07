@@ -5676,3 +5676,33 @@ label: Will you now or in the future require sponsorship for employment visa sta
   [button] Submit Application disabled
 <iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
 
+=== 2026-12-07 16:58:18  blocked  KYC Onboarding Analyst, Securities @ g-mass
+url: https://apply.workable.com/g-mass/j/56C2FFCAFD/apply
+stage: page 1
+why: Cloudflare's human check held the submit (the form only talked to the check, not the employer)
+# KYC Onboarding Analyst, Securities
+  text: Save time by importing your resume in one of the following formats: .pdf, .doc, .docx, .odt, or .rtf.
+  [button] Import resume from opens-true
+# Personal information
+  [link] Clear
+label: * First name
+label: * Last name
+label: * Email
+  [button] +1 opens-dialog
+  <input:tel #input_phone required filled>
+  text: The hiring team may use this number to contact you about this job.
+label: * Address
+  text: Include your city, region, and country, so that employers can easily manage your application.
+# Profile
+  [link] Clear
+  [button] + Add
+  [button] + Add
+  text: <first>_<middle>_delgado_ortega_
+  [button] SVGs not supported by this browser.
+label: Replace file
+  <input:file #input_files_input_opk7waxJDtoHOLlx has-file>
+label: * Expected Salary / Day Rate
+  [button] Submitting… disabled
+  text: G MASS collects and processes personal data in accordance with applicable data protection laws.
+  [button] Cookie settings
+
