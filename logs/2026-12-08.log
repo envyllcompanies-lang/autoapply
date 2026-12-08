@@ -2440,3 +2440,601 @@
 [20:22:17] Scored 0 new roles: 0 candidates for the résumé check, 0 with nothing going for them, 0 filtered out by title/location (finding and scoring took 1.0 min)
 [20:22:18] 0 jobs queued: 0 already matched to your résumé, 0 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 479 now
 [20:22:18] Summary: nothing new. Report: /home/runner/work/autoapply/autoapply/reports/2026-12-08.md
+[20:46:33] === autoapply run (LIVE) build 2026-12-02-a ===
+[20:46:34] Writer: essays, cover letters and unusual multiple-choice questions use github-big, github-mini, groq, groq-20b, groq-qwen, gemini-lite (free tiers, in that order); résumé-match checks use gemini-flash, gemini-lite, groq-20b, groq-qwen (at most this part of a shared model's day: gemini-lite 60%, groq-20b 25%, groq-qwen 25%); not used: cerebras (no CEREBRAS_API_KEY), mistral (no MISTRAL_API_KEY)
+[20:46:35] mail: logged in to delgado@alumni.usc.edu OK
+[20:50:09] Discovering jobs…
+[20:52:08]   greenhouse/airbnb: 186 open roles
+[20:52:08]   greenhouse/figma: 139 open roles
+[20:52:08]   greenhouse/robinhood: 178 open roles
+[20:52:08]   greenhouse/databricks: 820 open roles
+[20:52:08]   greenhouse/anthropic: 675 open roles
+[20:52:08]   greenhouse/coinbase: 256 open roles
+[20:52:08]   greenhouse/lyft: 140 open roles
+[20:52:08]   greenhouse/pinterest: 139 open roles
+[20:52:08]   greenhouse/reddit: 180 open roles
+[20:52:08]   greenhouse/cloudflare: 540 open roles
+[20:52:08]   greenhouse/datadog: 394 open roles
+[20:52:08]   greenhouse/mongodb: 433 open roles
+[20:52:08]   greenhouse/elastic: 364 open roles
+[20:52:08]   greenhouse/gitlab: 230 open roles
+[20:52:08]   greenhouse/asana: 106 open roles
+[20:52:08]   greenhouse/okta: 346 open roles
+[20:52:08]   greenhouse/samsara: 306 open roles
+[20:52:08]   greenhouse/instacart: 101 open roles
+[20:52:08]   greenhouse/affirm: 227 open roles
+[20:52:08]   greenhouse/brex: 261 open roles
+[20:52:08]   greenhouse/flexport: 214 open roles
+[20:52:08]   greenhouse/oscar: 165 open roles
+[20:52:08]   greenhouse/spacex: 3396 open roles
+[20:52:08]   greenhouse/toast: 275 open roles
+[20:52:08]   greenhouse/verkada: 343 open roles
+[20:52:08]   greenhouse/scaleai: 161 open roles
+[20:52:08]   greenhouse/lucidmotors: 533 open roles
+[20:52:08]   greenhouse/holderconstruction: 293 open roles
+[20:52:08]   greenhouse/rocketlab: 549 open roles
+[20:52:08]   greenhouse/carvana: 1507 open roles
+[20:52:08]   greenhouse/roblox: 259 open roles
+[20:52:08]   greenhouse/stripe: 737 open roles
+[20:52:08]   greenhouse/doordashusa: 402 open roles
+[20:52:08]   greenhouse/aloyoga: 585 open roles
+[20:52:08]   greenhouse/thenewyorktimes: 122 open roles
+[20:52:08]   greenhouse/janestreet: 223 open roles
+[20:52:08]   greenhouse/oura: 104 open roles
+[20:52:08]   greenhouse/onemedical: 323 open roles
+[20:52:08]   greenhouse/gomotive: 181 open roles
+[20:52:08]   greenhouse/reformation: 134 open roles
+[20:52:08]   greenhouse/riotgames: 194 open roles
+[20:52:08]   greenhouse/scopely: 165 open roles
+[20:52:08]   greenhouse/fanaticsfbg: 105 open roles
+[20:52:08]   greenhouse/voyagertechnologiesinc: 203 open roles
+[20:52:08]   greenhouse/trueanomalyinc: 213 open roles
+[20:52:08]   greenhouse/merceradvisors: 102 open roles
+[20:52:08]   greenhouse/charliehealth: 281 open roles
+[20:52:08]   greenhouse/trace3: 100 open roles
+[20:52:08]   greenhouse/grafanalabs: 119 open roles
+[20:52:08]   greenhouse/vailclinicincdbavailhealthhospital: 106 open roles
+[20:52:08]   greenhouse/fivetran: 179 open roles
+[20:52:08]   greenhouse/olsson: 337 open roles
+[20:52:08]   greenhouse/relativity: 414 open roles
+[20:52:08]   greenhouse/blankstreet: 112 open roles
+[20:52:08]   greenhouse/icapitalnetwork: 228 open roles
+[20:52:08]   greenhouse/lpc: 109 open roles
+[20:52:08]   greenhouse/braze: 374 open roles
+[20:52:08]   greenhouse/addepar1: 116 open roles
+[20:52:08]   greenhouse/divergent: 145 open roles
+[20:52:08]   greenhouse/vardaspace: 115 open roles
+[20:52:08]   greenhouse/vast: 201 open roles
+[20:52:08]   greenhouse/cookunity: 138 open roles
+[20:52:08]   greenhouse/fanaticscollectibles: 203 open roles
+[20:52:08]   greenhouse/sonymusicentertainment: 117 open roles
+[20:52:08]   greenhouse/canonical: 319 open roles
+[20:52:08]   greenhouse/betterhelp: 101 open roles
+[20:52:08]   greenhouse/adyen: 237 open roles
+[20:52:08]   greenhouse/thetradedesk: 145 open roles
+[20:52:08]   greenhouse/agency: 827 open roles
+[20:52:08]   greenhouse/innodatainc: 105 open roles
+[20:52:08]   greenhouse/prolificacademicltd: 4275 open roles
+[20:52:08]   greenhouse/sumup: 357 open roles
+[20:52:08]   greenhouse/skdse: 178 open roles
+[20:52:08]   greenhouse/nerostechnologies: 112 open roles
+[20:52:08]   greenhouse/bakerhicks: 147 open roles
+[20:52:08]   greenhouse/precisionmedicinegroup: 135 open roles
+[20:52:08]   greenhouse/hellofresh: 349 open roles
+[20:52:08]   greenhouse/asm: 555 open roles
+[20:52:08]   greenhouse/ripple: 101 open roles
+[20:52:08]   greenhouse/altentechnologyusa: 241 open roles
+[20:52:08]   greenhouse/natera: 219 open roles
+[20:52:08]   greenhouse/quince: 149 open roles
+[20:52:08]   greenhouse/dhpace: 414 open roles
+[20:52:08]   greenhouse/block: 180 open roles
+[20:52:08]   greenhouse/celonis: 243 open roles
+[20:52:08]   greenhouse/nebius: 341 open roles
+[20:52:08]   greenhouse/alixpartners: 147 open roles
+[20:52:08]   greenhouse/apexcompanies: 153 open roles
+[20:52:08]   greenhouse/alphasense: 171 open roles
+[20:52:08]   greenhouse/alfredbeneschco: 136 open roles
+[20:52:08]   greenhouse/anthromededucation: 136 open roles
+[20:52:08]   greenhouse/axiomtalentplatform: 193 open roles
+[20:52:08]   greenhouse/bybit: 155 open roles
+[20:52:08]   greenhouse/cannondesign: 125 open roles
+[20:52:08]   greenhouse/comprehensivemobilecare: 285 open roles
+[20:52:08]   greenhouse/coreweave: 327 open roles
+[20:52:08]   greenhouse/datavant2: 163 open roles
+[20:52:08]   greenhouse/epicgames: 116 open roles
+[20:52:08]   greenhouse/equipmentsharecom: 991 open roles
+[20:52:08]   greenhouse/erc8585757pathlight53t353: 104 open roles
+[20:52:08]   greenhouse/esri: 452 open roles
+[20:52:08]   greenhouse/fanduel: 111 open roles
+[20:52:08]   greenhouse/flyzipline: 294 open roles
+[20:52:08]   greenhouse/formlabs: 278 open roles
+[20:52:08]   greenhouse/ixllearning: 112 open roles
+[20:52:08]   greenhouse/justmarkets: 133 open roles
+[20:52:08]   greenhouse/klaviyo: 127 open roles
+[20:52:08]   greenhouse/langanengineeringandenvironmentalservicesllc: 585 open roles
+[20:52:08]   greenhouse/luxinfusion: 103 open roles
+[20:52:08]   greenhouse/modernanimal: 118 open roles
+[20:52:08]   greenhouse/moneymart: 100 open roles
+[20:52:08]   greenhouse/monks: 302 open roles
+[20:52:08]   greenhouse/monsterenergy: 144 open roles
+[20:52:08]   greenhouse/netskope: 131 open roles
+[20:52:08]   greenhouse/nscaleoperationsukltd: 197 open roles
+[20:52:08]   greenhouse/astspacemobile: 263 open roles
+[20:52:08]   greenhouse/cssmerge: 332 open roles
+[20:52:08]   greenhouse/drayerpt: 152 open roles
+[20:52:08]   greenhouse/ecpcareers: 456 open roles
+[20:52:08]   greenhouse/eosfitness: 2907 open roles
+[20:52:08]   greenhouse/fanaticscommerce: 209 open roles
+[20:52:08]   greenhouse/flix: 173 open roles
+[20:52:08]   greenhouse/helsing: 171 open roles
+[20:52:08]   greenhouse/psiquantum: 105 open roles
+[20:52:08]   greenhouse/revolutionmedicines: 332 open roles
+[20:52:08]   greenhouse/sentinellabs: 202 open roles
+[20:52:08]   greenhouse/ursamajor: 136 open roles
+[20:52:08]   greenhouse/capco: 705 open roles
+[20:52:08]   greenhouse/guidepoint: 109 open roles
+[20:52:08]   greenhouse/zscaler: 359 open roles
+[20:52:08]   greenhouse/via: 179 open roles
+[20:52:08]   greenhouse/42northdental: 141 open roles
+[20:52:08]   greenhouse/abclegalservices: 124 open roles
+[20:52:08]   greenhouse/amn: 105 open roles
+[20:52:08]   greenhouse/arco: 399 open roles
+[20:52:08]   greenhouse/ascendtogether: 100 open roles
+[20:52:08]   greenhouse/bayada: 2565 open roles
+[20:52:08]   greenhouse/betatechnologiesinc: 121 open roles
+[20:52:08]   greenhouse/bibibopcareers: 265 open roles
+[20:52:08]   greenhouse/biermanautismcenters: 155 open roles
+[20:52:08]   greenhouse/binance: 225 open roles
+[20:52:08]   greenhouse/btgpactual: 232 open roles
+[20:52:08]   greenhouse/catonetworks: 119 open roles
+[20:52:08]   greenhouse/connectionshealthsolutions: 170 open roles
+[20:52:08]   greenhouse/coupang: 667 open roles
+[20:52:08]   lever/palantir: 305 open roles
+[20:52:08]   lever/spotify: 104 open roles
+[20:52:08]   lever/veeva: 880 open roles
+[20:52:08]   lever/jobgether: 3103 open roles
+[20:52:08]   lever/flynncompanies: 136 open roles
+[20:52:08]   lever/gopuff: 754 open roles
+[20:52:08]   lever/buckmason: 253 open roles
+[20:52:08]   lever/arcteryx.com: 194 open roles
+[20:52:08]   lever/thinkahead: 113 open roles
+[20:52:08]   lever/solidcore: 271 open roles
+[20:52:08]   lever/zoox: 247 open roles
+[20:52:08]   lever/insomniacookies: 1147 open roles
+[20:52:08]   lever/crypto: 104 open roles
+[20:52:08]   lever/Aprio: 173 open roles
+[20:52:08]   lever/amityfdn: 108 open roles
+[20:52:08]   lever/boxlunch: 4665 open roles
+[20:52:08]   lever/rws: 142 open roles
+[20:52:08]   lever/weloglobal: 459 open roles
+[20:52:08]   lever/xsolla: 182 open roles
+[20:52:08]   ashby/ramp: 184 open roles
+[20:52:08]   ashby/notion: 174 open roles
+[20:52:08]   ashby/openai: 883 open roles
+[20:52:08]   ashby/perplexity: 146 open roles
+[20:52:08]   ashby/plaid: 142 open roles
+[20:52:08]   ashby/zip: 112 open roles
+[20:52:08]   ashby/cohere: 110 open roles
+[20:52:08]   ashby/EliseAI: 117 open roles
+[20:52:08]   ashby/neko-health: 107 open roles
+[20:52:08]   ashby/legora: 331 open roles
+[20:52:08]   workable/nogigiddy: 1822 open roles
+[20:52:08]   workable/suppliedtalent: 222 open roles
+[20:52:08]   workable/serenity-mental-health-centers: 357 open roles
+[20:52:08]   workable/pacific-health-group: 187 open roles
+[20:52:08]   workable/pm2cm: 125 open roles
+[20:52:08]   workable/behavior-frontiers: 128 open roles
+[20:52:08]   workable/pavago: 2617 open roles
+[20:52:08]   workable/rimkus: 175 open roles
+[20:52:08]   workable/continuum-resource-network: 126 open roles
+[20:52:08]   workable/intertek: 248 open roles
+[20:52:08]   workable/yugo: 119 open roles
+[20:52:08]   workable/volga-partners: 196 open roles
+[20:52:08]   workable/weekday-1: 1344 open roles
+[20:52:08]   workable/raydar: 947 open roles
+[20:52:08]   workable/keller-executive-search: 156 open roles
+[20:52:08]   workable/bask-health-1: 619 open roles
+[20:52:08]   workable/kurtgeiger: 130 open roles
+[20:52:08]   workable/g-mass: 158 open roles
+[20:52:08]   workable/elitecaremanagement: 152 open roles
+[20:52:08]   workable/turing-enterprise-inc: 272 open roles
+[20:52:08]   breezy/american-logistics-authority: 2760 open roles
+[20:52:08]   smartrecruiters/equinox: 240 open roles
+[20:52:08]   smartrecruiters/boschgroup: 196 open roles
+[20:52:08]   smartrecruiters/sgs: 132 open roles
+[20:52:08]   smartrecruiters/redbull: 303 open roles
+[20:52:08]   smartrecruiters/AIRCommunities: 182 open roles
+[20:52:08]   smartrecruiters/uniteklearning: 156 open roles
+[20:52:08]   smartrecruiters/thewonderfulcompany: 134 open roles
+[20:52:08]   smartrecruiters/lewisassociates: 113 open roles
+[20:52:08]   greenhouse: 960 of 999 boards have openings (67082 roles)
+[20:52:08]   lever: 132 of 142 boards have openings (15850 roles)
+[20:52:08]   ashby: 97 of 105 boards have openings (4360 roles)
+[20:52:08]   workable: 165 of 178 boards have openings (13114 roles)
+[20:52:08]   bamboohr: 12 of 12 boards have openings (252 roles)
+[20:52:08]   recruitee: 2 of 2 boards have openings (51 roles)
+[20:52:08]   breezy: 6 of 6 boards have openings (2804 roles)
+[20:52:08]   smartrecruiters: 53 of 67 boards have openings (1912 roles)
+[20:52:08]   workday: 3 of 3 boards have openings (60 roles)
+[20:52:08]   greenhouse: 1 board names not found (skipped from now on): blueshift
+[20:52:08]   workday: 98 career sites left for the next search (Workday answered 3 times in a row with a Cloudflare bot check, which the bot never works around); they are read first then
+[20:52:08]   workday: 227 career sites answered with a bot check or 'too many requests' (nothing is done to get around a check); they are read first at the next search
+[20:52:08]   ! greenhouse/flow-service-partners: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fl
+[20:52:08]   ! greenhouse/fna: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fn
+[20:52:08]   ! greenhouse/foundationacademy: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fo
+[20:52:08]   ! greenhouse/freedomcare: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fr
+[20:52:08]   ! greenhouse/friedfrankharrisshriverjacobsonllp: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fr
+[20:52:08]   ! greenhouse/fronteracare: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fr
+[20:52:08]   ! greenhouse/fubotv: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/fu
+[20:52:08]   ! greenhouse/gatewaydental: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/ga
+[20:52:08]   ! greenhouse/gatewayonlineacademy: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/ga
+[20:52:08]   ! greenhouse/generatebiomedicines: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/ge
+[20:52:08]   ! greenhouse/getwhys: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/ge
+[20:52:08]   ! greenhouse/ghost: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/gh
+[20:52:08]   ! …and 215 more board errors
+[20:52:08]   agg/linkedin: 0 roles (cached)
+[20:52:08]   agg/remoteok: 16 roles (cached)
+[20:52:08]   agg/remotive: 0 roles (cached)
+[20:52:08]   agg/jicy: 13 roles (cached)
+[20:52:08]   agg/himalayas: 1 roles (cached)
+[20:52:08]   agg/wwr: 16 roles (cached)
+[20:52:08]   agg/themuse: 203 roles (cached)
+[20:52:08]   agg/adzuna: 0 roles (cached)
+[20:52:08]   agg/jooble: 0 roles (cached)
+[20:52:20]   agg/workablejobs: 262 fetched, 119 pass the title/location filter
+[20:52:21]   agg/arbeitnow: 900 fetched, 1 pass the title/location filter
+[20:52:22]   agg/workingnomads: 38 fetched, 3 pass the title/location filter
+[20:52:22]   agg/githublists: 360 fetched, 71 pass the title/location filter
+[20:52:30]   agg/builtin: 118 fetched, 85 pass the title/location filter
+[20:52:30]   agg/careerjet: 0 fetched, 0 pass the title/location filter
+[20:52:30]   agg/localfeed: 0 fetched, 0 pass the title/location filter
+[20:52:31]   agg/hnhiring: 2 fetched, 0 pass the title/location filter
+[20:54:38]   agg/jobboard: 1,151,113 jobs in today's snapshot, 578,813 at your level on sites the bot can fill, 171 new ones pass your title/location filters; 68 of them marked remote by their site, to be confirmed from the posting itself
+[20:54:40] 100565 open roles, 730 new
+[20:54:41]   ✓  86  Division Operations Associate, Maritime @ andurilindustries (Costa Mesa, California, United) — title 'operations associate' +50; keywords [entry level] +6; location 'la area' +30
+[20:54:41]   ✓  86  Operations Associate, Corporate Technology (Rotational Program) @ andurilindustries (Costa Mesa, California, United) — title 'operations associate' +50; keywords [entry level] +6; location 'la area' +30
+[20:54:41]   ✓  75  Product Operations Technical Specialist, Counter Intrusion @ andurilindustries (Costa Mesa, California, United) — title 'product operations' +45; location 'la area' +30
+[20:54:41]   ✓  68  Revenue Operations Associate @ rho (NYC) — title 'operations associate' +50; keywords [entry level] +6; location 'nyc' +12
+[20:54:41]   ✓  66  Actuation and Fluid Power Systems Engineer, Aircraft @ andurilindustries (Costa Mesa, California, United) — title 'systems engineer' +36; location 'la area' +30
+[20:54:41]   ✓  66  Fluids Systems Engineer, Space @ andurilindustries (Costa Mesa, California, United) — title 'systems engineer' +36; location 'la area' +30
+[20:54:41]   ✓  66  Fluids Systems Engineer, Space Emerging Talent @ andurilindustries (Costa Mesa, California, United) — title 'systems engineer' +36; location 'la area' +30
+[20:54:41]   ✓  66  Fuel Systems Engineer, Aircraft @ andurilindustries (Costa Mesa, California, United) — title 'systems engineer' +36; location 'la area' +30
+[20:54:41]   ✓  66  Fuel Systems Engineer, Missiles @ andurilindustries (Costa Mesa, California, United) — title 'systems engineer' +36; location 'la area' +30
+[20:54:41]   ✓  66  Systems Engineer, Advanced Concepts @ andurilindustries (Irvine, California, United Sta) — title 'systems engineer' +36; location 'la area' +30
+[20:54:41]   ✓  63  Robotic Additive Manufacturing Operations Engineer @ valaratomics (Torrance, California, United S) — title 'manufacturing' +33; location 'la area' +30
+[20:54:41]   ✓  62  Buyer @ andurilindustries (Costa Mesa, California, United) — title 'buyer' +32; location 'la area' +30
+[20:54:41]   ✓  62  Buyer, Electronic Warfare @ andurilindustries (Irvine, California, United Sta) — title 'buyer' +32; location 'la area' +30
+[20:54:41]   ✓  62  Buyer, Electronic Warfare @ andurilindustries (Irvine, California, United Sta) — title 'buyer' +32; location 'la area' +30
+[20:54:41]   ✓  62  Operations Coordinator @ sparbernstein (New York, New York) — title 'operations coordinator' +50; location 'new york' +12
+[20:54:41]   ✓  61  Compliance Operations Assistant @ convera (Santa Ana) — title 'operations' +25; keywords [entry level] +6; location 'la area' +30
+[20:54:41]   ✓  60  Product Quality Engineer - Barracuda @ andurilindustries (Santa Ana, California, United ) — title 'quality' +30; location 'la area' +30
+[20:54:41]   ✓  60  Sales & Operations Planning Analyst @ andurilindustries (Costa Mesa, California, United) — title 'operations' +30; location 'la area' +30
+[20:54:41]   ✓  60  2nd Shift Quality Control Specialist @ layup (Huntington Beach, CA) — title 'quality' +30; location 'la area' +30
+[20:54:41]   ✓  59  Operations - Customer Care - Vendor Management @ convera (Santa Ana) — title 'operations' +25; keywords [vendor] +4; location 'la area' +30
+[20:54:41]   ✓  58  Manufacturing Engineer, Electromagnetic Warfare @ andurilindustries (Irvine, California, United Sta) — title 'manufacturing' +28; location 'la area' +30
+[20:54:41]   ✓  58  Manufacturing Specialist @ andurilindustries (Costa Mesa, California, United) — title 'manufacturing' +28; location 'la area' +30
+[20:54:41]   ✓  58  Behavior Aide - Afterschool Program (Urgently Hiring) @ beamca (Glendale, California) — title 'program' +22; keywords [entry level] +6; location 'la area' +30
+[20:54:41]   ✓  58  Associate, Creator & Ambassador Program @ united-talent-agency (Los Angeles, CA) — title 'program' +22; keywords [entry level] +6; location 'la area' +30
+[20:54:41]   ✓  58  Nuclear Engineer/Analyst - Graduate @ valaratomics (Torrance, California, United S) — title 'analyst' +22; keywords [entry level] +6; location 'la area' +30
+[20:54:41]   ✓  56  Receptionist / Facilities Assistant @ Kaplan Kirsch LLP (Denver, CO) — title 'facilities' +38; keywords [entry level] +6; location 'denver' +12
+[20:54:41]   ✓  55  Technical Field Operations Engineer, Hazard Zone Deployment @ andurilindustries (Irvine, California, United Sta) — title 'operations' +25; location 'la area' +30
+[20:54:41]   ✓  55  Technical Operations Engineer, Air Defense (FDE) (Maritime) @ andurilindustries (Costa Mesa, California, United) — title 'operations' +25; location 'la area' +30
+[20:54:41]   ✓  55  Technical Operations Engineer, Andes @ andurilindustries (Irvine, California, United Sta) — title 'operations' +25; location 'la area' +30
+[20:54:41]   ✓  55  Technical Operations Engineer, Hazard Zone Deployment @ andurilindustries (Irvine, California, United Sta) — title 'operations' +25; location 'la area' +30
+[20:54:41]   ✓  55  Technical Operations Field Engineer, Air Defense @ andurilindustries (Costa Mesa, California, United) — title 'operations' +25; location 'la area' +30
+[20:54:41]   ✓  52  Marketing Coordinator @ gungho (Redondo Beach, California) — title 'coordinator' +22; location 'la area' +30
+[20:54:41]   ✓  52  Finance Business Systems Analyst, Oracle Fusion ERP, Finance PMO @ andurilindustries (Costa Mesa, California, United) — title 'analyst' +22; location 'la area' +30
+[20:54:41]   ✓  52  Production Analyst, Master Data @ andurilindustries (Costa Mesa, California, United) — title 'analyst' +22; location 'la area' +30
+[20:54:41]   ✓  52  Interior Design Coordinator: Workplace @ lpadesignstudios (Irvine, CA) — title 'coordinator' +22; location 'la area' +30
+[20:54:41]   ✓  52  (USA) Security Systems Analyst @ morrisonexpress (Compton, California) — title 'analyst' +22; location 'la area' +30
+[20:54:41]   ✓  52  Consulting Pre-Sales Systems Engineer, Strategics - Comcast @ purestorage (Denver, Colorado; New York, Ne) — title 'systems engineer' +36; location 'remote' +16
+[20:54:41]   ✓  52  Pre-Sales Systems Engineer, Commercial - AL/TN/GA @ purestorage (Atlanta, Georgia; Memphis, Ten) — title 'systems engineer' +36; location 'remote' +16
+[20:54:41]   ✓  52  Pre-Sales Systems Engineer, Commercial - MN/IA @ purestorage (Minneapolis, Minnesota; Remote) — title 'systems engineer' +36; location 'remote' +16
+[20:54:41]   ✓  52  Talent Acquisition Coordinator @ skyryse (El Segundo, CA) — title 'coordinator' +22; location 'la area' +30
+[20:54:41]   ✓ … and 137 more new candidates (the 40 with the highest keyword score are listed)
+[20:54:41] Scored 184 new roles: 177 candidates for the résumé check, 7 with nothing going for them, 531 filtered out by title/location (finding and scoring took 8.1 min)
+[20:54:42] 177 jobs queued: 0 already matched to your résumé, 177 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 479 now
+[20:54:42] Time for this run: 50 min in all (3195 of 1850 free Actions minutes used this month)
+[20:54:42] Accounts: ON (delgado@alumni.usc.edu)
+[20:54:44]   ✗ Account Payable Specialist @ betterdebtsolutions: not open to you: part-time
+[20:54:44]   match  40%  Compliance Operations Assistant @ convera — same role at this employer, checked before: Located in Costa Rica (remote/relocation mismatch) and r
+[20:54:45]   ✗ Accounts Payable Specialist @ Katella Deli: above entry level: mid (requires 3+ yrs)
+[20:54:46]   match  75%  Robotic Additive Manufacturing Operations Engineer @ valaratomics — Strong engineering background, though specific additive manufacturing degree is a minor gap.
+[20:54:46]   match  60%  People Analyst @ tripactions — Has strong SQL and analytics skills, but lacks the 2+ years of dedicated HR/people analytics experie
+[20:54:46]   match  40%  Nuclear Engineer/Analyst - Graduate @ valaratomics — Candidate is an Industrial Engineering graduate, lacking the required nuclear physics and reactor de
+[20:54:46]   match  82%  Associate Project Engagement Manager @ budderfly — Meets project management and education preferences well for an energy/sustainability role.
+[20:54:46]   match  45%  Associate Production Manager @ sonypicturesanimation — Requires specific feature film animation production management experience which the candidate lacks.
+[20:54:46] → Robotic Additive Manufacturing Operations Engineer @ valaratomics (score 63, match 75%)
+[20:54:56]       step 1: 21 fields (12 required)
+[20:54:57]       writer: github-big: HTTP 404 not a chat-completions reply ('OK\r\n')
+[20:54:57]       writer: github-mini: HTTP 404 not a chat-completions reply ('OK\r\n')
+[20:55:15]       email: the site asked for a security code after Submit; reading it from the application inbox
+[20:55:26]       mail: found 'Security code for your application to Valar Atomics'
+[20:55:31]     ✓ applied (0.8 min)
+[20:55:41] → People Analyst @ tripactions (score 52, match 60%)
+[20:55:51]       step 1: 19 fields (12 required)
+[20:55:51]       writer: groq-qwen: rate limited for 30s
+[20:55:59]       writer: cover letter only 184 words, asking for a fuller letter
+[20:56:15]       email: the site asked for a security code after Submit; reading it from the application inbox
+[20:57:08]       mail: using 'Security code for your application to Navan': it names the employer differently, came after this Submit, and no other application in this run waits for a code from it
+[20:57:13]     ✓ applied (1.5 min)
+[20:57:24] → Associate Project Engagement Manager @ budderfly (score 31, match 82%)
+[20:57:39]       step 1: 21 fields (11 required)
+[20:57:55]       email: the site asked for a security code after Submit; reading it from the application inbox
+[20:58:05]       mail: found 'Security code for your application to Budderfly'
+[20:58:10]     ✓ applied (0.8 min)
+[20:58:12]   ✗ Sales Operations Specialist (Mid-Atlantic) @ guidepointsecurity: above entry level: mid (requires 3+ yrs)
+[20:58:26]   match  68%  Contracts Administrator @ huntress — Good match for contract coordination and process workflows, though legal tech company experience is 
+[20:58:26]   match  65%  Deal Desk Analyst @ keepersecurity — Relevant analytical and operations background, but lacks the specific 2+ years of deal desk or SaaS 
+[20:58:26]   match  42%  Category Sourcing Analyst @ rolandfoodsllc — The posting text is only a website scrape with no job description or requirements provided.
+[20:58:26]   match  72%  Event Coordinator @ jackmortonworldwide — Strong fit for project coordination, organization, and administrative details, aligning well with en
+[20:58:26]   match  50%  HR Coordinator @ soldejaneiro — General administrative and organizational skills transfer, but the role focuses on HR rather than th
+[20:58:26] → Administrative Clerk @ sciolex-corporation (score 30)
+[21:00:30]     (the daily snapshot's 264,327 postings on sites the bot can fill read once, to find employers' own postings)
+[21:00:30]     ✗ skipped: the listing's apply link needs a site account and the employer's own posting was not found
+[21:00:30] → Contracts Administrator @ huntress (score 25, match 68%)
+[21:00:42]       step 1: 21 fields (12 required)
+[21:00:42]       (writer answered 'Do you currently work at a company or partner that uses or s' -> 'No')
+[21:00:59]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:01:20]       mail: found 'Security code for your application to Huntress Labs'
+[21:01:32]     ✓ applied (1.0 min)
+[21:01:39] → Deal Desk Analyst @ keepersecurity (score 38, match 65%)
+[21:01:51]       step 1: 24 fields (16 required)
+[21:02:11]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:02:25]       mail: found 'Security code for your application to Keeper Security'
+[21:02:30]     ✓ applied (0.9 min)
+[21:02:32]   ✗ Test Analyst @ CSpring: above entry level: mid (requires 3+ yrs)
+[21:02:32]   ✗ Operations Specialist I, Aerospace & Defense (US) @ airspace: pays too little: tops out near $47,840 a year (your floor is $72,800)
+[21:02:41]   match  75%  Operations - Customer Care - Vendor Management @ convera — Good operations and customer support background, though French language requirement is a potential c
+[21:02:41]   match  60%  Talent Acquisition Coordinator @ skyryse — Coordination and administrative skills transfer, but lacks dedicated HR or recruiting coordinator ex
+[21:02:41]   match  45%  Analyst, Compliance & Risk @ stashinvest — Job description is mostly HTML formatting artifacts and lacks clear requirements.
+[21:02:41]   match  40%  Training & Adoption Specialist - Social Worker @ welbehealth — Requires specific healthcare and social work licensures (LCSW, medical coding credentials) that the 
+[21:02:41]   match  82%  Supply Planning Associate @ littlespoon — Strong match for supply chain planning and analytical operations, though asking for 2+ years of spec
+[21:02:41] → Event Coordinator @ jackmortonworldwide (score 35, match 72%)
+[21:02:52]       step 1: 20 fields (15 required)
+[21:03:08]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:03:47]       mail: The read operation timed out
+[21:03:54]       mail: found 'Security code for your application to Jack Morton Worldwide'
+[21:04:00]     ✓ applied (1.3 min)
+[21:04:09] → Operations - Customer Care - Vendor Management @ convera (score 59, match 75%)
+[21:04:18]       step 1: 15 fields (11 required)
+[21:04:28]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:04:37]       mail: found 'Security code for your application to Convera'
+[21:04:42]     ✓ applied (0.5 min)
+[21:04:49] → Talent Acquisition Coordinator @ skyryse (score 52, match 60%)
+[21:05:02]       step 1: 23 fields (11 required)
+[21:05:24]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:05:27]       mail: found 'Security code for your application to Skyryse'
+[21:05:33]     ✓ applied (0.7 min)
+[21:05:39] → Executive Assistant @ eisneramper (score 36)
+[21:05:43]     ✗ skipped: above entry level: senior (requires 10+ yrs)
+[21:05:43] → Supply Planning Associate @ littlespoon (score 22, match 82%)
+[21:05:54]       step 1: 20 fields (13 required)
+[21:06:05]       (writer answered 'Do you have experience supporting supply planning or invento' -> 'No retail experience')
+[21:06:05]       (writer answered 'Do you have experience in supply planning, production planni' -> 'No relevant industry experience')
+[21:06:17]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:06:27]       mail: found 'Security code for your application to Little Spoon'
+[21:06:32]     ✓ applied (0.8 min)
+[21:06:32]   ✗ Associate Account Manager, Enterprise @ opentable: above entry level: mid (requires 3+ yrs)
+[21:06:33]   ✗ Finance Specialist, Midwest Division @ nature: pays too little: tops out near $70,000 a year (your floor is $72,800)
+[21:06:34]   ✗ Technical Implementation Specialist, Air-Gapped Solutions @ keepersecurity: above entry level: mid (requires 3+ yrs)
+[21:07:15]   match  75%  Associate Accountant @ independencepetgroup — Matches the accounting and Excel requirements well, though degree is Industrial Engineering rather t
+[21:07:15]   match  60%  Payment Recovery Analyst @ Sage Clinical RCM, LLC — Has strong data and analytical skills, but lacks specific healthcare RCM and hospital billing experi
+[21:07:15]   match  50%  Outbound Growth Associate @ smithrx — Requires 3-4 years of experience, exceeding the candidate's recent graduate status.
+[21:07:15]   match  68%  Technical Implementation Specialist, Systems Engagements Team @ chime — Has Python, systems experience, and technical operations background, but is short on direct enterpri
+[21:07:15]   match  40%  Consulting Pre-Sales Systems Engineer, Strategics - Comcast @ purestorage — Requires 8+ years of relevant tech pre-sales and enterprise infrastructure experience, which far exc
+[21:07:15] → Associate Accountant @ independencepetgroup (score 18, match 75%)
+[21:07:19]       (opening Workday's application form directly)
+[21:07:21]       (account page: creating the account / signing in)
+[21:07:23]       account: signing in on independencepetgroup.wd12.myworkdayjobs.com
+[21:07:26]       account: sign-in refused; Workday says: You need to reset your password due to an administrator request. Click Forgot Password to continue.
+[21:07:39]       account: sign-in refused on independencepetgroup.wd12.myworkdayjobs.com; resetting the password through your email
+[21:07:52]       mail: found 'Reset your password for your candidate account'
+[21:07:59]       account: after the reset Workday shows: Skip to main content Careers Sign In Careers Hub Search for Jobs Introduce Yourself Careers page is loaded Sign In Password has been reset Email Address* Password* Sign I
+[21:07:59]       account: password reset; signing in
+[21:08:02]       account: creating one on independencepetgroup.wd12.myworkdayjobs.com with delgado@alumni.usc.edu
+[21:08:05]       account: Workday answered with its sign-in form and no message: signing in
+[21:08:05]       account: signing in on independencepetgroup.wd12.myworkdayjobs.com
+[21:08:11]       1/6 My Information: 15 fields (12 required)
+[21:08:19]       2/6 My Experience: 16 fields (9 required)
+[21:08:40]       3/6 Application Questions: 3 fields (2 required)
+[21:08:47]       4/6 Voluntary Disclosures: 5 fields (4 required)
+[21:08:53]       5/6 Self Identify: 7 fields (6 required)
+[21:08:57]       Self Identify (try 2): Workday said ['Error: The field Please check one of the boxes below: is required and must have a value.', 'Error-Please check one of the boxes below: The field Please check one of the boxes below: is required and must have a value.']; redoing ['Date*', 'Yes, I have a disability, or h', 'No, I do not have a disability', 'I do not want to answer']
+[21:09:04]       Review: submitting
+[21:09:08]     ✓ applied (1.9 min)
+[21:09:16] → Payment Recovery Analyst @ Sage Clinical RCM, LLC (score 38, match 60%)
+[21:09:30]       (résumé given to the site's 'apply with resume' box first)
+[21:10:17]       step 1: 106 fields (47 required)
+[21:10:17]       (writer answered 'Skills (required)' -> 'Excel, SQL, Python, data analysis, statistical inf')
+[21:11:19]       ! NOT FILLED: 'Skills (required)' (wanted 'Excel, SQL, Python, data analysis, stati')
+[21:11:19]       ! NOT FILLED: 'Certifications & Awards Earned' (wanted 'None')
+[21:11:24]       step 2: 5 fields (1 required)
+[21:11:30]       step 3: 3 fields (0 required)
+[21:11:44]       step 4: 3 fields (0 required)
+[21:11:53]       step 5: 2 fields (1 required)
+[21:11:55]     ✓ applied (2.7 min)
+[21:11:56]   ✗ Pre-Sales Systems Engineer, Commercial - MN/IA @ purestorage: above entry level: mid (requires 3+ yrs)
+[21:11:56]   ✗ Pre-Sales Systems Engineer, Commercial - AL/TN/GA @ purestorage: above entry level: mid (requires 3+ yrs)
+[21:11:59]   match  35%  Youth Engagement Associate (THUR-MON; FT) @ Safe Place For Youth — Requires social work/psychology degree and direct youth counseling experience which the candidate la
+[21:11:59]   match  25%  Design Quality Engineer I - New Product Development (Molecular Biology and Genomics) @ watchmakergenomics — Requires molecular biology and genomics background for a specialized engineering role.
+[21:11:59]   match  40%  Strategic Operations Leader- Healthcare @ merative — Requires 6+ years of senior corporate strategy and executive-level experience, exceeding candidate's
+[21:11:59]   match  82%  Production Coordinator @ personalizedbeautydiscoveryincdbaipsy — Good fit for an entry-level production coordinator role requiring organization, logistics, and cross
+[21:11:59]   match  88%  Procure-to-Pay Associate @ convera — Strong fit for an entry-level procure-to-pay and operations role matching candidate's supply chain, 
+[21:12:00] → Technical Implementation Specialist, Systems Engagements Team @ chime (score 40, match 68%)
+[21:12:18]       step 1: 22 fields (21 required)
+[21:12:42]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:12:54]       mail: found 'Security code for your application to Chime Financial, Inc'
+[21:12:59]     ✓ applied (1.0 min)
+[21:13:07] → Production Coordinator @ personalizedbeautydiscoveryincdbaipsy (score 22, match 82%)
+[21:13:18]       step 1: 20 fields (13 required)
+[21:13:32]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:13:44]       mail: found 'Security code for your application to IPSY'
+[21:13:49]     ✓ applied (0.7 min)
+[21:13:49]   ✗ Bilingual Caregiver (English / Mandarin or Cantonese) @ welbehealth: above entry level: senior (requires 1+ yrs; manages people)
+[21:13:50]   ✗ Entry Level Behavioral Specialist (Paid Training) @ allcareers: not open to you: part-time; says entry level / new grad
+[21:13:51]   ✗ Education and Employment Specialist [PT/DAY] @ Safe Place For Youth: not open to you: part-time
+[21:13:51]   ✗ Manufacturing Process Engineer @ peets: above entry level: mid (requires 3+ yrs)
+[21:13:51]   ✗ People Operations Specialist @ prove: above entry level: mid (requires 3+ yrs)
+[21:13:51]   ✗ Implementation Specialist, Professional Services @ raptortechnologies: above entry level: mid (requires 5+ yrs)
+[21:13:51]   ✗ Bilingual English/Spanish Caregiver @ welbehealth: above entry level: senior (requires 1+ yrs; manages people)
+[21:13:52]   ✗ Human Resources Generalist @ Westwood Professional Services Inc: above entry level: mid (requires 3+ yrs)
+[21:13:54]   match  52%  Education and Employment Specialist [FT/DAY] @ Safe Place For Youth — Social service and case management role lacks direct alignment with candidate's industrial engineeri
+[21:13:54]   match  72%  Training Specialist @ keepersecurity — Good match for a remote customer training and support role, though candidate lacks dedicated corpora
+[21:13:54]   match  58%  Public Sector Contracts Specialist @ purestorage — Requires specialized public sector procurement and government contract negotiation experience that e
+[21:13:57] → Procure-to-Pay Associate @ convera (score 36, match 88%)
+[21:14:06]       step 1: 14 fields (11 required)
+[21:14:16]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:14:26]       mail: found 'Security code for your application to Convera'
+[21:14:31]     ✓ applied (0.6 min)
+[21:14:35] → Education and Employment Specialist [FT/DAY] @ Safe Place For Youth (score 30, match 52%)
+[21:14:47]       (résumé given to the site's 'apply with resume' box first)
+[21:15:31]       step 1: 99 fields (39 required)
+[21:16:37]       step 2: 4 fields (4 required)
+[21:16:42]       step 3: 12 fields (3 required)
+[21:16:51]       step 4: 4 fields (4 required)
+[21:17:08]       step 5: 4 fields (0 required)
+[21:17:23]       step 6: 2 fields (1 required)
+[21:17:25]     ✓ applied (2.8 min)
+[21:17:33] → Training Specialist @ keepersecurity (score 16, match 72%)
+[21:17:46]       step 1: 23 fields (16 required)
+[21:17:47]       (writer answered 'The hourly pay rate for this role is up to $22.50/hour + dis' -> 'No')
+[21:18:07]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:18:19]       mail: found 'Security code for your application to Keeper Security'
+[21:18:25]     ✓ applied (0.9 min)
+[21:18:26]   ✗ Receptionist / Facilities Assistant @ Kaplan Kirsch LLP: pays too little: tops out near $70,000 a year (your floor is $72,800)
+[21:18:26]   ✗ Administrative Assistant @ uhyus: pays too little: tops out near $60,320 a year (your floor is $72,800)
+[21:18:28]   ✗ Real Estate Closing Coordinator @ GULF COAST EDUCATORS FEDERAL CREDIT: above entry level: mid (requires 3+ yrs)
+[21:18:32]   match  50%  Executive Assistant @ Cooperative Business Services — Requires 5+ years of executive support experience, which exceeds the candidate's recent graduate pro
+[21:18:32]   match  40%  Real Estate Agent @ HENDERSON PROPERTIES INC — This is a commission-based, 1099 real estate agent role requiring active state licenses the candidat
+[21:18:32]   match  30%  OneStream Administrator @ ionq — The posting text is incomplete/corrupted navigation boilerplate rather than a clear job description.
+[21:18:32]   match  45%  Program Acquisition Executive, SLED @ purestorage — Requires significant senior-level experience in government capture management and SLED procurement.
+[21:18:32]   match  55%  Production Test Technician @ arcboatcompany — This is a hands-on technical manufacturing and testing role rather than an office-based engineering 
+[21:18:32] → Investment Banking - Leveraged Finance - Analyst @ jpmorganchase (score 34)
+[21:18:32]     ✗ skipped: the listing's apply link needs a site account and the employer's own posting was not found
+[21:18:32] → Production Test Technician @ arcboatcompany (score 30, match 55%)
+[21:18:45]       step 1: 20 fields (3 required)
+[21:19:03]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:19:16]       mail: found 'Security code for your application to Arc Boat Company'
+[21:19:23]     ✓ applied (0.8 min)
+[21:19:23]   ✗ Service Contracts Specialist (Central or Mountain Time Preferred) @ guidepointsecurity: above entry level: mid (requires 3+ yrs)
+[21:19:23]   ✗ Billing Specialist @ infios: pays too little: tops out near $60,000 a year (your floor is $72,800)
+[21:19:36]   match  88%  Associate, Project Development @ clearwayjobs — Strong match for an engineering graduate looking for project development and operations roles in ene
+[21:19:36]   match  52%  SMT/PCBA Process Engineer @ Vergent — Requires specific SMT/PCBA manufacturing engineering experience and machine familiarity that the can
+[21:19:36]   match  40%  Claims Resolution Specialist @ One Claim Solution LLC — Call-center style claims resolution and collections role pays under target and is below professional
+[21:19:36]   match  50%  Talent Acquisition Associate @ allcareers — Talent acquisition and HR recruiting role is a weak alignment for an industrial and systems engineer
+[21:19:36]   match  60%  Client Service Specialist @ empower — Client service and financial operations role requires specific investment operations experience the 
+[21:19:36] → Associate, Project Development @ clearwayjobs (score 18, match 88%)
+[21:19:54]       step 1: 37 fields (32 required)
+[21:19:54]       (writer answered 'Area of Study or Specialization*' -> 'Industrial and Systems Engineering')
+[21:19:54]       (writer answered 'Have you worked in the energy sector, including renewable, g' -> 'No')
+[21:19:55]       (writer answered 'Do you work for Global Infrastructure Partners (GIP), Total ' -> 'No')
+[21:20:22]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:20:28]       mail: found 'Security code for your application to Clearway Energy'
+[21:20:34]     ✓ applied (1.0 min)
+[21:20:35]   ✗ Executive Assistant @ tapestry: above entry level: senior (manages people)
+[21:20:35]   ✗ Implementation Engineer, WES @ designedconveyorsystems: above entry level: senior (manages people)
+[21:20:35]   ✗ HR Generalist @ rebuildmanufacturing: above entry level: mid (requires 4+ yrs)
+[21:20:36]   ✗ Specialist Seller, Enterprise Select (AI Products) @ samsara: above entry level: senior (requires 4+ yrs; pay starts at $350,000)
+[21:20:37]   ✗ Banking Specialist @ brex: above entry level: mid (requires 3+ yrs)
+[21:20:37]   ✗ Plant Engineer, Process Utilities @ lottebiologicsusallc: above entry level: mid (requires 5+ yrs)
+[21:20:37]   ✗ Patient Services Coordinator @ nyuhs: pays too little: tops out near $52,354 a year (your floor is $72,800)
+[21:20:39]   match  55%  Contracts Specialist @ msk — The candidate has contract experience from construction and business operations, but lacks the requi
+[21:20:39]   match  60%  Client Development Specialist @ flourish — The candidate has a business background and a bachelor's degree, but lacks the specific 1+ years of 
+[21:20:39]   match  50%  Billing Specialist @ datavant2 — The candidate has general financial tracking and spreadsheet skills, but lacks dedicated billing spe
+[21:20:42] → Client Service Specialist @ empower (score 16, match 60%)
+[21:20:45]       (opening Workday's application form directly)
+[21:20:48]       (account page: creating the account / signing in)
+[21:20:50]       account: signing in on empower.wd12.myworkdayjobs.com
+[21:20:53]       1/5 My Information: 2 fields (2 required)
+[21:20:57]       2/5 My Experience: 3 fields (1 required)
+[21:21:10]       (writer answered 'In the last 10 years, have you been involuntarily terminated' -> 'No')
+[21:21:10]       3/5 Application Questions: 7 fields (7 required)
+[21:21:21]       4/5 Voluntary Disclosures: 4 fields (1 required)
+[21:21:30]       Review: submitting
+[21:21:32]     ✓ applied (0.8 min)
+[21:21:32]   ✗ Patient Access Specialist @ CareMetx: above entry level: mid (requires 4+ yrs)
+[21:21:33]   match  35%  Behavioral Health Receptionist / Patient Support Associate @ Serve the People — same role at this employer, checked before: Receptionist and patient support role in a healthcare se
+[21:21:33]   ✗ Aquatics Coordinator - Full Time @ YMCA of Central New York, Inc.: pays too little: tops out near $45,760 a year (your floor is $72,800)
+[21:21:36]   ✗ Direct of Quality and Risk Management @ cfdsny: above entry level: mid (requires 3+ yrs)
+[21:21:37]   ✗ Investigator, Quality Assurance @ cfdsny: above entry level: mid (requires 5+ yrs)
+[21:21:37]   ✗ Activities Coordinator @ Breckenridge Grand Vacations: pays too little: tops out near $52,520 a year (your floor is $72,800)
+[21:21:38]   ✗ HR Generalist/Recruiter - Dermatology @ Advanced Dermatology: above entry level: mid (requires 3+ yrs)
+[21:21:38]   match  10%  Legal Investigations Specialist (Remote) @ abclegalservices — same role at this employer, checked before: Scraped website navigation text rather than a real job p
+[21:21:40]   match  35%  Medical Coordinator - Queens (Tuesday-Saturday 8am-4pm) @ Human First Inc — Medical coordination role in human services requires specific healthcare certifications and backgrou
+[21:21:40]   match  55%  Especialista em Prevenção à Fraude @ blip-global — Fraud prevention and risk analytics matches technical background, but is in Portuguese and remote fo
+[21:21:40]   match  40%  Individual Service Specialist @ medaviehs — Customer service and retention role with pay under $60,000 threshold.
+[21:21:40]   match  40%  Payment Processing/Data Entry Operator - Must reside near Denver, CO @ smiinc — Data entry and payment processing role with hourly pay equating to under $40,000 a year.
+[21:21:40]   match  50%  Internal Auditor, Compliance @ cfdsny — Compliance auditor role requires 5 years of related experience, exceeding the candidate's entry-leve
+[21:21:40] → Client Development Specialist @ flourish (score 12, match 60%)
+[21:22:01]       step 1: 35 fields (23 required)
+[21:22:01]       (writer answered '8. Receipt of this application does not mean or imply that I' -> 'Yes, I agree')
+[21:22:02]       (writer answered '12. I understand that employment with the Company is at will' -> 'Yes, I agree')
+[21:22:02]       (writer answered '14. (c) I have a financial or business relationship or affil' -> 'Not True')
+[21:22:29]       email: the site asked for a security code after Submit; reading it from the application inbox
+[21:22:39]       mail: found 'Security code for your application to Flourish'
+[21:22:44]     ✓ applied (1.1 min)
+[21:22:44]   ✗ Care Coordinator - Queens - Forest Hills @ bondvet: pays too little: tops out near $45,760 a year (your floor is $72,800)
+[21:22:45]   ✗ Patient Care Coordinator @ Rochester Hearing & Speech Center: pays too little: tops out near $45,760 a year (your floor is $72,800)
+[21:22:46]   match  40%  Relationship Banking Associate @ nbtbancorp — same role at this employer, checked before: same role at this employer, checked before: same role at
+[21:22:46]   ✗ Float Phlebotomist / Administrative Assistant @ onemedical: pays too little: tops out near $52,000 a year (your floor is $72,800)
+[21:22:47]   ✗ Residence Program Specialist - Bronx (Fri-Sat 3pm-11pm, Sun-Mon 7am-3pm) @ ADAPT Community Network: not open to you: part-time
+[21:22:49]   match  40%  Housing Specialist, Assertive Community Treatment (ACT) @ ACMH INC — same role at this employer, checked before: The candidate lacks the required social services degree 
+[21:22:49]   ✗ Marketing Coordinator @ gungho: pays too little: tops out near $54,000 a year (your floor is $72,800)
+[21:22:51]   match  55%  Recruiter @ US TransForce LLC — Requires 2 years of dedicated recruiting experience which the candidate lacks, though general busine
+[21:22:51]   match  20%  Residence Program Specialist - Brooklyn  (Wed-Sun 7am-3pm) @ ADAPT Community Network — Residential care and direct support work is a poor fit for an industrial engineering graduate seekin
+[21:22:51]   match  20%  Residence Program Specialist - Brooklyn (Thurs-Mon 7a-3p) @ ADAPT Community Network — Residential care and direct support work is a poor fit for an industrial engineering graduate seekin
+[21:22:51]   match  88%  Associate, Creator & Ambassador Program @ united-talent-agency — Strong match for influencer program operations, data tracking, spreadsheet management, and project c
+[21:22:51]   match  90%  Operations Coordinator @ sparbernstein — Excellent match for operations coordination, financial tracking, process improvement, and spreadshee
+[21:22:51] → Client Service Associate @ ameriprise (score 18)
+[21:22:55]     ✗ skipped: above entry level: mid (requires 3+ yrs)
+[21:22:55] → Associate, Creator & Ambassador Program @ united-talent-agency (match 88%): on your apply-by-hand list (ashby asks every applicant to pass a human check)
+[21:22:55] → Operations Coordinator @ sparbernstein (match 90%): on your apply-by-hand list (bamboohr asks every applicant to pass a human check)
+[21:22:56]   ✗ Coordinator, People Data Operations @ united-talent-agency: pays too little: tops out near $64,480 a year (your floor is $72,800)
+[21:22:56]   ✗ Interior Design Coordinator: Workplace @ lpadesignstudios: above entry level: mid (requires 5+ yrs)
+[21:22:57]   ✗ Revenue Operations Associate @ rho: not open to you: internship / summer program; says entry level / new grad
+[21:23:00]   match  60%  (USA) Security Systems Analyst @ morrisonexpress — Relevant logistics and operations background, but lacks specific physical security systems experienc
+[21:23:00]   match  45%  Growth Marketing Specialist @ lightspark — Requires 3-5 years of specialized growth marketing experience, which exceeds the candidate's profile
+[21:23:00]   match  40%  Human Resources Generalist - Industrial Distribution - Burbank, CA @ sunsrce — HR generalist role requiring specific human resources experience the candidate does not have.
+[21:23:00]   match  75%  US - EMPI Coordinator @ pointclickcare — Strong match for data accuracy, customer support, and administrative coordination operations.
+[21:23:00]   match  45%  Immigration Legal Assistant (Mandarin Bilingual) @ lawofficesofsabrinali — Requires Mandarin bilingual proficiency, whereas the candidate speaks English and Spanish.
+[21:23:00] → (USA) Security Systems Analyst @ morrisonexpress (match 60%): on your apply-by-hand list (bamboohr asks every applicant to pass a human check)
+[21:23:00] → US - EMPI Coordinator @ pointclickcare (match 75%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[21:23:01]   ✗ Technical Solution Analyst @ gridunity: above entry level: mid (requires 3+ yrs)
+[21:23:01]   ✗ Legal Operations Specialist @ horizon3ai: above entry level: mid (requires 5+ yrs)
+[21:23:01]   ✗ Marketing Coordinator @ paleycenter: above entry level: senior (requires 1+ yrs; manages people)
+[21:23:02]   ✗ Technical Recruiter @ amca: above entry level: senior (requires 3+ yrs; manages people)
+[21:23:02]   match  55%  Private Label Account Coordinator - Intimate Apparel @ danaco — same role at this employer, checked before: posting closed: taken down while on your apply-by-hand l
+[21:23:02]   ✗ Technical Recruiting Contractor @ meridianlink: above entry level: mid (requires 3+ yrs)
+[21:23:03]   match  20%  [WEBTOON] Executive Assistant (Bilingual Korean-English) @ wattpad — same role at this employer, checked before: Requires professional fluency in written and spoken Kore
+[21:23:03]   ✗ Staffing Coordinator @ accuratetemps: above entry level: senior (manages people)
+[21:23:03]   ✗ Associate Enrollment Marketing Manager @ hinge-health: above entry level: mid (requires 3+ yrs)
+[21:23:03]   ✗ 2nd Shift Quality Control Specialist @ layup: above entry level: mid (requires 3+ yrs)
+[21:23:04]   ✗ Executive Assistant @ lovable: above entry level: senior (requires 6+ yrs)
+[21:23:04]   ✗ Box Office Associate I @ joycetheatresystem: not open to you: part-time
+[21:23:06]   match  78%  Growth Media Specialist @ vesync — Strong analytical and data background fits well for digital marketing analytics, though focused on m
+[21:23:06]   match  72%  Marketing Associate @ siro — Solid general business and organizational skills for a marketing/events coordinator role, though mar
+[21:23:06]   match  35%  Member Experience Associate - Playa District @ industrious — This is a hands-on hospitality and facilities operations role requiring heavy physical tasks and low
+[21:23:06]   match  80%  Associate, National Video Investment (MGM Studios) @ canvasww — Entry-level agency role requiring strong Excel skills, organization, and a recent bachelor's degree,
+[21:23:06] → Growth Media Specialist @ vesync (match 78%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[21:23:06] → Marketing Associate @ siro (match 72%): on your apply-by-hand list (ashby asks every applicant to pass a human check)
+[21:23:06] → Associate, National Video Investment (MGM Studios) @ canvasww (match 80%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[21:23:06]   ✗ Behavior Aide - Afterschool Program (Urgently Hiring) @ beamca: not open to you: part-time
+[21:23:08]   ✗ Lateral Legal Recruiter @ livinghr: above entry level: mid (requires 5+ yrs)
+[21:23:08]   match  40%  Custom Itinerary Planner | Fully Remote | No Experience Needed @ destinationknot — same role at this employer, checked before: This independent contractor travel advisor role resemble
+[21:23:11]   match  30%  Cruise & Resort Reservation Specialist | Fully Remote - No Experience Needed @ destinationknot — same role at this employer, checked before: same role at this employer, checked before: same role at
+[21:23:12]   match  30%  Cruise & Resort Reservation Specialist | Fully Remote @ destinationknot — same role at this employer, checked before: same role at this employer, checked before: This is a co
+[21:23:25]   match  30%  Horticulture & Butterfly Care Coordinator @ buffalogardens — Hands-on horticulture and butterfly care role requiring biology/horticulture background, which does 
+[21:23:25]   match  50%  Provider Recruiter, Psychiatric Prescribers (Psychiatrists & PMHNPs) @ rula — Requires 2+ years of dedicated inbound/outbound recruiting or sales experience and advanced Salesfor
+[21:23:25]   match  45%  Renewals Specialist @ uipath — Requires 2-4 years of dedicated SaaS renewals, sales, or account management experience, exceeding th
+[21:23:25]   match  35%  [Immediate Start] Visual Arts Enrichment Specialist - Mott Haven Elementary @ wearedream — Visual arts and youth enrichment teaching role that falls outside the candidate's target of operatio
+[21:23:25] Résumé checks this run: 74 (27 passed) in 14 calls. Free writer allowance used today: groq 43k/195k tokens (+4k served from its cache, not counted); groq-20b 32k/195k tokens; groq-qwen 12k/195k tokens; gemini-lite 28/480 requests; gemini-flash 0/18 requests; github-mini 1/140 requests (off this run); github-big 1/45 requests (off this run)
+[21:23:25] Summary: 20 applied, 41 skipped, 54 low_score, 593 filtered. Report: /home/runner/work/autoapply/autoapply/reports/2026-12-08.md
+[21:23:25]   by site  greenhouse: 39 skipped, 16 applied
+[21:23:25]   by site  lever: 3 manual
+[21:23:25]   by site  paylocity: 2 applied
+[21:23:25]   by site  workday: 2 applied
+[21:23:25]   by site  bamboohr: 2 manual
+[21:23:25]   by site  ashby: 2 manual
+[21:23:25]   by site  www.builtinnyc.com: 1 skipped
+[21:23:25]   by site  www.builtinla.com: 1 skipped
