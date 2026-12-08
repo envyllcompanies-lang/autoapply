@@ -834,10 +834,13 @@ def redo_approved(cfg: dict, db, company_name, log=print, search=None, send=None
 
 
 # ------------------------------------------------------------------------------------ finding your interview emails
-FIND = {   # (2026-12-08) you asked for these to be found: job key -> the name to show
-    "id": "find-2026-12-08",
-    "jobs": ["greenhouse:branch:8207561003", "greenhouse:affirm:8215380003", "bamboohr:curtinmaritime:412",
-             "workday:onni:R-102444", "greenhouse:strivepharmacy:5317273007"],
+FIND = {   # (2026-12-08) you asked for these to be found: job key -> Gmail search words for that employer
+    "id": "find-2026-12-08-b",   # the first pass (-a) matched names inside the inbox only and missed archived mail
+    "jobs": {"greenhouse:branch:8207561003": '"Branch" OR from:branch.co OR from:branchapp.com',
+             "greenhouse:affirm:8215380003": '"Affirm" OR from:affirm.com',
+             "bamboohr:curtinmaritime:412": '"Curtin" OR from:curtinmaritime.com',
+             "workday:onni:R-102444": '"Onni" OR from:onni.com',
+             "greenhouse:strivepharmacy:5317273007": '"Strive" OR from:strivepharmacy.com'},
 }
 _TIME = re.compile(r"\b(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+[a-z]{3,9}\.?\s+\d{1,2}\b[^.\n]{0,40}?\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?[^.\n]{0,15}"
                    r"|\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?\s*(?:[a-z]{2,4}t\b)?", re.I)
@@ -861,9 +864,12 @@ def find_interviews(cfg: dict, db, company_name, log=print, search=None, send=No
         return False
     srch = search or mailbox.search
     since = _t.time() - 45 * 86400
-    try:
-        got = srch(since, "", ("INBOX", "[Gmail]/Spam"), max_n=2000)
-        sent = srch(since, "", ("[Gmail]/Sent Mail",), max_n=600)
+    found: dict[str, tuple[list, list]] = {}
+    try:      # Gmail's own search over all mail (archived included) and spam, one employer at a time
+        for key, q in FIND["jobs"].items():
+            got = srch(since, q, ("[Gmail]/All Mail", "[Gmail]/Spam"), max_n=60)
+            sent = srch(since, q, ("[Gmail]/Sent Mail",), max_n=40)
+            found[key] = (got, sent)
     except Exception as e:
         log(f"  finding interview emails: inbox not read ({str(e)[:80]}), tried next run")
         return False
@@ -874,14 +880,18 @@ def find_interviews(cfg: dict, db, company_name, log=print, search=None, send=No
         r = db.conn.execute("SELECT * FROM jobs WHERE key=?", (key,)).fetchone()
         co = company_name(r) if r else key.split(":")[1]
         title = r["title"].strip() if r else ""
-        theirs = sorted([m for m in got if mailbox.names_employer(co, m)
-                         and parseaddr(m.get("from") or "")[1].lower() != me.lower()], key=lambda m: m["ts"])
-        mine = sorted([m for m in sent if me.lower() not in (m.get("to") or "").lower() and
-                       mailbox.names_employer(co, {"subject": m.get("subject"), "from": m.get("to"), "body": m.get("body")})],
-                      key=lambda m: m["ts"])
+        got, sent = found.get(key, ([], []))
+        seen: set = set()
+        theirs = []
+        for m in sorted(got, key=lambda m: m["ts"]):
+            sig = (m.get("subject"), int(m["ts"]))
+            if parseaddr(m.get("from") or "")[1].lower() != me.lower() and sig not in seen:
+                seen.add(sig)
+                theirs.append(m)
+        mine = sorted([m for m in sent if me.lower() not in (m.get("to") or "").lower()], key=lambda m: m["ts"])
         out.append(f"=== {title} @ {co} ===")
         if not theirs:
-            out.append("No email from them in the last 45 days (inbox or spam).")
+            out.append("No email from them in the last 45 days (all mail, archived included, or spam).")
         for m in theirs:
             text = _plain(m.get("body") or "")
             book, meet = links(m)
@@ -898,7 +908,8 @@ def find_interviews(cfg: dict, db, company_name, log=print, search=None, send=No
         for m in mine:
             out.append(f"You replied {when(m)} to {m.get('to')}: {m.get('subject')}")
         out.append("")
-    body = ("Every email from these companies in the last 45 days, oldest first, with your replies. Anything that says a "
+    body = ("Second, fuller pass (the first one only looked in your inbox and missed archived mail). Every email "
+            "from these companies in the last 45 days, oldest first, with your replies. Anything that says a "
             "time was set is your interview; a scheduling link means you still pick a time.\n\n" + "\n".join(out))
     try:
         (send or _send)(cfg, me, "Your interview emails, found", body, new_thread=True)
