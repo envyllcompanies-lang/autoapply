@@ -833,6 +833,83 @@ def redo_approved(cfg: dict, db, company_name, log=print, search=None, send=None
     return {"done": done}
 
 
+# ------------------------------------------------------------------------------------ finding your interview emails
+FIND = {   # (2026-12-08) you asked for these to be found: job key -> the name to show
+    "id": "find-2026-12-08",
+    "jobs": ["greenhouse:branch:8207561003", "greenhouse:affirm:8215380003", "bamboohr:curtinmaritime:412",
+             "workday:onni:R-102444", "greenhouse:strivepharmacy:5317273007"],
+}
+_TIME = re.compile(r"\b(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+[a-z]{3,9}\.?\s+\d{1,2}\b[^.\n]{0,40}?\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?[^.\n]{0,15}"
+                   r"|\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?\s*(?:[a-z]{2,4}t\b)?", re.I)
+
+
+def _plain(body: str) -> str:
+    t = re.sub(r"(?is)<(script|style).*?</\1>", " ", body or "")
+    t = re.sub(r"(?s)<[^>]+>", " ", t).replace("&nbsp;", " ").replace("&amp;", "&")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def find_interviews(cfg: dict, db, company_name, log=print, search=None, send=None) -> bool:
+    """Once: every email from (and your replies to) the companies in FIND over the last 45 days, inbox and spam, emailed to
+    you with the date, sender, subject, any scheduling or meeting link, any time it mentions, and the opening lines."""
+    import os
+    import time as _t
+    from zoneinfo import ZoneInfo
+    from . import mailbox
+    me = os.environ.get("IMAP_USER", "")
+    if not mailbox.configured() or not me or db.meta_get(FIND["id"], ""):
+        return False
+    srch = search or mailbox.search
+    since = _t.time() - 45 * 86400
+    try:
+        got = srch(since, "", ("INBOX", "[Gmail]/Spam"), max_n=2000)
+        sent = srch(since, "", ("[Gmail]/Sent Mail",), max_n=600)
+    except Exception as e:
+        log(f"  finding interview emails: inbox not read ({str(e)[:80]}), tried next run")
+        return False
+    tz = ZoneInfo("America/Denver")
+    when = lambda m: datetime.fromtimestamp(m["ts"], tz).strftime("%a %b %-d, %-I:%M %p") + " MST"
+    out = []
+    for key in FIND["jobs"]:
+        r = db.conn.execute("SELECT * FROM jobs WHERE key=?", (key,)).fetchone()
+        co = company_name(r) if r else key.split(":")[1]
+        title = r["title"].strip() if r else ""
+        theirs = sorted([m for m in got if mailbox.names_employer(co, m)
+                         and parseaddr(m.get("from") or "")[1].lower() != me.lower()], key=lambda m: m["ts"])
+        mine = sorted([m for m in sent if me.lower() not in (m.get("to") or "").lower() and
+                       mailbox.names_employer(co, {"subject": m.get("subject"), "from": m.get("to"), "body": m.get("body")})],
+                      key=lambda m: m["ts"])
+        out.append(f"=== {title} @ {co} ===")
+        if not theirs:
+            out.append("No email from them in the last 45 days (inbox or spam).")
+        for m in theirs:
+            text = _plain(m.get("body") or "")
+            book, meet = links(m)
+            times = sorted({t.strip() for t in _TIME.findall(text)})[:4]
+            out += [f"{when(m)} | from {m.get('from')}" + (" | in SPAM" if "spam" in (m.get("folder") or "").lower() else ""),
+                    f"Subject: {m.get('subject')}"]
+            if book:
+                out.append(f"Scheduling link: {book}")
+            if meet:
+                out.append(f"Meeting link: {meet}")
+            if times:
+                out.append("Times mentioned: " + "; ".join(times))
+            out += [f"Starts: {text[:400]}", ""]
+        for m in mine:
+            out.append(f"You replied {when(m)} to {m.get('to')}: {m.get('subject')}")
+        out.append("")
+    body = ("Every email from these companies in the last 45 days, oldest first, with your replies. Anything that says a "
+            "time was set is your interview; a scheduling link means you still pick a time.\n\n" + "\n".join(out))
+    try:
+        (send or _send)(cfg, me, "Your interview emails, found", body, new_thread=True)
+    except Exception as e:
+        log(f"  finding interview emails: not emailed ({str(e)[:80]}), tried next run")
+        return False
+    db.meta_set(FIND["id"], datetime.now().isoformat(timespec="seconds"))
+    log("  finding interview emails: emailed to you")
+    return True
+
+
 # ------------------------------------------------------------------------------------------ one-off emails you approved
 ONE_OFF = {   # (2026-12-03) approved in chat; sent once from your inbox, on a weekday during business hours. {phone} comes from facts.phone in your private config.
     "id": "2026-12-03-audia",
