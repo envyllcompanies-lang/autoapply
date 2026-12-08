@@ -921,6 +921,70 @@ def find_interviews(cfg: dict, db, company_name, log=print, search=None, send=No
     return True
 
 
+# ------------------------------------------------------------------------------------------ follow-ups you approved
+FOLLOW_UP = {   # (2026-12-08) approved in chat: check in with Onni about the Facilities Supervisor role
+    "id": "followup-2026-12-08-onni",
+    "query": "from:blo@onni.com",
+    "body": ("Hi Brenton,\n\n"
+             "I wanted to follow up on the Facilities Supervisor role. I'm still really interested, and I'd love to hear if "
+             "there's any update on where things stand.\n\n"
+             "Thanks again for your time.\n\n"
+             "Best,\nBrian Delgado-Ortega\n"),
+}
+
+
+def send_follow_up(cfg: dict, db, log=print, search=None, send=None, now: datetime | None = None) -> bool:
+    """Once, on a weekday during business hours: read the latest email from the contact, and reply to it in the same
+    thread with the approved check-in. Held (and you're told why) if their latest email is a rejection, or if they wrote
+    after your last reply, since a new message may need a different answer. Either way you get a copy of their latest email."""
+    import os
+    import time as _t
+    from zoneinfo import ZoneInfo
+    from . import mailbox, outcomes
+    me = os.environ.get("IMAP_USER", "")
+    if not mailbox.configured() or not me or db.meta_get(FOLLOW_UP["id"], ""):
+        return False
+    if not business_hours(now):
+        return False
+    srch = search or mailbox.search
+    since = _t.time() - 120 * 86400
+    try:
+        theirs = srch(since, FOLLOW_UP["query"], ("[Gmail]/All Mail",), max_n=40)
+        mine = srch(since, FOLLOW_UP["query"].replace("from:", "to:"), ("[Gmail]/Sent Mail",), max_n=40)
+    except Exception as e:
+        log(f"  follow-up: inbox not read ({str(e)[:80]}), tried next run")
+        return False
+    theirs = [m for m in theirs if parseaddr(m.get("from") or "")[1].lower() != me.lower()]
+    if not theirs:
+        log("  follow-up: no email from the contact found, held")
+        db.meta_set(FOLLOW_UP["id"], "held: none found")
+        (send or _send)(cfg, me, "Follow-up not sent", "I couldn't find Brenton's emails, so the Onni follow-up wasn't sent.\n",
+                        new_thread=True)
+        return False
+    last = max(theirs, key=lambda m: m["ts"])
+    my_last = max((m["ts"] for m in mine), default=0)
+    when = datetime.fromtimestamp(last["ts"], ZoneInfo("America/Denver")).strftime("%a %b %-d, %-I:%M %p") + " MST"
+    text = _plain(last.get("body") or "")
+    # cut the quoted earlier thread off their reply, so you see what they actually wrote
+    text = re.split(r"\bOn (?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,? .{5,80}? wrote:|-{2,} ?Original Message|From: ", text, 1, re.I)[0]
+    copy = f"Brenton's latest email ({when}), subject \"{last.get('subject')}\":\n\n{text[:1500]}\n"
+    kind = outcomes.classify(last.get("subject", ""), last.get("body", ""))
+    if kind == "rejection" or last["ts"] > my_last:
+        why = ("it reads like they've moved forward with someone else" if kind == "rejection"
+               else "Brenton wrote after your last reply, so his message may need a different answer")
+        db.meta_set(FOLLOW_UP["id"], "held")
+        (send or _send)(cfg, me, "Onni follow-up held", f"The follow-up wasn't sent: {why}.\n\n{copy}", new_thread=True)
+        log(f"  follow-up: held ({why})")
+        return False
+    (send or _send)(cfg, last.get("from") or "", last.get("subject") or "", FOLLOW_UP["body"], last.get("message_id") or "",
+                    sender="Brian Delgado-Ortega")
+    db.meta_set(FOLLOW_UP["id"], datetime.now().isoformat(timespec="seconds"))
+    (send or _send)(cfg, me, "Sent: Onni follow-up",
+                    f"Sent to {last.get('from')} as a reply in the thread:\n\n{FOLLOW_UP['body']}\n---\n{copy}", new_thread=True)
+    log("  follow-up: sent to Onni")
+    return True
+
+
 # ------------------------------------------------------------------------------------------ one-off emails you approved
 ONE_OFF = {   # (2026-12-03) approved in chat; sent once from your inbox, on a weekday during business hours. {phone} comes from facts.phone in your private config.
     "id": "2026-12-03-audia",
