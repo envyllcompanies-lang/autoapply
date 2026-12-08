@@ -729,6 +729,12 @@ US_WIDE = re.compile(r"(united states( of america)?|usa|u\.s\.a?\.?|us|anywhere 
                      r"(\s*\(.*\))?", re.I)
 
 
+# (2026-12-08) no roles tied to Florida: on-site there, or 'Remote, Florida' (which means living there). Checked on the
+# location field and the title ('Account Executive, Miami Ft Lauderdale FL'), never the description.
+FLORIDA_RX = re.compile(r"\bflorida\b|,\s*fl\b|\bfl\s*\d{5}\b|\b(miami|ft\.? lauderdale|fort lauderdale|tampa|orlando|"
+                        r"jacksonville|boca raton|west palm beach|st\.? petersburg|tallahassee|sarasota|naples, ?fl)\b|\bFL\b", re.I)
+
+
 def _remote_ish(loc: str) -> bool:
     low = (loc or "").lower().strip()
     return bool(REMOTE_RX.search(low)) or bool(re.fullmatch(r"(united states( of america)?|usa|u\.s\.a?\.?|us)(\s*\(.*\))?", low))
@@ -924,6 +930,8 @@ def prefilter(job: Job, search: dict) -> str | None:
             return "role is based in another country"
     if search.get("us_remote_only", True) and foreign_place(job.location):
         return "role is tied to another country"
+    if FLORIDA_RX.search(job.location or "") or FLORIDA_RX.search(title):
+        return "tied to Florida (you don't want on-site or Florida-only roles there)"
     if remote_in_text(job.description) and not foreign_place(job.location):
         return None          # the posting says it is remote in the US: where its location field puts it does not matter
     in_la = bool(search.get("la_area")) and la_area(job.location)       # anywhere in the Los Angeles area counts as Los Angeles
