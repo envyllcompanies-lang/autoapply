@@ -5535,3 +5535,30 @@ label: Enter website. This input is for robots only, do not enter if you're huma
   [link] Recruitment Privacy Statement {privacyLink}
   text: © 2026 Workday, Inc. All rights reserved.
 
+=== 2026-12-10 09:33:51  unconfirmed  Founding Engineer, CAD & Simulation @ helicon
+url: https://jobs.ashbyhq.com/helicon/5b18a560-c378-4ec3-9870-470a0881eb17/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' here to autofill key application fields. Upload file Name Email Resume <file> Replace or drag and drop here Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Founding Engineer, CAD & Simulation
+# Location
+# Employment Type
+# Location Type
+# Department
+# Compensation
+  text: $160K – $250K • Offers Equity
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
