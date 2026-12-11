@@ -1,108 +1,3 @@
-=== 2026-12-04 18:07:25  unconfirmed  Support Specialist, Contract @ handshake
-url: https://jobs.ashbyhq.com/handshake/e9507060-81b9-44e2-b98e-c6dcf4c4c77b/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'onths? Recruiting Privacy Policy I agree Recruiting Privacy Policy Submit Application Handshake may use Artificial Intelligence with this application. Learn more. Powered by Privacy PolicySecurityVulnerability Disclosure'
-# Support Specialist, Contract
-# Location
-# Employment Type
-# Location Type
-# Department
-# Compensation
-  text: For cash compensation, we set standard ranges for all U.S.-based roles based on function, level, and geographic location, benchmarked agains
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Name Pronunciation
-  text: Please share the phonetic spelling of your name to help our team pronounce it correctly.
-  <input:text #492f7b0f-3d8f-495c-8099-0975c38291a6 filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: Phone
-  <input:text #phone required filled>
-label: Cover Letter
-  <input:file #cover_letter no-file>
-  [button] Upload File disabled
-label: Tell us about a time you had to troubleshoot technology or software. What was the issue and how did you resolv
-  <input:text #question_55918692 required filled>
-label: Handshake is a growing company whose culture can include ambiguity and change. Tell me about a time you had to
-  <input:text #question_55918693 required filled>
-label: What timezone do you reside in?
-  <input:text #question_55918694 required filled>
-label: Can you consistently work 40 hours per week during business hours of Monday through Friday (or make accommodat
-  <input:text #question_55918695 required filled>
-label: Will you be working from any of these US states? AZ, DC, CA, CO, CT, DE, FL, GA, ID, IL, IN, MA, MD, ME, MI, M
-  <input:text #question_55918696 required filled>
-label: Are you currently authorized to work in the United States?
-  [button] Yes
-  [button] No
-  <input:checkbox name=question_55918697 question-answered>
-label: Do you have any scheduled time off in the upcoming months that exceeds 2 weeks?
-  <input:text #question_55918698 required filled>
-label: How did you hear about this job?
-  <input:text #question_55918699 required filled>
-label: What is your desired annual salary (if converted to our permanent role)?
-  <input:text #question_55918700 required filled>
-label: Do you have any other jobs that you would plan to maintain simultaneously with this role, should the role be o
-  <input:text #question_55918978 filled>
-label: What is your desired start date?
-  <input:text #question_55918702 required filled>
-label: Your location (City, State/Country)
-  <input:text #question_55918703 required filled>
-  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
-  text: Handshake provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientati
-  text: Handshake is a federal contractor or subcontractor subject to certain governmental recordkeeping and reporting requirements for the administ
-  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
-label: Gender
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_gende question-answered>
-label: Male
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_gende question-answered>
-label: Female
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_gende question-answered>
-label: Decline to self-identify
-label: Race
-  text: Native Hawaiian or Other Pacific Islander
-  text: American Indian or Alaska Native
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
-label: Hispanic or Latino
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
-label: White (Not Hispanic or Latino)
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
-label: Black or African American (Not Hispanic or Latino)
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
-label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
-label: Asian (Not Hispanic or Latino)
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
-label: American Indian or Alaska Native (Not Hispanic or Latino)
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
-label: Two or More Races (Not Hispanic or Latino)
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_race- question-answered>
-  text: SELF-IDENTIFICATION OF VETERAN STATUS
-  text: Handshake is a Government contractor subject to Section 4212 of the Vietnam Era Veterans’ Readjustment Assistance Act of 1974, as amended by
-  text: Recently separated veteran
-  text: Active duty wartime or campaign badge veteran
-  text: Armed forces service medal veteran
-label: Veteran Status
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_veter question-answered>
-label: I identify as one or more of the classifications of protected veteran listed above
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_veter question-answered>
-label: I am not a protected veteran
-  <input:radio #8c0f9f03-6eea-4cd9-9a83-983775b25409__systemfield_eeoc_veter question-answered>
-label: I decline to self-identify for protected veteran status
-  text: Do you agree to allow Handshake to contact you about job opportunities for up to 24 months?
-  <input:checkbox #12b1737f-47a0-4b68-a9fb-2fe5b55caa36__systemfield_data_conse question-answered>
-label: I agree
-  [button] Submit Application disabled
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
 === 2026-12-04 18:09:14  skipped  Associate, Billing @ excelsportsmanagement
 url: https://job-boards.greenhouse.io/excelsportsmanagement/jobs/4760845005
 stage: page 1
@@ -5618,4 +5513,63 @@ label: How would you describe your racial/ethnic background? (mark all that appl
   [button] 
   [button] Submit application
 <iframe https://www.recaptcha.net/recaptcha/enterprise/anchor>
+
+=== 2026-12-11 06:39:42  blocked  Operations & Production Coordinator @ bric-arts-media
+url: https://bricartsmedia.bamboohr.com/careers/276
+why: reCAPTCHA checkbox (a human check: the bot stops here)
+# Operations & Production Coordinator
+  text: Operations - Brooklyn, New York
+label: Please leave this field blank
+  <input:text #nickname_hpcsaf empty>
+label: First Name *
+  <input:text #firstName empty>
+label: Last Name *
+  <input:text #lastName empty>
+label: Email *
+  <input:text #email empty>
+label: Phone *
+  <input:text #phone empty>
+label: Address *
+  <input:text #FabricTextField-83 empty>
+label: City *
+  <input:text #FabricTextField-84 empty>
+label: State *
+  [dropdown] chosen
+label: ZIP *
+  <input:text #FabricTextField-86 empty>
+label: Country *
+  [dropdown] chosen
+  [button] 
+  [button] Choose File*
+  <input:file required no-file>
+  [button] Choose File*
+  <input:file required no-file>
+label: Date Available *
+  <input:text #FabricTextField-77 empty>
+  [button]  opens-dialog
+label: Desired Pay *
+  <input:text #desiredPay empty>
+label: Website, Blog or Portfolio
+  <input:text #websiteUrl empty>
+label: LinkedIn URL
+  <input:text #linkedinUrl empty>
+label: Do you have any relatives who work for BRIC now?
+label: Yes
+label: No
+label: If yes, explain
+label: If offered the position, would you be able to demonstrate that you are legally authorized to work in the Unite
+label: Have you worked for BRIC before?
+label: Please share your pronouns with us.
+  <input:text #customQuestionAnswers.short_932 empty>
+label: Please share your preferred language, if other than English.
+  <input:text #customQuestionAnswers.short_933 empty>
+<iframe https://www.google.com/recaptcha/api2/anchor>
+  [button] View Job Description
+label: Link to This Job
+  <input:text #FabricTextField-58 filled>
+  [button] 
+  [button] 
+  [button] 
+  [button] Submit Application
+  [button] Cancel
 
