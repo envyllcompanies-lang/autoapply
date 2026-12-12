@@ -5372,3 +5372,34 @@ label: Review
   [link] VF North America Employee Privacy Policy {privacyLink}
   text: © 2026 Workday, Inc. All rights reserved.
 
+=== 2026-12-12 16:32:08  unconfirmed  GTM Strategy & Operations Associate @ prosper-ai
+url: https://jobs.ashbyhq.com/prosper-ai/7ff57a2e-954b-4541-98fd-d93fdb78ec6d/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' will be reviewed by a human which will read the CV too. Two or three high signal items are better than a long list repeating your CV verbatim. Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# GTM Strategy & Operations Associate
+# Location
+  text: New York City; Barcelona; Madrid
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Can you share your excellence signals?
+  text: At Prosper, we look for people who have consistently pursued excellence. We believe the best indicator of future performance is a track reco
+  text: Please list, in chronological order, the key excellence signals from your academic, professional, and personal life. This could include thin
+  text: Please, do not repeat your CV, do not LLM generate this. This will be reviewed by a human which will read the CV too. Two or three high sign
+  <textarea #8e3fa960-1afc-4727-a4d7-abec25f886f9 required filled>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
