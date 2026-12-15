@@ -324,3 +324,21 @@
 [01:39:50]   by site  ashby: 1 applied
 [01:39:50]   by site  www.builtinnyc.com: 1 skipped
 [01:39:50]   by site  www.builtincolorado.com: 1 skipped
+[01:57:11] === autoapply run (LIVE) build 2026-12-02-a ===
+[01:57:12] Writer: essays, cover letters and unusual multiple-choice questions use github-big, github-mini, groq, groq-20b, groq-qwen, gemini-lite (free tiers, in that order); résumé-match checks use gemini-flash, gemini-lite, groq-20b, groq-qwen (at most this part of a shared model's day: gemini-lite 60%, groq-20b 25%, groq-qwen 25%); not used: cerebras (no CEREBRAS_API_KEY), mistral (no MISTRAL_API_KEY)
+[01:57:12] mail: logged in to delgado@alumni.usc.edu OK
+[01:59:12] Discovering jobs…
+[01:59:12] Job search already ran at 01:34 (searches run every 3 h): this run only applies
+[01:59:12]   agg/jobboard: today's snapshot was already read (it changes once a day)
+[01:59:12] 0 open roles, 0 new
+[01:59:12] Scored 0 new roles: 0 candidates for the résumé check, 0 with nothing going for them, 0 filtered out by title/location (finding and scoring took 2.0 min)
+[01:59:13] 1 jobs queued: 1 already matched to your résumé, 0 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 496 now
+[01:59:13] Time for this run: 50 min in all (5049 of 1850 free Actions minutes used this month)
+[01:59:14] Accounts: ON (delgado@alumni.usc.edu)
+[01:59:14] → Commercial Analyst, Generosity Experimentation  @ fanduel (score 57, match 72%)
+[01:59:28]       step 1: 25 fields (22 required)
+[01:59:28]       (writer answered 'Are you an employee of Flutter or a Flutter brand?*' -> 'No')
+[01:59:46]     ✗ not sent (the form rejected it): the form was rejected, not sent; page errors: ['Address 2*', 'Address 2*', 'This field is required.']
+[01:59:54] Résumé checks this run: 0 (0 passed) in 0 calls. Free writer allowance used today: groq 21k/195k tokens (+0k served from its cache, not counted); groq-20b 6k/195k tokens; groq-qwen 5k/195k tokens; gemini-lite 8/480 requests; gemini-flash 0/18 requests; github-mini 3/140 requests; github-big 3/45 requests
+[01:59:54] Summary: 1 failed. Report: /home/runner/work/autoapply/autoapply/reports/2026-12-15.md
+[01:59:54]   by site  greenhouse: 1 failed

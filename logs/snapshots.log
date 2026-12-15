@@ -1,40 +1,3 @@
-=== 2026-12-08 00:04:44  skipped  Client Success Account Executive (CSM) @ VMG Health
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4715243
-stage: page 2
-why: can't truthfully answer required: Which CRM(s) have you used to manage client accounts? (requi
-  text: Client Success Account Executive (CSM)
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-  text: Will you now or in the future require sponsorship for employment visa status?
-  <input:radio #multiQuestionAnswer1974203_0 question-unanswered>
-label: Yes, I will require sponsorship now or in the future
-  <input:radio #multiQuestionAnswer1974203_1 question-unanswered>
-label: No, I will not require sponsorship now or in the future
-  text: Do you have at least 2 years of experience in client success or account management for a SaaS product?
-  <input:radio #multiQuestionAnswer1974304_0 question-unanswered>
-label: Yes
-  <input:radio #multiQuestionAnswer1974304_1 question-unanswered>
-label: No
-  text: Have you been the main point of contact for multiple client accounts at the same time?
-  <input:radio #multiQuestionAnswer1974208_0 question-unanswered>
-  <input:radio #multiQuestionAnswer1974208_1 question-unanswered>
-  text: Which CRM(s) have you used to manage client accounts?
-  <input:checkbox #multiQuestionAnswer1974215_0 question-unanswered>
-label: Hubspot
-  <input:checkbox #multiQuestionAnswer1974215_1 question-unanswered>
-label: Salesforce
-  <input:checkbox #multiQuestionAnswer1974215_2 question-unanswered>
-label: Other
-  <input:checkbox #multiQuestionAnswer1974215_3 question-unanswered>
-label: None
-  [button] Previous Step
-  [button] Next Step {btnNext}
-  text: VMG Health: Privacy Policy
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
 === 2026-12-08 00:05:16  skipped  Analyst, Asset Management Real Estate @ galvanizeclimatesolutions
 url: https://job-boards.greenhouse.io/galvanizeclimatesolutions/jobs/6208797004
 stage: page 1
@@ -5337,6 +5300,90 @@ label: Cover letter (Optional)
   [button] Cookie settings
 
 === 2026-12-15 01:36:03  not sent  Commercial Analyst, Generosity Experimentation  @ fanduel
+url: https://job-boards.greenhouse.io/embed/job_app
+stage: page 1
+why: the form was rejected, not sent; page errors: ['Address 2*', 'Address 2*', 'This field is required.']
+  text: Interested in building your career at FanDuel? Get future opportunities sent straight to your email.
+# Apply for this job
+  text: indicates a required field
+  [button] Autofill my application
+label: First Name*
+  <input:text #first_name required filled>
+label: Last Name*
+  <input:text #last_name required filled>
+label: Preferred First Name*
+  <input:text #preferred_name required filled>
+label: Email*
+  <input:text #email required filled>
+label: Phone
+label: Country*
+  <input:text #country required empty>
+  [button] 
+  <input:tel #phone required filled>
+label: Location (City)*
+  text: <city>, Colorado, United States
+  <input:text #candidate-location required empty>
+  [button] 
+  [button] Locate me
+  text: <file>
+  [button] 
+  [button] Attach
+label: Attach
+  <input:file #cover_letter no-file>
+  [button] Dropbox
+  [button] Enter manually
+label: Enter manually
+  text: Accepted file types: pdf, doc, docx, txt, rtf
+label: Website
+  <input:text #question_71580654 filled>
+label: LinkedIn Profile
+  <input:text #question_71580655 filled>
+label: Are you legally authorized to work in the United States?*
+  <input:text #question_71580656 required empty>
+  [button] 
+  [button] 
+label: Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?*
+  <input:text #question_71580657 required empty>
+  [button] 
+  [button] 
+label: Are you an employee of Flutter or a Flutter brand?*
+  <input:text #question_71580658 required empty>
+  [button] 
+  [button] 
+label: What are your base salary expectations?*
+  <input:text #question_71580659 required filled>
+label: What are your total compensation expectations?*
+  <input:text #question_71580660 required filled>
+label: Are you subject to a non-compete or any other agreements that may prohibit or restrict your employment with Fa
+  <input:text #question_71580661 required empty>
+  [button] 
+  [button] 
+label: Are you located within 120 miles of the New York, Atlanta, Jersey City, Toronto or Los Angeles office? If so, 
+  <input:text #question_71580662 required empty>
+  [button] 
+  [button] 
+label: If you are not located within 120 miles of this location, are you willing to relocate for this opportunity upo
+  <input:text #question_71580663 required empty>
+  [button] 
+  [button] 
+label: How did you hear about this role?*
+  <input:text #question_71580664 required empty>
+  [button] 
+  [button] 
+label: Address 1*
+  <input:text #question_71580665 required filled>
+label: Address 2*
+  <input:text #question_71580666 required INVALID empty>
+label: City*
+  <input:text #question_71580667 required filled>
+label: State*
+  <input:text #question_71580668 required filled>
+label: Zip Code*
+  <input:text #question_71580669 required filled>
+  [button] Submit application
+<iframe https://www.recaptcha.net/recaptcha/enterprise/anchor>
+
+=== 2026-12-15 01:59:46  not sent  Commercial Analyst, Generosity Experimentation  @ fanduel
 url: https://job-boards.greenhouse.io/embed/job_app
 stage: page 1
 why: the form was rejected, not sent; page errors: ['Address 2*', 'Address 2*', 'This field is required.']
