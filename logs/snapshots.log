@@ -5346,3 +5346,23 @@ label: Resume
   [button] Replace
   [button] Submit Application
 
+=== 2026-12-17 06:29:52  blocked  Business Operations @ modernfi
+url: https://jobs.ashbyhq.com/modernfi/32529d10-d028-4d5b-b700-a0ffe3049881/application
+stage: page 1
+why: not a real application form (3 fields, no résumé upload); page shows: :Replace; :Submit Application
+# Business Operations
+# Location
+# Employment Type
+# Location Type
+# Department
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace
+  [button] Submit Application
+
