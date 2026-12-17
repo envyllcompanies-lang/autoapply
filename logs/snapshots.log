@@ -5445,3 +5445,33 @@ label: Portfolio URL
   [button] SUBMIT APPLICATION
   text: We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or 
 
+=== 2026-12-17 16:38:13  unconfirmed  GTM Associate @ modal
+url: https://jobs.ashbyhq.com/modal/26039f3d-4b95-4534-9e62-0c4d2c6d462d/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' <file> Replace or drag and drop here Are you excited and able to work from our office 5 days a week? Yes No Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# GTM Associate
+# Location
+# Employment Type
+# Department
+# Compensation
+  text: $120K – $180K • Offers Equity
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Are you excited and able to work from our office 5 days a week?
+  [button] Yes
+  [button] No
+  <input:checkbox name=0ab89665-6442-4028-8a33-c36672635007 question-answered>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
