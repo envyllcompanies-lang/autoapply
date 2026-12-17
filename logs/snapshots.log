@@ -5366,3 +5366,58 @@ label: Resume
   [button] Replace
   [button] Submit Application
 
+=== 2026-12-17 13:16:18  unconfirmed  Manufacturing Engineer @ helicon
+url: https://jobs.ashbyhq.com/helicon/8e5b5d69-5d4a-425d-88bf-81e6c996b402/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'C. 1158 Authorized to work in the United States under the Deferred Action for Childhood Arrivals (DACA) program Other If Other, please explain: Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Manufacturing Engineer
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: LinkedIn
+  <input:url #5a0efe10-4bca-4d44-9153-2d2556a55e18 required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Describe your single most impressive accomplishment
+  <textarea #fcf3250a-7531-47e8-a128-a15995877b21 required filled>
+label: What else should we know about you?
+  <textarea #a7b61301-dbe7-4ac6-ac35-9168e9ed8d0a empty>
+# Work Authorization
+label: Are you legally authorized to work in the United States?
+  [button] Yes
+  [button] No
+  <input:checkbox name=e21eeea2-f361-4e77-89de-a5aa7e44cda2 question-answered>
+label: Will you now or in the future require sponsorship for employment visa status (e.g., H-1B)
+  [button] Yes
+  [button] No
+  <input:checkbox name=62571a17-3290-48d5-bdab-67a9574ee110 question-unanswered>
+label: Citizenship Status
+  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
+label: U.S. citizen or national of the United States
+  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
+label: U.S. lawful permanent resident
+  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
+label: Refugee under 8 U.S.C. 1157
+  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
+label: Asylee under 8 U.S.C. 1158
+  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
+label: Authorized to work in the United States under the Deferred Action for Childhood Arrivals (DACA) program
+  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
+label: Other
+label: If Other, please explain:
+  <textarea #8b5b379b-3c09-4eb3-9306-25419b57a2f3 empty>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
