@@ -1,207 +1,3 @@
-=== 2026-12-11 02:33:29  blocked  Associate Merchandise Manager  @ AspenSkiingCompany
-url: https://jobs.smartrecruiters.com/oneclick-ui/company/AspenSkiingCompany/publication/8eaf7a3d-25d6-4cbf-9438-da9202cdbf90
-why: DataDome check (a human check: the bot stops here)
-<iframe https://geo.captcha-delivery.com/captcha/>
-
-=== 2026-12-11 02:34:10  blocked  Customer Insights Analyst @ datavant2
-url: https://job-boards.greenhouse.io/embed/job_board
-stage: page 1
-why: not a real application form (5 fields, no résumé upload); page shows: 
-  text: The job you are looking for is no longer open.
-# Learn. Lead. Transform Healthcare.
-label: Search
-  <input:text #keyword-filter empty>
-label: Office
-  <input:text #office-filter empty>
-  [button] 
-label: Assignment Category
-  <input:text #custom-field-<phone> empty>
-  [button] 
-label: Work Setting
-  [button] 
-  <input:text #custom-field-<phone> empty>
-  [button] 
-label: Career Site Department
-  <input:text #custom-field-<phone> empty>
-  [button] 
-# 20 jobs
-# Operations
-  text: Medical Records Retrieval Supervisor
-# Payer Retrieval Ops Hourly
-  text: Chart Retrieval Specialist - Miami (FL) - HYBRID
-# Product
-  text: Senior UX Designer, Provider Experience
-# Service Delivery Hourly
-  text: Area Health Information Specialist I
-  text: Kansas City, KS; Overland Park, KS, Blue Springs, MO; Kansas City, MO
-  text: Area Health Information Specialist II (Mississippi)
-  text: Area Lead Health Information Specialist
-  text: Health Information Specialist I
-  text: Health Information Specialist I-Hybrid, SC
-  text: Service Delivery Supervisor
-  text: Lodi, California, United States
-# Security & IT
-
-=== 2026-12-11 02:35:26  skipped  Contract Recruiter - Talent Acquisition (Contract to Perm) @ msk
-url: https://msk.wd108.myworkdayjobs.com/mskcc_careers_primary/job/New-York-NY/Contract-Recruiter---Talent-Acquisition--Contract-to-Perm-_105091/apply/applyManually
-stage: Application Questions
-why: stuck on Workday's 'Application Questions' page; Workday says: ['Error: The number entered is too large.', 'Error-Desired Annual Pay: The number entered is too large.']; fields flagged: ['Desired Annual Pay:']
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Home {navigationItem-Home}
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-  [button] Job Alerts {navigationItem-Job Alerts}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Contract Recruiter - Talent Acquisition (Contract to Perm)
-label: completed step 1 of 6
-label: My Information
-label: completed step 2 of 6
-label: My Experience
-{progressBarActiveStep} current step 3 of 6 Application Questions
-label: current step 3 of 6
-label: Application Questions
-label: step 4 of 6
-label: Voluntary Disclosures
-label: step 5 of 6
-label: Self Identify
-label: step 6 of 6
-label: Review
-# Application Questions
-# Errors Found
-! Error-Desired Annual Pay: The number entered is too large. {errorHeading}
-{applyFlowPrimaryQuestionsPage}
- {formField-602e5b1032dd1000b49c59e15d730000}
-label: Pronoun
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c59e15d730000
- {formField-602e5b1032dd1000b49c5baf54150001}
-label: Desired Annual Pay:*
-  <input:text #primaryQuestionnaire--602e5b1032dd1000b49c5baf54150001 required INVALID filled>
-! Error: The number entered is too large. {inputAlert}
- {formField-602e5b1032dd1000b49c5baf54150002}
-label: Are you willing to relocate?*
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5baf54150002
- {formField-602e5b1032dd1000b49c5baf54150005}
-label: Do you have relatives employed here?*
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5baf54150005
- {formField-602e5b1032dd1000b49c5c4940100002}
-label: Are you legally authorized to work in the United States?*
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5c4940100002
- {formField-602e5b1032dd1000b49c5c4940100005}
-label: Will you now or in the future (e.g., post-OPT) require sponsorship for employment visa status (e.g., H-1B, TN,
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5c4940100005
- {formField-602e5b1032dd1000b49c5ce328200000}
-label: At MSK, we use an AI feature that helps compare the experience and skills in your application to the minimum r
-  text: A recruiter will always review your application.
-  text: Would you like to opt out of this feature?
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5ce328200000
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link] MSKCC Privacy Practices {privacyLink}
-  text: © 2026 Workday, Inc. All rights reserved.
-
-=== 2026-12-11 02:39:01  unconfirmed  Bilingual Leasing Specialist – Spanish Preferred @ AVANTI RESIDENTIAL LLC
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4725342
-stage: page 6
-why: no confirmation after submit; page ends: 'ral program for electronic verification of employment eligibility. Learn More Powered by Paylocity Privacy Policy|Payroll & HR Software AVANTI RESIDENTIAL LLC: Privacy Policy SMS Terms and Conditions and Privacy Policy :'
-  text: Bilingual Leasing Specialist – Spanish Preferred
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-# My Information
-# <first> <last>
-# Address
-# Preferred First Name
-# Middle Name
-# LinkedIn Profile URL
-  text: https://www.linkedin.com/in/-<first>-<middle>-<last>-a26625220
-# Referred By
-# How did you hear about us?
-# Do you give us permission to text you?
-# Have you applied for a job with us before?
-# Date Available to Start
-# Skills
-  text: Excel (advanced), PowerPoint, Word, Google Workspace, SQL, Python, C++, Microsoft Project, QuickBooks, PostgreSQL, SQLite, Flask, Git/GitHub
-# Have you worked with us before?
-# Resume (required)
-# Work History
-# Company
-  text: Roaring Fork Property Group
-# Position
-# Dates
-# Company URL
-# Contact
-# Responsibilities
-  text: Designed standard operating procedures for maintenance, property management, and housekeeping departments. Performed property maintenance ac
-# Company
-# Position
-# Dates
-# Company URL
-# Contact
-# Responsibilities
-  text: Established a dual-channel distribution operation for European performance parts, securing 5+ brand partnerships in 6 months. Generated reve
-# Company
-# Position
-  text: Data Clerk & Community Volunteer
-# Dates
-# Company URL
-# Contact
-# Responsibilities
-  text: Designed community surveys and analyzed quantitative data for the Colorado Department of Community Support Services. Produced resource-alloc
-# Company
-  text: A. Hernandez Construction Inc.
-# Position
-# Dates
-# Company URL
-# Contact
-# Responsibilities
-  text: Developed financial tracking systems in QuickBooks and Excel to automate invoicing, payroll, and receipt management. Maintained accounts for
-# Education History
-# Certifications & Awards Earned
-# School Name
-  text: University of Southern California
-# Location
-# School Type
-# Area of Study
-  text: Industrial and Systems Engineering
-# GPA
-# Additional Questions
-# You are required to complete a pre-employment screening in order to participate in the recruiting process. Cli
-# References
-# <full>
-# <full>
-# Equal Employment Opportunity
-# Gender
-# Ethnicity
-# Disability
-  text: No, I do not have a disability and have not had one in the past
-# Veteran
-  text: I am not a protected veteran
-label: Are you authorized to work lawfully in the United States?
-  text: In compliance with federal law, all persons hired will be required to verify identity and eligibility to work in the United States and to co
-  text: Please read each statement carefully before signing
-  text: I certify that all information provided in this employment application is true and complete. I understand that any false information or omis
-  text: I understand that the employer may request an investigative consumer report from a consumer reporting agency. This report may include inform
-  text: I authorize the investigation of any or all statements contained in this application and also authorize any person, school, current employer
-  text: I understand that if I am extended an offer of employment it may be conditioned upon my successfully passing a complete pre-employment physi
-  text: I understand I may be required to successfully pass a drug screening examination. I hereby consent to a pre and/or post employment drug scre
-  text: I UNDERSTAND THAT THIS APPLICATION OR SUBSEQUENT EMPLOYMENT DOES NOT CREATE A CONTRACT OF EMPLOYMENT NOR GUARANTEE EMPLOYMENT FOR ANY DEFINI
-  text: Of what clubs, organizations, civic or other groups have you been a member in the last five years? (List offices held. Exclude any labor org
-  text: I have read, understand, and by my signature, consent to these statements.
-  <input:checkbox #applyAcknowledgement question-answered>
-label: I have read and accept the above acknowledgement (required)
-  [button] Submit {btnSubmit} disabled
-  text: AVANTI RESIDENTIAL LLC: Privacy Policy
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
 === 2026-12-11 02:41:37  blocked  Dispatch Specialist (Remote) @ proof
 url: https://job-boards.greenhouse.io/embed/job_board
 stage: page 1
@@ -5472,6 +5268,174 @@ label: Are you excited and able to work from our office 5 days a week?
   [button] Yes
   [button] No
   <input:checkbox name=0ab89665-6442-4028-8a33-c36672635007 question-answered>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-18 02:43:02  unconfirmed  AI Analyst @ kin
+url: https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'f protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status Recruiting Privacy Policy Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# AI Analyst
+# Location
+# Employment Type
+# Location Type
+# Department
+# Deadline to Apply
+  text: January 11, 2027 at 5:00 AM UTC
+# Compensation
+  text: $70K – $80K • Offers Equity
+  text: The posted range represents the typical compensation range for this role. Actual compensation is determined by multiple factors such as mark
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Preferred First and Last Name
+  <input:text #_systemfield_name required filled>
+label: Legal First Name (if different)
+  <input:text #bc220594-cc8d-4024-a605-7397dbb7591a filled>
+label: Preferred Pronouns
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_e608b2eb-459f-430d-9a73 question-answered>
+label: She/Her/Hers
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_e608b2eb-459f-430d-9a73 question-answered>
+label: He/Him/His
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_e608b2eb-459f-430d-9a73 question-answered>
+label: They/Theirs
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_e608b2eb-459f-430d-9a73 question-answered>
+label: She/They
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_e608b2eb-459f-430d-9a73 question-answered>
+label: He/They
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_e608b2eb-459f-430d-9a73 question-answered>
+label: Other
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone
+  <input:tel #f1550479-91d3-4b2d-9fb8-9f92fce7216b required filled>
+label: Yes - I consent to receiving text messages
+label: No - I do not consent to receiving text messages
+label: I agree to receive SMS text messages, including those automatically generated, even if the number I provide is
+  [button] Yes
+  [button] No
+  <input:checkbox name=1070515a-e6ba-4756-ba37-85a69a1f5a51 question-unanswered>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Location
+  text: We use this location for time zone and scheduling purposes.
+  <input filled>
+  [button] 
+label: Mailing Address
+  text: Address Line of mailing address (used only for internal use of Employee Profile generation if hired for new hire materials and shipping of e
+  <input:text #751c6c06-c1a4-4c63-9df3-15fb3133b4c2 required filled>
+label: City
+  text: City of mailing address (used only for internal use of Employee Profile generation if hired for new hire materials and shipping of equipment
+  <input:text #670b0803-c82c-4caf-b48a-cc2972d4e5d0 required filled>
+label: State
+  text: State of mailing address. Please use abbreviation. Example: FL (used only for internal use of Employee Profile generation if hired for new h
+  <input:text #d9cff83c-20dd-4ae1-b534-d6a5e0db66d3 required filled>
+label: Zip Code
+  text: Mailing Address Zip Code (used only for internal use of Employee Profile generation if hired for new hire materials and shipping of equipmen
+  <input:text #36c04a3e-dc64-4b76-95e4-71d7afa60243 required filled>
+label: LinkedIn URL
+  <input:text #aa4d7c4e-c7af-42e8-aa19-216c8ffd92e9 filled>
+label: Are you authorized to work for any employer in the US?
+  [button] Yes
+  [button] No
+  <input:checkbox name=0a009dc2-d74e-458a-a837-0d6fb39fe74e question-answered>
+label: Will you now or in the future require sponsorship for employment?
+  [button] Yes
+  [button] No
+  <input:checkbox name=7b0a0390-f9ca-4d23-950f-cc5bfdbf3980 question-unanswered>
+label: How did you hear about us?
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_dee74461-42f1-4fa3-8642 question-answered>
+label: LinkedIn
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_dee74461-42f1-4fa3-8642 question-answered>
+label: Indeed
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_dee74461-42f1-4fa3-8642 question-answered>
+label: Company Website
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_dee74461-42f1-4fa3-8642 question-answered>
+label: Employee Referral
+label: If you were referred to us through a current Kin employee, please tell us who
+  <input:text #f050e809-c6ea-4bf5-aabe-b10f4801ee12 empty>
+label: Have you ever worked at Kin or any of its subsidiaries as an employee or contractor?
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_c2fbb19c-51b3-4d2e-9464 question-answered>
+label: Yes
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_c2fbb19c-51b3-4d2e-9464 question-answered>
+label: No
+label: If yes to the previous question, please provide details of your previous roles, departments, and the duration 
+  <input:text #d9f996eb-6cfe-4c59-81d9-3c2f4e7b1f7f required filled>
+label: Before we proceed with your application, we would like to ensure that you are comfortable with us collecting a
+  text: Your data will be handled in accordance with Kin's applicant privacy policy
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_0f93c397-ad5e-45f1-bf89 question-answered>
+label: I agree to the terms and conditions of Kin's Employment Applicant Privacy Policy.
+  <input:radio #e9d68e63-5529-4781-a2a6-2cef777b6dd6_0f93c397-ad5e-45f1-bf89 question-answered>
+label: I do not agree to the terms and conditions of Kin's Employment Applicant Privacy Policy and no longer wish to 
+  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
+  text: Elite Insurance Group Agency provides equal employment opportunities to applicants and employees without regard to race, color, religion, se
+  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
+label: Gender
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_gende question-answered>
+label: Male
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_gende question-answered>
+label: Female
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_gende question-answered>
+label: Decline to self-identify
+label: Race
+  text: Native Hawaiian or Other Pacific Islander
+  text: American Indian or Alaska Native
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_race- question-answered>
+label: Hispanic or Latino
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_race- question-answered>
+label: White (Not Hispanic or Latino)
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_race- question-answered>
+label: Black or African American (Not Hispanic or Latino)
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_race- question-answered>
+label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_race- question-answered>
+label: Asian (Not Hispanic or Latino)
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_race- question-answered>
+label: American Indian or Alaska Native (Not Hispanic or Latino)
+  <input:radio #d6965a5f-f3a2-46af-90e8-52c6b2e9d12f__systemfield_eeoc_race- question-answered>
+label: Two or More Races (Not Hispanic 
+
+=== 2026-12-18 02:45:04  unconfirmed  Data Annotation Analyst @ adaptive-security
+url: https://jobs.ashbyhq.com/adaptivesecurity/257a3f53-f799-434c-a1c6-a8d9b7e2d480/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'u willing to undergo a background check, in accordance with local law/regulations? Yes No Will you now, or in the future, require visa sponsorship for employment at Adaptive Security? Yes No Submit Application Powered by'
+  [button] All Jobs
+# Data Annotation Analyst
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Linkedin Profile:
+  <input:text #bd358745-aad4-40ee-8936-f45bd681ddc1 required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Are you willing to work in the office 5 days/week?
+  [button] Yes
+  [button] No
+  <input:checkbox name=7952af5c-ab4b-4ab4-a937-61e6aa737eae question-answered>
+label: Are you willing to undergo a background check, in accordance with local law/regulations?
+  [button] Yes
+  [button] No
+  <input:checkbox name=1d8ee868-aca4-49eb-a06b-31472c3353e7 question-answered>
+label: Will you now, or in the future, require visa sponsorship for employment at Adaptive Security?
+  [button] Yes
+  [button] No
+  <input:checkbox name=9a068496-e31f-43d4-ab75-3ef143a911bd question-unanswered>
   [button] Submit Application disabled
 <iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
 
