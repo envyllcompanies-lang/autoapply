@@ -1,108 +1,3 @@
-=== 2026-12-11 02:41:37  blocked  Dispatch Specialist (Remote) @ proof
-url: https://job-boards.greenhouse.io/embed/job_board
-stage: page 1
-why: not a real application form (2 fields, no résumé upload); page shows: 
-  text: The job you are looking for is no longer open.
-# Current openings at Proof
-  text: Level-up your career by having opportunities at Proof sent directly to your inbox.
-label: Search
-  <input:text #keyword-filter empty>
-label: Office
-  <input:text #office-filter empty>
-  [button] 
-# 120 jobs
-  text: East Baton Rouge Parish, LA
-  text: St. John the Baptist Parish
-  [button] 
-  [button] 1
-  [button] 2
-  [button] 3
-  [button] 
-
-=== 2026-12-11 02:43:45  unconfirmed  People Operations Generalist @ radiant-industries
-url: https://jobs.ashbyhq.com/radiant-industries/4a891745-a36f-477f-a65d-679f70c7747e/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'f protected veteran listed above I am not a protected veteran I decline to self-identify for protected veteran status Recruiting Privacy Policy Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
-# People Operations Generalist
-# Location
-# Employment Type
-# Location Type
-# Department
-# Compensation
-  text: $85,500 – $122,325 • Offers Equity
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: Phone Number
-  <input:tel #8f8a7e92-9142-43e8-a925-03a142944f8f filled>
-label: LinkedIn Profile
-  <input:url #72e76f65-642c-48ab-a2c5-456777ec0ca6 filled>
-label: Are you legally authorized to work in the United States?
-  [button] Yes
-  [button] No
-  <input:checkbox name=eb17b659-21e0-4cf0-84e7-8bb071c3d21f question-answered>
-label: Will you now or in the future require sponsorship for employment visa status?
-  [button] Yes
-  [button] No
-  <input:checkbox name=0173ca0d-9a0c-45a8-accf-6459b31baa56 question-unanswered>
-label: Are you able to work fully on-site at Radiant's El Segundo, CA headquarters, or, for roles on the Government A
-  [button] Yes
-  [button] No
-  <input:checkbox name=d3c20d05-8159-46ed-991f-d58a86f869f0 question-answered>
-  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
-  text: Radiant Industries, Incorporated provides equal employment opportunities to applicants and employees without regard to race, color, religion
-  text: Radiant Industries, Incorporated is a federal contractor or subcontractor subject to certain governmental recordkeeping and reporting requir
-  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
-label: Gender
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_gende question-answered>
-label: Male
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_gende question-answered>
-label: Female
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_gende question-answered>
-label: Decline to self-identify
-label: Race
-  text: Native Hawaiian or Other Pacific Islander
-  text: American Indian or Alaska Native
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_race- question-answered>
-label: Hispanic or Latino
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_race- question-answered>
-label: White (Not Hispanic or Latino)
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_race- question-answered>
-label: Black or African American (Not Hispanic or Latino)
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_race- question-answered>
-label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_race- question-answered>
-label: Asian (Not Hispanic or Latino)
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_race- question-answered>
-label: American Indian or Alaska Native (Not Hispanic or Latino)
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_race- question-answered>
-label: Two or More Races (Not Hispanic or Latino)
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_race- question-answered>
-  text: SELF-IDENTIFICATION OF VETERAN STATUS
-  text: Radiant Industries, Incorporated is a Government contractor subject to Section 4212 of the Vietnam Era Veterans’ Readjustment Assistance Act
-  text: Recently separated veteran
-  text: Active duty wartime or campaign badge veteran
-  text: Armed forces service medal veteran
-label: Veteran Status
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_veter question-answered>
-label: I identify as one or more of the classifications of protected veteran listed above
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_veter question-answered>
-label: I am not a protected veteran
-  <input:radio #92c72673-b89d-4286-8561-15d2ddd4dd6c__systemfield_eeoc_veter question-answered>
-label: I decline to self-identify for protected veteran status
-  [button] Submit Application disabled
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
 === 2026-12-11 02:49:07  not sent  Commercial Analyst @ fanduel
 url: https://job-boards.greenhouse.io/embed/job_app
 stage: page 1
@@ -5438,4 +5333,45 @@ label: Will you now, or in the future, require visa sponsorship for employment a
   <input:checkbox name=9a068496-e31f-43d4-ab75-3ef143a911bd question-unanswered>
   [button] Submit Application disabled
 <iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-18 06:04:28  blocked  Associate Product Manager @ raydar
+url: https://apply.workable.com/raydar/j/81BEFDF732/apply
+stage: page 1
+why: Cloudflare's human check held the submit (the form only talked to the check, not the employer)
+# Associate Product Manager
+  text: Save time by importing your resume in one of the following formats: .pdf, .doc, .docx, .odt, or .rtf.
+  [button] Import resume from opens-true
+# Personal information
+  [link] Clear
+label: * First name
+label: * Last name
+label: * Email
+label: Headline (Optional)
+  [button] +1 opens-dialog
+  <input:tel #input_phone filled>
+  text: The hiring team may use this number to contact you about this job.
+label: Address (Optional)
+  text: Include your city, region, and country, so that employers can easily manage your application.
+label: SVGs not supported by this browser.
+label: Choose file
+  <input:file #input_files_input_K0NOsOTIW5nSbdrT no-file>
+# Profile
+  [link] Clear
+  [button] + Add
+  [button] + Add
+label: Summary (Optional)
+  text: <first>_<middle>_delgado_ortega_
+  [button] SVGs not supported by this browser.
+label: Replace file
+  <input:file #input_files_input_KgM1w0AUtXbQLYam has-file>
+# Details
+  [link] Clear
+label: Cover letter (Optional)
+label: * Public LinkedIn profile URL (https://www.linkedin.com/in/...)
+  text: Will you require work authorization of any kind?
+label: YES
+label: NO
+  text: Are you able to work onsite in New York?
+  [button] Submitting… disabled
+  [button] Cookie settings
 
