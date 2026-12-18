@@ -1,129 +1,3 @@
-=== 2026-12-12 02:02:55  skipped  Laboratory Data Operations Associate @ Alturas Analytics, Inc
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4729777
-stage: page 4
-why: stuck on step 4; page says: ['Upload Cover Letter (required)\nSelect Cover Letter\<file> and .doc files only, 10M', 'Upload Cover Letter (required)', 'Cover Letter is required']; fields flagged: none; buttons: :Remove; infoFirstName:; infoLastName:; infoMiddleName:; infoPreferredName:; infoEmail:; infoCellPhone:; infoPhone:; public-site-address:Country
-United States
-A
-  text: Laboratory Data Operations Associate
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-  text: <file>
-  [button] Remove
-  text: A cover letter is required to be considered for the position.
-label: First Name (required)
-  <input:text #info.firstName {infoFirstName} filled>
-label: Last Name (required)
-  <input:text #info.lastName {infoLastName} filled>
-label: Middle Name
-  <input:text #info.middleName {infoMiddleName} filled>
-label: Preferred First Name
-  <input:text #info.preferredName {infoPreferredName} filled>
-label: Email Address (required)
-  <input:text #info.email {infoEmail} filled>
-label: Mobile Number
-  <input:text #info.cellPhone {infoCellPhone} filled>
-  text: For international numbers, start with a + and then the country code (e.g., +57 for Colombia)
-label: Home Phone Number
-  <input:text #info.phone {infoPhone} filled>
-label: We may use SMS during the hiring process. Do you give us permission to text you? (required)
-  text: SMS Terms and Conditions and Privacy Policy
-label: Country United States
-label: Address Line 1
-label: Address Line 2(optional)
-label: City
-label: County
-label: State CO
-label: Zip Code
-label: Available to Start
-  <input:date #info.dateAvailableToStart filled>
-  [button] 
-  [button]  opens-dialog
-(dialog)
-label: Desired Salary Type
-label: Salary Range
-  <input:text #info.minimumDesiredSalary {infoMinimumDesiredSalary} filled>
-label: to
-  <input:text #info.maximumDesiredSalary {infoMaximumDesiredSalary} filled>
-label: How did you hear about us? Online Job Board Company Website Career Fair Friend or Family Member Current Employ
-label: Referred by
-  <input:text #info.referredBy {infoReferredBy} filled>
-label: Have you worked with us before?
-label: Upload Cover Letter (required)
-  <input:file #btn-coverLetter no-file>
-  [button] Select Cover Letter {btn-coverLetter}
-  text: .pdf and .doc files only, 10MB file size limit
-label: Company Name (required)
-  <input:text #workHistory.companyName.0 {workHistoryCompanyName0} filled>
-label: Position (required)
-  <input:text #workHistory.position.0 {workHistoryPosition0} filled>
-label: Start Date
-  <input:text #txt-workHistory-startDate-0 {txt-workHistory-startDate-0} filled>
-  [button]  {workHistory.startDate.0.picker-button} opens-dialog
-(dialog)
-label: End Date
-  <input:text #txt-workHistory-endDate-0 {txt-workHistory-endDate-0} filled>
-  [button]  {workHistory.endDate.0.picker-button} opens-dialog
-(dialog)
-label: Reason for Leaving
-  <input:text #workHistory.reasonForLeaving.0 {workHistoryReasonForLeaving0} filled>
-  <input:checkbox #workHistory.currentlyWorkingHere.0 question-unanswered>
-label: Currently Working Here
-  [button] Delete This Work History
-  <input:text #workHistory.companyName.1 {workHistoryCompanyName1} filled>
-  <input:text #workHistory.position.1 {workHistoryPosition1} filled>
-  <input:text #txt-workHistory-startDate-1 {txt-workHistory-startDate-1} filled>
-  [button]  {workHistory.startDate.1.picker-button} opens-dialog
-(dialog)
-  <input:text #txt-workHistory-endDate-1 {txt-workHistory-endDate-1} filled>
-  [button]  {workHistory.endDate.1.picker-button} opens-dialog
-(dialog)
-  <input:text #workHistory.reasonForLeaving.1 {workHistoryReasonForLeaving1} filled>
-  <input:checkbox #workHistory.currentlyWorkingHere.1 question-unanswered>
-  [button] Delete This Work History
-  <input:text #workHistory.companyName.2 {workHistoryCompanyName2} filled>
-  <input:text #workHistory.position.2 {workHistoryPosition2} filled>
-  <input:text #txt-workHistory-startDate-2 {txt-workHistory-startDate-2} filled>
-  [button]  {workHistory.startDate.2.picker-button} opens-dialog
-(dialog)
-  <input:text #txt-workHistory-endDate-2 {txt-workHistory-endDate-2} filled>
-  [button]  {workHistory.endDate.2.picker-button} opens-dialog
-(dialog)
-  <input:text #workHistory.reasonForLeaving.2 {workHistoryReasonForLeaving2} filled>
-  <input:checkbox #workHistory.currentlyWorkingHere.2 question-unanswered>
-  [button] Delete This Work History
-  <input:text #workHistory.companyName.3 {workHistoryCompanyName3} filled>
-  <input:text #workHistory.position.3 {workHistoryPosition3} filled>
-  <input:text #txt-workHistory-startDate-3 {txt-workHistory-startDate-3} filled>
-  [button]  {workHistory.startDate.3.picker-button} opens-dialog
-(dialog)
-  <input:text #txt-workHistory-endDate-3 {txt-workHistory-endDate-3} filled>
-  [button]  {workHistory.endDate.3.picker-button} opens-dialog
-(dialog)
-  <input:text #workHistory.reasonForLeaving.3 {workHistoryReasonForLeaving3} filled>
-  <input:checkbox #workHistory.currentlyWorkingHere.3 question-unanswered>
-  [button] Delete This Work History
-  [button] Add Work History {btnAddWorkHistory}
-label: Certifications & Awards Earned
-  <input:text #educationHistory.certificationsAndAwards empty>
-label: School Name (required)
-  <input:text #educationHistory.name.0 {educationHistoryName0} filled>
-label: Area of Study (required)
-  <input:text #educationHistory.areaOfStudy.0 {educationHistoryAreaOfStudy0} filled>
-label: School Type
-label: Did you Graduate? (required)
-label: Degree Obtained (required)
-label: Graduation Date (required)
-  <input:text #txt-educationHistory-graduationDate-0 {txt-educationHistory-graduationDate-0} filled>
-  [button]  {educationHistory.graduationDate.0.picker-button} opens-dialog
-(dialog)
-  [button] Delete This Education History
-  [button] Add Education {btnAddEducationHistory}
-  [button] Next Step {btnNext}
-  text: Alturas Analytics, Inc: Privacy Policy
-  [button] 
-
 === 2026-12-12 02:04:18  unconfirmed  AI GTM Operations Specialist @ intellistack
 url: https://jobs.ashbyhq.com/intellistack/a3389c2d-ddde-43c5-ba32-66dd4c26dcae/application
 stage: page 1
@@ -5376,4 +5250,156 @@ label: I certify that the information in this application is true and correct to
   <input:text #question_70494099 required empty>
   [button] 
   <input required empt
+
+=== 2026-12-18 22:35:53  unconfirmed  AP Specialist @ legora
+url: https://jobs.ashbyhq.com/legora/00a89555-3445-4e82-b54e-ef3f5708ebd7/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'asts for 2 years I agree Recruiting Privacy Policy Submit Application Legora may use Artificial Intelligence with this application. Learn more. Cookie Preferences Powered by Privacy PolicySecurityVulnerability Disclosure'
+# AP Specialist
+# Location
+# Employment Type
+# Location Type
+# Department
+# Compensation
+  text: $123,250 – $145,000 • Offers Equity
+  text: At Legora, compensation is built to reward impact and consistency over time, not tenure alone. Most roles are paired with a competitive base
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+# Personal Information
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone
+  <input:tel #6d9985a4-6a95-4438-a864-980f4935c25a required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: LinkedIn Profile
+  <input:text #41dbee91-07d8-4491-a46f-384cda618c9c filled>
+label: Website
+  <input:text #546746be-8ea0-486a-b7d6-8920d37c1767 filled>
+label: Preferred Name
+  <input:text #8558ce3b-169f-4a12-b2f4-3c28bfa80caf filled>
+label: Location
+  <input filled>
+  [button] 
+label: In what cities are you available to work?*
+  text: This job requires you to be in the office 5 days a week. All open locations for this role are listed at the top of this page. For accommodat
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Chicago
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Denver
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Houston
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: London
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Madrid
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Munich
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: New York City
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Stockholm
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Sydney
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Toronto
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: San Francisco
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Paris
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Milan
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Mexico City
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Seoul
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Singapore
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Dubai
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Copenhagen
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Dublin
+  <input:checkbox #310d335e-fe2a-42b0-81bb-504e47a896c7_da395a13-9af1-4161-b77b question-unanswered>
+label: Amsterdam
+label: Interview Recording Consent
+  text: To keep your interview experience seamless and distraction-free, we use an AI Notetaker to record and transcribe our interviews. This helps 
+  <input:radio #310d335e-fe2a-42b0-81bb-504e47a896c7__systemfield_recording_ question-answered>
+label: Yes, I consent to be recorded
+  <input:radio #310d335e-fe2a-42b0-81bb-504e47a896c7__systemfield_recording_ question-answered>
+label: Opt out of recording
+label: Are you legally authorized to work full-time in the country where this job is based?
+  text: We may not be able to provide visa/work permit sponsorship for this role. Current authorization to work in this country will be needed to co
+  [button] Yes
+  [button] No
+  <input:checkbox name=0dacd473-604a-48d1-a42c-7787d74e7ef8 question-answered>
+label: Will you now or in the future require employer sponsorship for employment authorization in the country where t
+  [button] Yes
+  [button] No
+  <input:checkbox name=2f7820aa-dfe4-4a41-b462-d68e377b9bda question-unanswered>
+label: Background Check Consent
+  text: As part of our hiring process, Legora conducts background checks on all candidates who accept an offer of employment. Please note that all o
+  [button] Yes
+  [button] No
+  <input:checkbox name=f98217d0-b068-4551-af6b-359c1b29cf44 question-answered>
+  text: Do you agree to allow Legora to contact you for job opportunities for up to 2 years?
+  text: Note: The consent period lasts for 2 years
+  <input:checkbox #d80b1c61-91b4-4b92-ac33-87d4e4a9a08b__systemfield_data_conse question-answered>
+label: I agree
+  [button] Submit Application disabled
+  [button] Cookie Preferences
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-18 22:38:35  unconfirmed  Trading Associate @ vise
+url: https://jobs.ashbyhq.com/vise/b7400fa9-bffa-433b-bb08-eb388ad85a27/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'ase confirm that you understand Vise has an In-Office Policy and you are already based or are willing to relocate to the NYC metro area. Yes No Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Trading Associate
+# Location
+# Address
+  text: 521 Broadway, Floor 3, New York, NY, 10012
+# Employment Type
+# Location Type
+# Department
+# Compensation
+  text: Base Salary $125K – $150K • Offers Equity
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+# Contact Info
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone
+  <input:tel #f65f4c12-60ee-4cbc-93e9-1458cc913a56 filled>
+label: LinkedIn Profile
+  <input:url #cc10b2a1-12dd-4a28-9e52-8b343541949d filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+# Employment
+label: Are you legally authorized to work in the United States?
+  [button] Yes
+  [button] No
+  <input:checkbox name=1ef844c5-2447-42ae-bb7b-302e8225bbf4 question-answered>
+label: Will you now or in the future require "sponsorship for an immigration-related employment benefit"?
+  <input:text #c92c24d4-e74e-4761-b720-bb48f41f92aa required filled>
+label: Please confirm that you understand Vise has an In-Office Policy and you are already based or are willing to re
+  [button] Yes
+  [button] No
+  <input:checkbox name=7f3e63d5-1a47-423a-ab5d-038caccd3e7a question-answered>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
 
