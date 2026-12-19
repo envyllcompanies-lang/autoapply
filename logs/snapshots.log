@@ -1,193 +1,3 @@
-=== 2026-12-12 02:04:18  unconfirmed  AI GTM Operations Specialist @ intellistack
-url: https://jobs.ashbyhq.com/intellistack/a3389c2d-ddde-43c5-ba32-66dd4c26dcae/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' Please select all that apply. Person with disability Neurodiverse Veteran Parent Refugee or immigrant None of the above I prefer not to answer Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
-# AI GTM Operations Specialist
-# Location
-# Employment Type
-# Location Type
-# Department
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Location
-  <input filled>
-  [button] 
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: Pronouns
-  text: We'd love for you to let us know what pronouns you use so that we can address you correctly
-  <input:text #4e66f3d7-7984-4d5d-aba8-8eedfb38fda8 filled>
-label: Phone
-  <input:tel #53c82cc5-291a-4b46-b5f5-6c341a16f9d0 required filled>
-label: LinkedIn URL
-  <input:text #d1c4f973-3625-4717-a162-89c323e7bbb3 required filled>
-label: Are you legally authorized to work in the country of this job's location?
-  [button] Yes
-  [button] No
-  <input:checkbox name=fb732331-48b7-46b8-96f2-c8940a91f6fd question-answered>
-label: Do you require visa sponsorship now or in the future?
-  [button] Yes
-  [button] No
-  <input:checkbox name=42ccf9c6-cb54-4c1f-b402-9f545490b7e8 question-unanswered>
-label: What's one of your proudest accomplishments?
-  <input:text #487129f2-41f7-4bd5-b70d-e765f1b1d053 required filled>
-label: Please provide any additional information here:
-  <textarea #a4fb9252-85cb-442b-aed9-aaee0e207995 empty>
-# Diversity Survey
-  text: This optional survey helps us evaluate our diversity and inclusion efforts. Participation is voluntary and refusal to submit the survey will
-label: What is your current age?
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_cf0f1bc7-7ce6-4eb3-aebc question-unanswered>
-label: Under 30
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_cf0f1bc7-7ce6-4eb3-aebc question-unanswered>
-label: 30-39
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_cf0f1bc7-7ce6-4eb3-aebc question-unanswered>
-label: 40-49
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_cf0f1bc7-7ce6-4eb3-aebc question-unanswered>
-label: 50-59
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_cf0f1bc7-7ce6-4eb3-aebc question-unanswered>
-label: 60 or older
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_cf0f1bc7-7ce6-4eb3-aebc question-unanswered>
-label: I prefer not to answer
-label: What is your gender identity?
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_8d7dcc65-3a0b-476a-b679 question-answered>
-label: Man
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_8d7dcc65-3a0b-476a-b679 question-answered>
-label: Woman
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_8d7dcc65-3a0b-476a-b679 question-answered>
-label: Non-Binary
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_8d7dcc65-3a0b-476a-b679 question-answered>
-label: Another Gender Identity
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_8d7dcc65-3a0b-476a-b679 question-answered>
-label: Do you identify as transgender?
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_0a90dc7e-908c-449f-9151 question-answered>
-label: Yes
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_0a90dc7e-908c-449f-9151 question-answered>
-label: No
-  <input:radio #7f45752d-6d78-48e3-80d1-f384661cc103_0a90dc7e-908c-449f-9151 question-answered>
-label: How do you identify your sexual orientation? Please select all that apply.
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a63b6f87-d090-40f0-a462 question-answered>
-label: Bisexual
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a63b6f87-d090-40f0-a462 question-answered>
-label: Lesbian
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a63b6f87-d090-40f0-a462 question-answered>
-label: Gay
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a63b6f87-d090-40f0-a462 question-answered>
-label: Queer
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a63b6f87-d090-40f0-a462 question-answered>
-label: Heterosexual / straight
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a63b6f87-d090-40f0-a462 question-answered>
-label: Other
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a63b6f87-d090-40f0-a462 question-answered>
-label: Which ethnicity(ies) do you identify with? Please select all that apply.
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_1e21d43f-548e-481a-aa5f question-unanswered>
-label: Asian or Asian American
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_1e21d43f-548e-481a-aa5f question-unanswered>
-label: Black or African American
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_1e21d43f-548e-481a-aa5f question-unanswered>
-label: Hispanic or Latine
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_1e21d43f-548e-481a-aa5f question-unanswered>
-label: Indigenous or Native American
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_1e21d43f-548e-481a-aa5f question-unanswered>
-label: Native Hawaiian or Other Pacific Islander
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_1e21d43f-548e-481a-aa5f question-unanswered>
-label: White
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_1e21d43f-548e-481a-aa5f question-unanswered>
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_1e21d43f-548e-481a-aa5f question-unanswered>
-label: Which of the following communities do you belong to? Please select all that apply.
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a76e67f9-eeb8-4d06-a9a5 question-unanswered>
-label: Person with disability
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a76e67f9-eeb8-4d06-a9a5 question-unanswered>
-label: Neurodiverse
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a76e67f9-eeb8-4d06-a9a5 question-unanswered>
-label: Veteran
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a76e67f9-eeb8-4d06-a9a5 question-unanswered>
-label: Parent
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a76e67f9-eeb8-4d06-a9a5 question-unanswered>
-label: Refugee or immigrant
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a76e67f9-eeb8-4d06-a9a5 question-unanswered>
-label: None of the above
-  <input:checkbox #7f45752d-6d78-48e3-80d1-f384661cc103_a76e67f9-eeb8-4d06-a9a5 question-unanswered>
-  [button] Submit Application disabled
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
-=== 2026-12-12 02:07:09  skipped  Operations Associate (Research) @ givedirectly
-url: https://job-boards.greenhouse.io/givedirectly/jobs/4761679005
-stage: page 1
-why: can't truthfully answer required: AI Policy for Application: At GiveDirectly, we value authent
-# Operations Associate (Research)
-  [button] Apply
-  text: What if the most effective way to fight poverty was also the simplest: give people money and trust them to decide what they need?
-  text: Since 2011, GiveDirectly has proven that idea at scale. We’ve delivered more than $1B in cash directly to 2+ million people living in povert
-  text: is this doing more good than giving the money directly to people living in poverty?
-  text: We’re growing fast, and this is a rare and important moment to join.
-  text: We expect to hit $1B in revenue in 2026 with significant growth forecast for 2027. At the same time we are building a new technology stack a
-  text: Our team spans 20+ countries and 69 languages. Our culture is candid, analytical, and non-hierarchical. We expect high ownership and give pe
-  text: Think rigorously; act quickly.
-  text: Accept reality. Propose solutions.
-  text: Be productively ambitious.
-  text: If they describe how you like to work and they energize you, this could be a great fit.
-  text: Want to learn more? Read and listen:
-  text: The Research Operations Associate will support the smooth day-to-day operation of GiveDirectly’s (GD) Research, Monitoring & Evaluation (RME
-  text: Own well-defined, recurring operational processes for the RME team — including scheduling, expense reimbursements, and team meetings — with 
-  text: Help build and maintain the team’s knowledge management infrastructure, including project file structures and trackers, so that research and
-  text: Support higher-complexity, cross-functional processes such as consultant contracting, Data Protection Impact Assessments (DPIAs) and Data Sh
-  text: This is an operations and administration role which specializes in research administration, rather than a primarily research-focused role: t
-  text: This role is fully remote but must overlap with an East Africa time zone by at least 3 hours
-  text: Team Coordination & Scheduling
-  text: Own the scheduling and coordination of the RME team’s weekly meeting, take meeting notes when necessary, track resulting action items and de
-  text: Track and flag key administrative deadlines for research team members including timesheets, expense reconciliations to ensure 100% complianc
-  text: Coordinate the RME team’s annual retreat, including agenda management, hotel reservations, and visa support.
-  text: Provide logistical coordination for HR processes including recruitment, onboarding, promotion cycles, and quarterly development discussions 
-  text: Maintain organization-wide materials summarizing our research agendas on different topics, ongoing projects to advance that agenda, and rece
-  text: Support the Senior Research Director with scheduling and rescheduling of their personal calendar, including coordination with press, podcast
-  text: Manage the Research Director's travel logistics (hotels, flights, itineraries) for external engagements, liaising with Procurement and HR ma
-  text: Where needed, prepare briefing notes on key external partners the team will meet, including background desk research (e.g LinkedIn).
-  text: Financial & Contracting Administration
-  text: Oversee expense reimbursements for the RME team in GiveDirectly’s expense tracking system (currently Nexonia). Track new policies and guidan
-  text: Manage the Research team credit card, using it to pay for visas, air tickets, and other travel-related expenses in a timely manner for retre
-  text: Serve as a recurring focal point for contracting, helping RME team members understand procedures for procuring and signing agreements with c
-  text: Research Compliance & Process Coordination
-  text: Support the process and standards for DPIAs and DSAs, including maintaining a catalog of existing agreements with visibility into scope and 
-  text: Support the process and standards for MOUs with Principal Investigators (PIs), including cataloging existing MOUs and supporting the draftin
-  text: Serve as a day-to-day point of coordination with Legal and Contracts on DPIA, DSA, and MOU matters, escalating more complex questions to the
-  text: Knowledge Management & Documentation
-  text: Support the implementation and upkeep of a consistent file structure for project-level information on shared drives (rather than individual 
-  text: Support maintenance of a catalog of microdata from GD’s past research studies, helping ensure releases remain compliant with the relevant DS
-  text: Any other work as needed by the Senior Research Director; this may include drafting decks, providing cross-departmental updates, conducting 
-  text: Exceptional alignment with GiveDirectly Values and active demonstration of our core competencies: emotional intelligence, problem solving, p
-  text: A bachelor’s degree plus at least 2–3 years of relevant experience in operations, program/project administration, or a related field. Experi
-  text: Strong organizational skills and exceptional attention to detail, with a demonstrated ability to independently run several well-defined work
-  text: Comfort working with sensitive information and a strong sense of discretion, particularly regarding data sharing agreements, contracts, and 
-  text: Experience supporting compliance, contracting, or knowledge management processes preferred.
-  text: Language Requirement: Fluent written and spoken English required. Another language used in GD countries of operation (e.g. French, Swahili) 
-  text: we'll review applications on a rolling basis from January 2027, so we encourage you to apply at the earliest opportunity.
-  text: At GiveDirectly, we work to ensure that you have everything you need to excel in your role and on your team, including:
-  text: A positive and supportive team with opportunities for advancement
-  text: A demonstrated commitment to helping all staff develop and grow
-  text: A competitive salary, including bonus
-  text: A robust health benefits plan (exact details will vary by country)
-  text: Unlimited PTO (that we encourage staff to take!)
-  text: Read more about our ongoing diversity, equity, and inclusion efforts
-  text: and about our decision to move our central support teams to remote first
-  text: Unless otherwise noted, the benefits stipend may be used to cover benefits or taken as additional taxable income.
-  text: Bonus at Target Performance:
-  text: This role is fully remote, so if you are not based in the US, UK or Kenya, we will share an estimated salary benchmark for the country you a
-  text: GiveDirectly is an Equal Opportunity Employer. All qualified applicants are considered for employment without regard to the person’s race, c
-  text: Flagging for US applicants:
-  text: Commitment to Safeguarding
-  text: Misconduct Disclosure Scheme
-  text: These efforts help us continue to build and maintain trust with the communities we work with, and prevent abuse to our recipients and staff.
-  text: **GD is committed to observing all local, national and international laws that protect people and basic human
-
 === 2026-12-12 02:10:33  skipped  Waste-to-Energy Sourcing & Solutions Specialist @ Northstar Recycling Company, LLC
 url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4728243
 stage: page 2
@@ -5402,4 +5212,158 @@ label: Please confirm that you understand Vise has an In-Office Policy and you a
   <input:checkbox name=7f3e63d5-1a47-423a-ab5d-038caccd3e7a question-answered>
   [button] Submit Application disabled
 <iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-19 01:58:57  unconfirmed  Intelligence Operations Associate @ qualitate
+url: https://jobs.ashbyhq.com/qualitate/0a348692-109e-4b0b-bb51-fcc36e6c95be/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' the future? Yes No LinkedIn Profile Type here... Resume <file> Replace or drag and drop here Why Qualitate? Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Intelligence Operations Associate
+# Location
+# Employment Type
+# Location Type
+# Department
+# Compensation
+  text: $110K – $140K • Offers Equity • Offers Bonus
+  text: The final compensation will depend on the level at which the candidate is hired.
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone Number
+  <input:tel #c673f744-8283-412f-ace9-38506c6dd039 required filled>
+label: Are you able to work out of our NYC office 3x a week?
+  text: We require everyone on the team to work from our office in NYC Monday-Wednesday.
+  [button] Yes
+  [button] No
+  <input:checkbox name=d91ada74-f4d1-4fe2-b9a2-ba7ddcb24d2c question-answered>
+label: Are you legally authorized to work in the United States without employer-sponsored visa support now and in the
+  [button] Yes
+  [button] No
+  <input:checkbox name=3aa6ff90-95e1-4ac6-b901-c8f0b0a52e49 question-answered>
+label: LinkedIn Profile
+  <input:url #eafd5b03-925d-4097-81d6-e3f5ab29c323 required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Why Qualitate?
+  <textarea #3cb6d1b4-5ace-48fd-bef7-927bd3b51ebf required filled>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-19 02:00:40  skipped  Electronics Process Engineer  @ altentechnologyusa
+url: https://job-boards.greenhouse.io/altentechnologyusa/jobs/5217371007
+stage: page 1
+why: can't truthfully answer required: To prove you are a real person, please type Real below*
+# Electronics Process Engineer
+  [button] Apply
+  text: We’re ALTEN Technology USA, an engineering company helping clients bring groundbreaking ideas to life—from advancing space exploration and l
+  text: As part of the global ALTEN Group—57,000+ engineers in 30 countries—we deliver across the entire product development cycle, from consulting 
+  text: When you join ALTEN Technology USA, you’ll collaborate on some of the world’s toughest engineering challenges, supported by mentorship, care
+  text: We are looking for an experienced Electronics Engineer to support printed circuit board (PCB) and printed circuit board assembly (PCBA) manu
+  text: Establish and execute DFM, DFA, and DFT activities across new and existing PCBA designs, partnering with design engineering during early-sta
+  text: Review schematics, layouts, and bills of material against manufacturing capability and component/assembly requirements, providing design fee
+  text: Document and build the local knowledge set for PCB/PCBA manufacturing processes — including process standards, lessons learned, best practic
+  text: Act as a key technical resource for ongoing manufacturing process investigations, supporting root cause analysis and corrective/preventive a
+  text: Establish detailed manufacturing and build requirements — including process specifications, workmanship criteria, and inspection/test requir
+  text: Support supplier qualification and ongoing supplier performance reviews for outsourced PCB/PCBA manufacturing, including process audits and 
+  text: Collaborate cross-functionally with Design Engineering, Quality Engineering, Test Engineering, and Supply Chain to ensure manufacturing requ
+  text: Support new product introduction (NPI) builds, including process validation, first-article inspection, and transition to full-rate productio
+  text: Demonstrated experience in PCB and PCBA manufacturing processes, gained in an aerospace, defense, or other high-reliability electronics manu
+  text: Strong knowledge of electronics component and assembly requirements, including component packaging types, land pattern design, and assembly 
+  text: Strong knowledge of machines and processes related to SMT reflow soldering, hand soldering, and wave soldering, including reflow profile dev
+  text: Hands-on experience with inspection methods including 3D inspection, X-ray inspection, and Automated Optical Inspection (AOI), and the abili
+  text: Working knowledge of IPC-A-610 and J-STD workmanship and acceptability standards, along with applicable MIL-SPEC requirements for high-relia
+  text: Demonstrated abilities in Design for Manufacturing (DFM), Design for Assembly (DFA), and Design for Test (DFT), with a track record of trans
+  text: Strong analytical and root-cause problem-solving skills, with experience supporting manufacturing investigations and corrective action proce
+  text: Effective written and verbal communication skills, with the ability to document processes clearly and work directly with contract manufactur
+  text: Salary Range: $115,000-$135,000/K
+  text: The actual salary offered is dependent on various factors including, but not limited to, location, the candidate’s combination of job-relate
+  text: All qualified applicants will receive consideration for employment and will not be discriminated against on the basis of race, color, religi
+  text: Drug Screening Requirement:
+  text: Interested in building your career at ALTEN Technology USA? Get future opportunities sent straight to your email.
+# Apply for this job
+  text: indicates a required field
+  [button] Autofill my application
+<iframe about:blank>
+  text: Autofill imports your profile info into this application.
+label: First Name*
+  <input:text #first_name required empty>
+label: Last Name*
+  <input:text #last_name required empty>
+label: Email*
+  <input:text #email required empty>
+label: Phone
+label: Country*
+  <input:text #country required empty>
+  [button] 
+  <input required empty>
+  <input:tel #phone required empty>
+label: Location (City)*
+  <input:text #candidate-location required empty>
+  <input required empty>
+  [button] Locate me
+  [button] Attach
+label: Attach
+  <input:file #resume no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: Enter manually
+  text: Accepted file types: pdf, doc, docx, txt, rtf
+  [button] Attach
+  <input:file #cover_letter no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: LinkedIn Profile
+  <input:text #question_12727643007 empty>
+label: Website
+  <input:text #question_12727644007 empty>
+label: What is your full legal name, as presented on your ID?*
+  <input:text #question_12727645007 required empty>
+label: What is your preferred first name?
+  <input:text #question_12727646007 empty>
+label: Are you eligible to work in the US?*
+  <input:text #question_12727647007 required empty>
+  [button] 
+  <input required empty>
+label: Will you now or in the future require sponsorship ?*
+  <input:text #question_12727648007 required empty>
+  [button] 
+  <input required empty>
+label: If yes, please enter visa type*
+  <input:text #question_12727649007 required empty>
+  [button] 
+  <input required empty>
+label: If referred by an Alten USA employee, please enter their full name below.
+  <input:text #question_12727650007 empty>
+label: To prove you are a real person, please type Real below*
+  <input:text #question_12727651007 required empty>
+label: By selecting YES, I consent to receive recruiting SMS messages from Alten Technology USA at the phone number p
+  <input:text #question_12727652007 required empty>
+  [button] 
+  <input required empty>
+  text: Message and data rates may apply, depending on your mobile phone service plan. At any time you can get more help by replying HELP to these t
+  text: Candidate Privacy Policy & Terms of Service
+# Voluntary Self-Identification
+  text: For government reporting purposes, we ask candidates to respond to the below self-identification survey. Completion of the form is entirely 
+  text: As set forth in ALTEN Technology USA’s Equal Employment Opportunity policy, we do not discriminate on the basis of any protected group statu
+label: Gender
+  <input:text #gender empty>
+  [button] 
+label: Are you Hispanic/Latino?
+  <input:text #hispanic_ethnicity empty>
+  [button] 
+  text: Race & Ethnicity Definitions
+  text: If you believe you belong to any of the categories of protected veterans listed below, please indicate by making the appropriate selection. 
+  text: A "disabled veteran" is one of the following: a veteran of the U.S. military, ground, naval or air service who is entitled to compensation (
+  text: A "recently separated veteran" means any veteran during the three-year period beginning on the date of such veteran's discharge or release f
+  text: An "active duty wartime or campaign badge veteran" means a veteran who served on active duty in the U.S. military, ground, naval or air serv
+  text: An "Armed forces service medal veteran"
 
