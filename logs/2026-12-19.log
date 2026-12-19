@@ -1686,3 +1686,205 @@
 [14:47:16]       account: signing in on swbc.wd1.myworkdayjobs.com
 [14:47:31]       account: Workday showed nothing after Sign In: loading the application again to see whether it went through
 [14:47:37]       account: pressing Sign In once more
+[15:41:29] === autoapply run (LIVE) build 2026-12-02-a ===
+[15:41:30] Writer: essays, cover letters and unusual multiple-choice questions use github-big, github-mini, groq, groq-20b, groq-qwen, gemini-lite (free tiers, in that order); résumé-match checks use gemini-flash, gemini-lite, groq-20b, groq-qwen (at most this part of a shared model's day: gemini-lite 60%, groq-20b 25%, groq-qwen 25%); not used: cerebras (no CEREBRAS_API_KEY), mistral (no MISTRAL_API_KEY)
+[15:41:31] mail: logged in to delgado@alumni.usc.edu OK
+[15:43:43] Discovering jobs…
+[15:43:43] Job search already ran at 14:10 (searches run every 3 h): this run only applies
+[15:43:44]   agg/jobboard: today's snapshot was already read (it changes once a day)
+[15:43:44] 0 open roles, 0 new
+[15:43:44] Scored 0 new roles: 0 candidates for the résumé check, 0 with nothing going for them, 0 filtered out by title/location (finding and scoring took 2.2 min)
+[15:43:44] 95 jobs queued: 4 already matched to your résumé, 91 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 480 now
+[15:43:44] Time for this run: 50 min in all (6588 of 1850 free Actions minutes used this month)
+[15:43:45] Accounts: ON (delgado@alumni.usc.edu)
+[15:43:45] → Revenue Operations Analyst - Independent @ openlane (score 66, match 82%)
+[15:43:48]       (opening Workday's application form directly)
+[15:44:11]     (on your apply-by-hand list: the site asks for a human check, which the bot never does)
+[15:44:11]     ✗ blocked: not a real application form: could not reach Workday's form; page shows: cloudflare_error:Security Check
+
+Support ID: a6
+[15:44:16] → VOC Analyst @ swbc (score 38, match 78%)
+[15:44:20]       (opening Workday's application form directly)
+[15:44:30]       (account page: creating the account / signing in)
+[15:44:30]       account: creating one on swbc.wd1.myworkdayjobs.com with delgado@alumni.usc.edu
+[15:44:34]       account: Workday answered with its sign-in form and no message: signing in
+[15:44:34]       account: signing in on swbc.wd1.myworkdayjobs.com
+[15:44:44]       1/6 My Information: 15 fields (8 required)
+[15:44:49]       2/6 My Experience: 5 fields (1 required)
+[15:45:03]       writer: github-big: HTTP 404 not a chat-completions reply ('OK\r\n')
+[15:45:04]       writer: github-mini: HTTP 404 not a chat-completions reply ('OK\r\n')
+[15:45:05]       (writer answered 'Do you desire an hourly or salary position?*' -> 'Salary')
+[15:45:05]       ? unanswered: 'Are you a tobacco user? Tobacco products include, but are not limited to; cigarettes (of a' kind=combobox options=['Select One', 'Yes', 'No']
+[15:45:05]     ✗ skipped: can't truthfully answer required: Are you a tobacco user? Tobacco products include, but are no
+[15:45:09] → Quality Specialist @ hims-and-hers (score 60, match 62%)
+[15:45:17]       step 1: 10 fields (9 required)
+[15:47:03]     (on your apply-by-hand list: the site's human check held the submit)
+[15:47:03]     ? submitted but NOT confirmed (will not retry; checked the inbox too): no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'to Apostrophe or Honest Health. Yes No Recruiting Privacy Policy Submit Application Hims & Hers may use Artificial Intelligence with this 
+[15:47:04]   ✗ 1218 - Data Analyst @ gofasti: above entry level: senior (requires 3+ yrs; manages people)
+[15:47:04]   ✗ People Operations Specialist @ percepta: above entry level: mid (requires 4+ yrs)
+[15:47:05]   ✗ Data Center Mechanical SME- Operations @ lambda: above entry level: mid (requires 3+ yrs)
+[15:47:07]   match  55%  Project Engineer @ whitewatermidstream — Requires a specific degree in Civil, Chemical, or Mechanical Engineering, whereas the candidate has 
+[15:47:07]   match  65%  Product Strategy Associate @ point72 — Good match on technical and AI skills, though requires 1-3 years of specific investment or consultin
+[15:47:07]   match  40%  Executive Assistant @ cbh — Requires 5+ years of executive assistant experience in a professional services environment, which fa
+[15:47:07]   match  45%  CPT Trust Operations Specialist @ columbiabank — Requires 5 years of related trust operations experience, which the candidate lacks.
+[15:47:07]   match  30%  Logistics Fulfillment Associate @ Join the Imagine team! — Warehouse fulfillment and logistics role requiring heavy physical labor and 3+ years of warehouse ex
+[15:47:12] → HR and People Operations Generalist (Associate Practitioner, Practitioner) @ livinghr (score 65, match 60%)
+[15:47:19]       step 1: 20 fields (9 required)
+[15:47:20]       (writer answered 'Name Email Current location Phone Resume Upload File or drag' -> "['No']")
+[15:47:20]       ? unanswered: 'Name Email Current location Phone Resume Upload File or drag and drop here Additional info' kind=checkbox_group options=['Yes', 'Yes', 'Yes']
+[15:47:20]     ✗ skipped: can't truthfully answer required: Name Email Current location Phone Resume Upload File or drag
+[15:47:22]   ✗ Coordinator, Ticket Operations @ New York Islanders Hockey Club: pays too little: tops out near $66,500 a year (your floor is $72,800)
+[15:47:22]   ✗ Administrative Assistant @ moment: above entry level: mid (requires 3+ yrs)
+[15:47:25]   ✗ Office Coordinator @ Community Foundation of Northern Colorado: pays too little: tops out near $55,000 a year (your floor is $72,800)
+[15:47:26]   match  75%  Distributed Resources Operations Engineer @ nyiso — Industrial engineering background aligns well with systems operations and technical procedures, thou
+[15:47:26]   match  70%  Application Analyst @ brownhealth — Meets educational requirements and technical programming skills, but lacks the formal 1 year of dedi
+[15:47:26]   match  50%  Shift Operations Coordinator - US Remote @ perfectserve — Primarily a contact center support role requiring specific customer service management experience th
+[15:47:26]   match  65%  Product Marketing Specialist @ Pilatus Aircraft USA Ltd — Requires an engineering degree and strong analytical skills, but lacks the mandatory FAA Private Pil
+[15:47:26]   match  20%  Regional Leader, Data Center Operations @ tensorwave — Requires 10+ years of data center operations experience and 5+ years managing managers, which far ex
+[15:47:26] → Product Strategy Associate @ point72 (score 18, match 65%)
+[15:47:48]       step 1: 29 fields (17 required)
+[15:47:49]       (writer answered 'In which language(s) are you fluent (written) other than Eng' -> 'Spanish')
+[15:47:49]       (writer answered 'Privacy *' -> 'No')
+[15:47:49]       (writer answered 'In which language(s) are you fluent (spoken) other than Engl' -> 'Spanish')
+[15:48:14]       email: the site asked for a security code after Submit; reading it from the application inbox
+[15:48:23]       mail: found 'Security code for your application to Point72'
+[15:48:28]     ✓ applied (1.0 min)
+[15:48:35] → Distributed Resources Operations Engineer @ nyiso (score 37, match 75%)
+[15:48:53]       step 1: 17 fields (10 required)
+[15:49:13]       email: the site asked for a security code after Submit; reading it from the application inbox
+[15:49:22]       mail: found 'Security code for your application to New York ISO'
+[15:49:27]     ✓ applied (0.9 min)
+[15:49:34] → Application Analyst @ brownhealth (score 38, match 70%)
+[15:49:36]       (opening Workday's application form directly)
+[15:49:39]       (account page: creating the account / signing in)
+[15:49:39]       account: creating one on brownhealth.wd12.myworkdayjobs.com with delgado@alumni.usc.edu
+[15:49:43]       account: created
+[15:49:46]       1/6 My Information: 18 fields (12 required)
+[15:49:54]       2/6 My Experience: 10 fields (4 required)
+[15:50:10]       3/6 Application Questions: 10 fields (10 required)
+[15:50:23]       4/6 Voluntary Disclosures: 5 fields (4 required)
+[15:50:28]       5/6 Self Identify: 7 fields (6 required)
+[15:50:35]       Review: submitting
+[15:50:37]     ✓ applied (1.1 min)
+[15:50:44] → Communications Coordinator @ dsstpublicschools (score 34)
+[15:50:47]     ✗ skipped: above entry level: senior (requires 10+ yrs)
+[15:50:47] → Product Marketing Specialist @ Pilatus Aircraft USA Ltd (score 12, match 65%)
+[15:51:02]       (résumé given to the site's 'apply with resume' box first)
+[15:51:50]       step 1: 93 fields (59 required)
+[15:52:57]       step 2: 3 fields (3 required)
+[15:53:14]       step 3: 4 fields (0 required)
+[15:53:28]       step 4: 2 fields (1 required)
+[15:53:30]     ✓ applied (2.7 min)
+[15:53:31]   ✗ Analyst, Client Services & Operations @ galaxydigitalservices: the posting is closed (no time spent on it)
+[15:53:31]   ✗ Executive Assistant @ openloophealth: above entry level: mid (requires 3+ yrs)
+[15:53:33]   match  60%  Product Specialist, Models & Templates @ comfy-org — The candidate has strong technical and workflow design skills, but lacks deep daily experience speci
+[15:53:33]   match  50%  Enterprise Data Warehouse Engineer (DOL) @ horizonindustrieslimited — The role requires senior-level technical lead experience in enterprise data warehousing, which excee
+[15:53:33]   match  40%  Payroll Implementation/Support (Associate Practitioner, Practitioner) @ livinghr — This is a freelance/contract talent community role requiring specialized payroll and HR platform exp
+[15:53:33]   match  40%  HR Tech Implementation (Associate Practitioner, Practitioner) @ livinghr — This is a freelance/contract HR tech implementation role requiring specific platform certifications 
+[15:53:33]   match  82%  Sustainability Associate @ cc — A strong match for an industrial engineering graduate looking for a sustainability, analytics, and o
+[15:53:36] → Product Specialist, Models & Templates @ comfy-org (score 16, match 60%)
+[15:53:43]       step 1: 7 fields (6 required)
+[15:55:39]     (on your apply-by-hand list: the site's human check held the submit)
+[15:55:39]     ? submitted but NOT confirmed (will not retry; checked the inbox too): no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' LinkedIn profile Are you ok working in-person in San Francisco? Yes No Do you require visa sponsorship? (We do sponsor when applicable) Y
+[15:55:46] → Sales Analyst @ bgfoods (score 38)
+[15:55:50]     ✗ skipped: the posting is closed
+[15:55:50] → Sustainability Associate @ cc (score 36, match 82%)
+[15:56:08]       step 1: 30 fields (20 required)
+[15:56:08]       ? unanswered: 'I understand that any position with SEI is contingent on a satisfactory comprehensive back' kind=combobox options=['I understand']
+[15:56:08]     ✗ skipped: can't truthfully answer required: I understand that any position with SEI is contingent on a s
+[15:56:08]   ✗ Community Partnerships Coordinator, Wholesale Food Distribution @ GrowNYC: pays too little: tops out near $55,000 a year (your floor is $72,800)
+[15:56:09]   ✗ Production Support Engineer – Enterprise Cryptography Platforms @ neweratech: above entry level: mid (requires 5+ yrs)
+[15:56:09]   ✗ Portfolio Associate, Place Matters @ bluemeridian: above entry level: mid (requires 3+ yrs)
+[15:56:09]   ✗ Administrative Coordinator, Wholesale Food Distribution @ GrowNYC: pays too little: tops out near $58,000 a year (your floor is $72,800)
+[15:56:10]   ✗ Patient Review Coordinator  (Remote - Work From Home) @ Lumata Health, Inc.: pays too little: tops out near $48,880 a year (your floor is $72,800)
+[15:56:11]   match  55%  Agency Intake Coordinator @ Accra — same role at this employer, checked before: Office role with degree preference, but missing preferre
+[15:56:11]   ✗ Assistant Buyer @ renttherunway: the posting is closed (no time spent on it)
+[15:56:14]   match  50%  Marketing & Communications Specialist @ artefact — Marketing and communications role lacks the candidate's core industrial engineering and operations b
+[15:56:14]   match  58%  F&O Administrator @ nutrabolt — ERP systems administration requires specific multi-year D365 experience the new graduate lacks.
+[15:56:14]   match  45%  HR Generalist @ tempurpedic — HR generalist position requires direct HR program experience missing from the engineering profile.
+[15:56:14]   match  40%  Colo Facility Operations Leader @ tensorwave — Senior facility operations leader role requires 10+ years of critical facilities experience, far abo
+[15:56:14]   match  55%  Talent Acquisition and Recruiting (Associate Practitioner or Practitioner) @ livinghr — Recruiting and talent acquisition contract role does not align with the candidate's operations and e
+[15:56:14] → Claim Central Coordinator @ imafinancialgroup (score 34)
+[15:56:25]     ✗ skipped: not open to you: internship / summer program
+[15:56:25]   ✗ Facilities Assistant @ metropolitancommercialbank: the posting is closed (no time spent on it)
+[15:56:27]   ✗ Office Assistant @ Centennial Mental Health Center Inc.: pays too little: tops out near $39,146 a year (your floor is $72,800)
+[15:56:27]   ✗ Donor Relations Specialist @ vitalant: pays too little: tops out near $42,848 a year (your floor is $72,800)
+[15:56:27]   ✗ HR Technology & Analytics Specialist @ mineralystherapeutics: the posting is closed (no time spent on it)
+[15:56:28]   ✗ Grant Writer (Contract) @ The Humane Society of Rochester and Monroe Co: pays too little: tops out near $62,400 a year (your floor is $72,800)
+[15:56:31]   match  45%  D365 Security & Governance Administrator @ nutrabolt — Requires 3+ years of specialized D365 F&O security and governance experience, which exceeds the cand
+[15:56:31]   match  75%  Regulatory Compliance Support @ cni — Good match for an entry-level compliance and administrative support role requiring a Bachelor's degr
+[15:56:31]   match  40%  Medical CSR - Quality Assurance Team - Centennial CO @ J&B Medical Supply Co Inc — Requires 2+ years of specific medical billing, coding, and healthcare insurance customer service exp
+[15:56:31]   match  50%  Support Specialist - Tier 1 - US Remote @ perfectserve — Hourly tech support role below the salary preference threshold and focused on shift-based customer t
+[15:56:31]   match  65%  Temp to Perm - Bilingual Receptionist/Administrative Assistant; Account Services @ Contract Pharmacal Corp — Solid fit utilizing bilingual skills and administrative background, though reception duties lean sli
+[15:56:31] → Technical Applications Specialist - Dharmacon @ revvity (score 16)
+[15:56:36]     … waits for a later run (no match check available now and its keyword score is under 90)
+[15:56:37] → Regulatory Compliance Support @ cni (score 12, match 75%)
+[15:56:40]       (opening Workday's application form directly)
+[15:56:43]       (account page: creating the account / signing in)
+[15:56:43]       account: creating one on cni.wd503.myworkdayjobs.com with delgado@alumni.usc.edu
+[15:56:48]       account: Workday answered with its sign-in form and no message: signing in
+[15:56:48]       account: signing in on cni.wd503.myworkdayjobs.com
+[15:56:56]       1/5 My Information: 15 fields (12 required)
+[15:57:05]       My Information (try 2): Workday said ["Error: The field What's their name or email address? is required and must have a value.", "Error-What's their name or email address? The field What's their name or email address? is required and must have a value."]; redoing ["What's their name or email add"]
+[15:57:08]       2/5 My Experience: 2 fields (1 required)
+[15:57:22]       (writer answered 'Are you age 18 or over?*' -> 'Yes')
+[15:57:22]       3/5 Application Questions: 11 fields (10 required)
+[15:57:25]       ! nothing was picked in 'Do you have a security clearance, and if so what t' (wanted 'None'; choices: ['Select One', 'None', 'DOD_Confidential', 'DOD_Secret', 'DOD_Top Secret', 'DOD_TS/SCI'])
+[15:57:35]       (writer answered "You answered 'Yes' to the previous question. Please choose t" -> 'I am authorized to work permanently in the country')
+[15:57:35]       Application Questions (try 2): Workday said ["Error: The field You answered 'Yes' to the previous question. Please choose the answer below which most accurately fits your situation. is required and must have a value.", "Error-You answered 'Yes' to the previous question. Please choose the answer below which most accurately fits your situation. The field You answered 'Yes' to the previous "]; redoing ["You answered 'Yes' to the prev", 'Do you have a security clearan']
+[15:57:36]       ! nothing was picked in 'Do you have a security clearance, and if so what t' (wanted 'None'; choices: ['Select One', 'None', 'DOD_Confidential', 'DOD_Secret', 'DOD_Top Secret', 'DOD_TS/SCI'])
+[15:57:42]       4/5 Voluntary Disclosures: 12 fields (10 required)
+[15:57:51]       Review: submitting
+[15:57:53]     ✓ applied (1.3 min)
+[15:57:54]   ✗ Workplace Design Coordinator @ stripe: not open to you: veterans / military program
+[15:57:57]   match  50%  Quality Control Inspector I @ repligen — The candidate is an industrial engineering graduate, but this is a hands-on 3rd-shift QC manufacturi
+[15:57:57]   match  40%  Prior Authorization Specialist - Prior Authorization - Full time @ aspenvalleyhealth — This is a healthcare administrative role requiring medical setting and prior authorization experienc
+[15:57:57]   match  30%  Recruiter, GTM @ rescale — The role requires 5+ years of full-cycle technical recruiting experience, which does not match the c
+[15:57:57]   match  45%  Field Service Engineer - New Jersey/East Coast @ Dynex Technologies — The position requires 3 to 5 years of field service engineering experience and heavy travel, exceedi
+[15:57:57]   match  45%  Bioprocess Associate I (Upstream) - Nights (Yellow) @ lottebiologicsusallc — This is a hands-on night-shift bioprocess manufacturing technician role rather than a professional e
+[15:57:57]   ✗ Phlebotomist / Administrative Assistant (Bryant Park) @ onemedical: pays too little: tops out near $54,080 a year (your floor is $72,800)
+[15:57:58]   ✗ PrEP Specialist (Req 101064) @ Whitney M Young Jr Health Center: above entry level: mid (requires 3+ yrs)
+[15:57:58] → Temp to Perm - Bilingual Receptionist/Administrative Assistant; Account Services @ Contract Pharmacal Corp (score 22, match 65%)
+[15:58:16]       step 1: 27 fields (13 required)
+[15:58:46]       step 2: 39 fields (23 required)
+[15:58:53]       step 3: 4 fields (3 required)
+[15:58:57]     ✓ applied (1.0 min)
+[15:58:57]   ✗ Associate Scientist Microbiology, QC Client Services @ lottebiologicsusallc: above entry level: mid (requires 3+ yrs)
+[15:58:58]   ✗ Associate Scientist, Microbiology, QC Client Services @ lottebiologicsusallc: above entry level: mid (requires 3+ yrs)
+[15:58:58]   ✗ New Business Leader @ plaid: the posting is closed (no time spent on it)
+[15:58:58]   ✗ Float Phlebotomist / Administrative Assistant (Columbus Circle) @ onemedical: pays too little: tops out near $57,720 a year (your floor is $72,800)
+[15:58:59]   ✗ Float Phlebotomist / Administrative Assistant (Flatiron) @ onemedical: pays too little: tops out near $57,720 a year (your floor is $72,800)
+[15:58:59]   ✗ Behavior Support Specialist @ Ibero: above entry level: mid (requires 5+ yrs)
+[15:59:00]   ✗ Client Services Associate, Home Care @ bayada: pays too little: tops out near $62,000 a year (your floor is $72,800)
+[15:59:01]   ✗ INTAKE SPECIALIST @ Catholic Charities Family and Community Services: pays too little: tops out near $49,920 a year (your floor is $72,800)
+[15:59:01]   ✗ Float Phlebotomist / Administrative Assistant (Cobble Hill) @ onemedical: pays too little: tops out near $57,720 a year (your floor is $72,800)
+[15:59:02]   ✗ Float Phlebotomist / Administrative Assistant (Park Slope) @ onemedical: pays too little: tops out near $57,720 a year (your floor is $72,800)
+[15:59:02]   ✗ Float Phlebotomist / Administrative Assistant (White Plains) @ onemedical: pays too little: tops out near $57,720 a year (your floor is $72,800)
+[15:59:03]   match  20%  Direct Support Professional-Adult Day Program @ cfdsny — same role at this employer, checked before: Direct support human services role paying below the sala
+[15:59:03]   match  20%  INTAKE & CASE MANAGEMENT SPECIALIST @ Catholic Charities Family and Community Services — same role at this employer, checked before: Social work and case management role requiring substance
+[15:59:04]   ✗ Assistant Project Manager @ oakmi: above entry level: mid (requires 3+ yrs)
+[15:59:04]   ✗ Underwriting Analyst @ finix: above entry level: mid (requires 3+ yrs)
+[15:59:09]   ✗ FP&A Analyst @ venusaero: above entry level: mid (requires 3+ yrs)
+[15:59:12]   match  30%  Web Designer (Contract) @ comfy-org — Requires heavy professional software engineering and web design portfolio experience which does not 
+[15:59:12]   match  40%  Processing Lab Technician @ curaleaf — Manufacturing lab technician role paying hourly ($53k annualized), below the professional office rol
+[15:59:12]   match  75%  Project Coordinator @ vergesense — Good match for remote project coordination and administrative support using Google Workspace and pro
+[15:59:12]   match  92%  Project Engineer @ oakmi — Strong match for a construction Project Engineer requiring an Engineering degree and construction co
+[15:59:12]   match  78%  Associate, Content Partnerships @ canvasww — Good match for an entry-level business operations and coordination role requiring a Bachelor's degre
+[15:59:13] → Project Coordinator @ vergesense (match 75%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[15:59:13] → Project Engineer @ oakmi (match 92%): on your apply-by-hand list (bamboohr asks every applicant to pass a human check)
+[15:59:13] → Associate, Content Partnerships @ canvasww (match 78%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[15:59:13]   ✗ Estimator @ oakmi: above entry level: mid (requires 5+ yrs)
+[15:59:15]   match  35%  Remote Travel Coordinator (Work From Anywhere) @ destinationknot — same role at this employer, checked before: same role at this employer, checked before: This is a co
+[15:59:18]   match  78%  Philanthropy Coordinator @ ppfa — Matches the administrative and project coordination requirements well with a relevant bachelor's deg
+[15:59:18]   match  52%  Compliance Specialist @ ameripharma — Requires specific healthcare and regulatory compliance experience that the candidate lacks.
+[15:59:18]   match  45%  Job Development Coordinator-Denver Metro @ samplesupports — Focuses on social services and vocational support rather than the candidate's engineering and busine
+[15:59:18] → Philanthropy Coordinator @ ppfa (match 78%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[15:59:18] → Compliance Specialist @ ameripharma (match 52%): on your apply-by-hand list (bamboohr asks every applicant to pass a human check)
+[15:59:19] Résumé checks this run: 42 (13 passed) in 8 calls. Free writer allowance used today: groq 33k/195k tokens (+4k served from its cache, not counted); groq-20b 17k/195k tokens (+1k served from its cache, not counted); groq-qwen 13k/195k tokens; gemini-lite 18/480 requests (+2k served from its cache, not counted); gemini-flash 0/18 requests; github-mini 3/140 requests (off this run); github-big 3/45 requests (off this run)
+[15:59:19] Summary: 6 applied, 14 skipped, 29 low_score, 37 filtered. Report: /home/runner/work/autoapply/autoapply/reports/2026-12-19.md
+[15:59:19]   by site  greenhouse: 7 skipped, 2 applied
+[15:59:19]   by site  workday: 4 skipped, 2 applied, 1 manual
+[15:59:19]   by site  ashby: 2 manual, 2 skipped
+[15:59:19]   by site  paylocity: 2 applied, 1 skipped
+[15:59:19]   by site  lever: 3 manual
+[15:59:19]   by site  bamboohr: 2 manual
