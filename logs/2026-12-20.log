@@ -935,3 +935,416 @@
 [09:47:41] Scored 0 new roles: 0 candidates for the résumé check, 0 with nothing going for them, 0 filtered out by title/location (finding and scoring took 0.6 min)
 [09:47:42] 0 jobs queued: 0 already matched to your résumé, 0 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 497 now
 [09:47:42] Summary: nothing new. Report: /home/runner/work/autoapply/autoapply/reports/2026-12-20.md
+[10:12:30] === autoapply run (LIVE) build 2026-12-02-a ===
+[10:12:31] Writer: essays, cover letters and unusual multiple-choice questions use github-big, github-mini, groq, groq-20b, groq-qwen, gemini-lite (free tiers, in that order); résumé-match checks use gemini-flash, gemini-lite, groq-20b, groq-qwen (at most this part of a shared model's day: gemini-lite 60%, groq-20b 25%, groq-qwen 25%); not used: cerebras (no CEREBRAS_API_KEY), mistral (no MISTRAL_API_KEY)
+[10:12:31] mail: logged in to delgado@alumni.usc.edu OK
+[10:14:35] Discovering jobs…
+[10:16:22]   greenhouse/airbnb: 189 open roles
+[10:16:22]   greenhouse/figma: 152 open roles
+[10:16:22]   greenhouse/robinhood: 215 open roles
+[10:16:22]   greenhouse/databricks: 745 open roles
+[10:16:22]   greenhouse/anthropic: 727 open roles
+[10:16:22]   greenhouse/coinbase: 221 open roles
+[10:16:22]   greenhouse/lyft: 141 open roles
+[10:16:22]   greenhouse/pinterest: 129 open roles
+[10:16:22]   greenhouse/reddit: 175 open roles
+[10:16:22]   greenhouse/twilio: 103 open roles
+[10:16:22]   greenhouse/cloudflare: 560 open roles
+[10:16:22]   greenhouse/datadog: 392 open roles
+[10:16:22]   greenhouse/mongodb: 455 open roles
+[10:16:22]   greenhouse/elastic: 323 open roles
+[10:16:22]   greenhouse/gitlab: 228 open roles
+[10:16:22]   greenhouse/asana: 116 open roles
+[10:16:22]   greenhouse/okta: 331 open roles
+[10:16:22]   greenhouse/samsara: 312 open roles
+[10:16:22]   greenhouse/affirm: 218 open roles
+[10:16:22]   greenhouse/brex: 283 open roles
+[10:16:22]   greenhouse/flexport: 226 open roles
+[10:16:22]   greenhouse/oscar: 166 open roles
+[10:16:22]   greenhouse/spacex: 3584 open roles
+[10:16:22]   greenhouse/toast: 306 open roles
+[10:16:22]   greenhouse/verkada: 361 open roles
+[10:16:22]   greenhouse/scaleai: 152 open roles
+[10:16:22]   greenhouse/lucidmotors: 608 open roles
+[10:16:22]   greenhouse/holderconstruction: 294 open roles
+[10:16:22]   greenhouse/rocketlab: 560 open roles
+[10:16:22]   greenhouse/carvana: 1482 open roles
+[10:16:22]   greenhouse/roblox: 257 open roles
+[10:16:22]   greenhouse/stripe: 741 open roles
+[10:16:22]   greenhouse/doordashusa: 388 open roles
+[10:16:22]   greenhouse/aloyoga: 421 open roles
+[10:16:22]   greenhouse/thenewyorktimes: 123 open roles
+[10:16:22]   greenhouse/janestreet: 214 open roles
+[10:16:22]   greenhouse/onemedical: 290 open roles
+[10:16:22]   greenhouse/gomotive: 183 open roles
+[10:16:22]   greenhouse/reformation: 133 open roles
+[10:16:22]   greenhouse/riotgames: 191 open roles
+[10:16:22]   greenhouse/scopely: 154 open roles
+[10:16:22]   greenhouse/voyagertechnologiesinc: 212 open roles
+[10:16:22]   greenhouse/trueanomalyinc: 198 open roles
+[10:16:22]   greenhouse/merceradvisors: 104 open roles
+[10:16:22]   greenhouse/charliehealth: 285 open roles
+[10:16:22]   greenhouse/trace3: 100 open roles
+[10:16:22]   greenhouse/grafanalabs: 104 open roles
+[10:16:22]   greenhouse/vailclinicincdbavailhealthhospital: 108 open roles
+[10:16:22]   greenhouse/fivetran: 168 open roles
+[10:16:22]   greenhouse/olsson: 339 open roles
+[10:16:22]   greenhouse/relativity: 346 open roles
+[10:16:22]   greenhouse/blankstreet: 113 open roles
+[10:16:22]   greenhouse/icapitalnetwork: 219 open roles
+[10:16:22]   greenhouse/lpc: 111 open roles
+[10:16:22]   greenhouse/braze: 377 open roles
+[10:16:22]   greenhouse/addepar1: 106 open roles
+[10:16:22]   greenhouse/divergent: 145 open roles
+[10:16:22]   greenhouse/vardaspace: 116 open roles
+[10:16:22]   greenhouse/vast: 204 open roles
+[10:16:22]   greenhouse/cookunity: 134 open roles
+[10:16:22]   greenhouse/fanaticscollectibles: 198 open roles
+[10:16:22]   greenhouse/canonical: 320 open roles
+[10:16:22]   greenhouse/betterhelp: 101 open roles
+[10:16:22]   greenhouse/adyen: 207 open roles
+[10:16:22]   greenhouse/thetradedesk: 154 open roles
+[10:16:22]   greenhouse/agency: 817 open roles
+[10:16:22]   greenhouse/innodatainc: 122 open roles
+[10:16:22]   greenhouse/prolificacademicltd: 4291 open roles
+[10:16:22]   greenhouse/sumup: 325 open roles
+[10:16:22]   greenhouse/skdse: 192 open roles
+[10:16:22]   greenhouse/nerostechnologies: 105 open roles
+[10:16:22]   greenhouse/bakerhicks: 130 open roles
+[10:16:22]   greenhouse/precisionmedicinegroup: 137 open roles
+[10:16:22]   greenhouse/hellofresh: 341 open roles
+[10:16:22]   greenhouse/asm: 541 open roles
+[10:16:22]   greenhouse/altentechnologyusa: 252 open roles
+[10:16:22]   greenhouse/natera: 200 open roles
+[10:16:22]   greenhouse/quince: 147 open roles
+[10:16:22]   greenhouse/dhpace: 416 open roles
+[10:16:22]   greenhouse/block: 178 open roles
+[10:16:22]   greenhouse/celonis: 251 open roles
+[10:16:22]   greenhouse/nebius: 319 open roles
+[10:16:22]   greenhouse/alixpartners: 147 open roles
+[10:16:22]   greenhouse/apexcompanies: 153 open roles
+[10:16:22]   greenhouse/alphasense: 161 open roles
+[10:16:22]   greenhouse/alfredbeneschco: 130 open roles
+[10:16:22]   greenhouse/anthromededucation: 113 open roles
+[10:16:22]   greenhouse/axiomtalentplatform: 193 open roles
+[10:16:22]   greenhouse/bybit: 171 open roles
+[10:16:22]   greenhouse/cannondesign: 119 open roles
+[10:16:22]   greenhouse/comprehensivemobilecare: 272 open roles
+[10:16:22]   greenhouse/coreweave: 329 open roles
+[10:16:22]   greenhouse/powerx: 126 open roles
+[10:16:22]   greenhouse/qualtrics: 212 open roles
+[10:16:22]   greenhouse/reolink: 122 open roles
+[10:16:22]   greenhouse/resultspt: 236 open roles
+[10:16:22]   greenhouse/castrol: 170 open roles
+[10:16:22]   greenhouse/allybehaviorcenters: 228 open roles
+[10:16:22]   greenhouse/alnylampharmaceuticals: 100 open roles
+[10:16:22]   greenhouse/atoms: 136 open roles
+[10:16:22]   greenhouse/avepoint: 282 open roles
+[10:16:22]   greenhouse/bestversionmedia: 1048 open roles
+[10:16:22]   greenhouse/danielshealth: 110 open roles
+[10:16:22]   greenhouse/gibsondunn: 111 open roles
+[10:16:22]   greenhouse/high-volume: 245 open roles
+[10:16:22]   greenhouse/karmanspacedefense: 286 open roles
+[10:16:22]   greenhouse/kokuateacher: 104 open roles
+[10:16:22]   greenhouse/feverup: 588 open roles
+[10:16:22]   lever/palantir: 315 open roles
+[10:16:22]   lever/veeva: 872 open roles
+[10:16:22]   lever/jobgether: 3583 open roles
+[10:16:22]   lever/flynncompanies: 115 open roles
+[10:16:22]   lever/gopuff: 759 open roles
+[10:16:22]   lever/buckmason: 251 open roles
+[10:16:22]   lever/arcteryx.com: 190 open roles
+[10:16:22]   lever/thinkahead: 115 open roles
+[10:16:22]   lever/solidcore: 289 open roles
+[10:16:22]   lever/zoox: 273 open roles
+[10:16:22]   lever/crypto: 105 open roles
+[10:16:22]   lever/Aprio: 169 open roles
+[10:16:22]   lever/amityfdn: 100 open roles
+[10:16:22]   lever/boxlunch: 4645 open roles
+[10:16:22]   lever/rws: 134 open roles
+[10:16:22]   lever/weloglobal: 447 open roles
+[10:16:22]   lever/xsolla: 183 open roles
+[10:16:22]   ashby/ramp: 183 open roles
+[10:16:22]   ashby/notion: 172 open roles
+[10:16:22]   ashby/openai: 904 open roles
+[10:16:22]   ashby/perplexity: 152 open roles
+[10:16:22]   ashby/temporal: 103 open roles
+[10:16:22]   ashby/plaid: 129 open roles
+[10:16:22]   ashby/zip: 110 open roles
+[10:16:22]   ashby/cohere: 135 open roles
+[10:16:22]   ashby/EliseAI: 122 open roles
+[10:16:22]   ashby/legora: 320 open roles
+[10:16:22]   ashby/fluidstack: 218 open roles
+[10:16:22]   workable/nogigiddy: 1822 open roles
+[10:16:22]   workable/suppliedtalent: 173 open roles
+[10:16:22]   workable/serenity-mental-health-centers: 371 open roles
+[10:16:22]   workable/pacific-health-group: 206 open roles
+[10:16:22]   workable/pm2cm: 125 open roles
+[10:16:22]   workable/behavior-frontiers: 118 open roles
+[10:16:22]   workable/pavago: 2623 open roles
+[10:16:22]   workable/rimkus: 176 open roles
+[10:16:22]   workable/continuum-resource-network: 133 open roles
+[10:16:22]   workable/intertek: 253 open roles
+[10:16:22]   workable/yugo: 119 open roles
+[10:16:22]   workable/volga-partners: 639 open roles
+[10:16:22]   workable/weekday-1: 1465 open roles
+[10:16:22]   workable/raydar: 894 open roles
+[10:16:22]   workable/keller-executive-search: 158 open roles
+[10:16:22]   workable/bask-health-1: 580 open roles
+[10:16:22]   workable/kurtgeiger: 134 open roles
+[10:16:22]   workable/g-mass: 162 open roles
+[10:16:22]   workable/elitecaremanagement: 172 open roles
+[10:16:22]   workable/turing-enterprise-inc: 269 open roles
+[10:16:22]   breezy/american-logistics-authority: 2762 open roles
+[10:16:22]   smartrecruiters/equinox: 232 open roles
+[10:16:22]   smartrecruiters/boschgroup: 172 open roles
+[10:16:22]   smartrecruiters/sgs: 126 open roles
+[10:16:22]   smartrecruiters/redbull: 301 open roles
+[10:16:22]   smartrecruiters/AIRCommunities: 181 open roles
+[10:16:22]   smartrecruiters/uniteklearning: 150 open roles
+[10:16:22]   smartrecruiters/thewonderfulcompany: 140 open roles
+[10:16:22]   smartrecruiters/lewisassociates: 113 open roles
+[10:16:22]   smartrecruiters/publicstorage: 420 open roles
+[10:16:22]   greenhouse: 716 of 744 boards have openings (50044 roles)
+[10:16:22]   lever: 132 of 144 boards have openings (15024 roles)
+[10:16:22]   ashby: 107 of 114 boards have openings (4806 roles)
+[10:16:22]   workable: 175 of 189 boards have openings (13688 roles)
+[10:16:22]   bamboohr: 12 of 13 boards have openings (252 roles)
+[10:16:22]   recruitee: 2 of 2 boards have openings (52 roles)
+[10:16:22]   breezy: 6 of 6 boards have openings (2804 roles)
+[10:16:22]   smartrecruiters: 57 of 72 boards have openings (2317 roles)
+[10:16:22]   workday: 101 career sites left for the next search (Workday answered 3 times in a row with a Cloudflare bot check, which the bot never works around); they are read first then
+[10:16:22]   workday: 658 career sites answered with a bot check or 'too many requests' (nothing is done to get around a check); they are read first at the next search
+[10:16:22]   ! greenhouse/cpgroup: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/cp
+[10:16:22]   ! greenhouse/current81: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/cu
+[10:16:22]   ! greenhouse/cyluscybersecurity: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/cy
+[10:16:22]   ! greenhouse/datavant2: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/da
+[10:16:22]   ! greenhouse/datavations: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/da
+[10:16:22]   ! greenhouse/delfina: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/de
+[10:16:22]   ! greenhouse/digicert: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/di
+[10:16:22]   ! greenhouse/digimarc: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/di
+[10:16:22]   ! greenhouse/dispatchbio: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/di
+[10:16:22]   ! greenhouse/divergehealth: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/di
+[10:16:22]   ! greenhouse/dominodatalab: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/do
+[10:16:22]   ! greenhouse/dreamliveprospermgmt: 429 Client Error: Too Many Requests for url: https://boards-api.greenhouse.io/v1/boards/dr
+[10:16:22]   ! …and 646 more board errors
+[10:16:22]   agg/linkedin: 0 roles (cached)
+[10:16:22]   agg/remoteok: 16 roles (cached)
+[10:16:22]   agg/remotive: 0 roles (cached)
+[10:16:22]   agg/jicy: 13 roles (cached)
+[10:16:22]   agg/himalayas: 1 roles (cached)
+[10:16:22]   agg/wwr: 16 roles (cached)
+[10:16:22]   agg/themuse: 203 roles (cached)
+[10:16:22]   agg/adzuna: 0 roles (cached)
+[10:16:22]   agg/jooble: 0 roles (cached)
+[10:16:25]   agg/workablejobs: 94 fetched, 36 pass the title/location filter
+[10:16:25]   agg/arbeitnow: 900 fetched, 2 pass the title/location filter
+[10:16:26]   agg/workingnomads: 38 fetched, 2 pass the title/location filter
+[10:16:26]   agg/githublists: 356 fetched, 67 pass the title/location filter
+[10:16:35]   agg/builtin: 115 fetched, 78 pass the title/location filter
+[10:16:35]   agg/careerjet: 0 fetched, 0 pass the title/location filter
+[10:16:35]   agg/localfeed: 0 fetched, 0 pass the title/location filter
+[10:16:36]   agg/hnhiring: 3 fetched, 0 pass the title/location filter
+[10:16:37]   agg/jobboard: today's snapshot was already read (it changes once a day)
+[10:16:38] 83488 open roles, 3047 new
+[10:16:42]   ✓ 100  Finance Operations Analyst @ gibsondunn (Los Angeles; New York; Orange ) — title 'operations analyst' +50; keywords [vendor, inventory, lean, excel] +21; location 'la area' +30
+[10:16:42]   ✓  92  People Operations Coordinator  @ jumptrading (New York) — title 'operations coordinator' +50; keywords [process improvement, early career, continuous improvement, workflow] +35; location 'new york' +12; 'hris
+[10:16:42]   ✓  91  Inventory Analyst @ hoonigan (5670 Greenwood Plaza Blvd , Su) — title 'inventory' +39; keywords [process improvement, standard operating, optimization, workflow] +35; location 'colorado' +12; pay up to $95,000 +5
+[10:16:42]   ✓  90  Project Coordinator @ fortitudeminingllc (Hastings, Nebraska, United Sta) — title 'project coordinator' +50; keywords [construction, vendor, draw, scheduling] +24; location 'remote' +16
+[10:16:42]   ✓  85  Project Coordinator @ grey (New York, United States) — title 'project coordinator' +50; keywords [workflow, project management, lean, stakeholder] +18; location 'new york' +12; pay up to $85,000 +5
+[10:16:42]   ✓  81  Inventory Control Clerk @ karmanspacedefense (Huntington Beach, California) — title 'inventory' +34; keywords [inventory, lean, excel, procurement] +17; location 'la area' +30
+[10:16:42]   ✓  77  Facilities Coordinator @ gibsondunn (New York City) — title 'facilities' +43; keywords [vendor, lean, excel, inspection] +17; location 'new york' +12; pay up to $75,000 +5
+[10:16:42]   ✓  77  Project Performance Analyst @ gibsondunn (Century City; Dallas; Los Ange) — title 'analyst' +22; keywords [project management, vendor, stakeholder, excel] +20; location 'la area' +30; pay up to $85,000 +5
+[10:16:42]   ✓  77  Quality Documentation Specialist @ karmanspacedefense (Huntington Beach, California) — title 'quality' +30; keywords [vendor, supply chain, stakeholder, inspection] +17; location 'la area' +30
+[10:16:42]   ✓  77  Quality Inspector  @ karmanspacedefense (Brea, California) — title 'quality' +30; keywords [inventory, lean, excel, inspection] +17; location 'la area' +30
+[10:16:42]   ✓  77  Quality Inspector - 2nd Shift @ karmanspacedefense (Huntington Beach, California) — title 'quality' +30; keywords [inventory, lean, excel, inspection] +17; location 'la area' +30
+[10:16:42]   ✓  74  Quality Inspector - 2nd Shift @ karmanspacedefense (South El Monte, California) — title 'quality' +30; keywords [continuous improvement, draw, inspection, documentation] +14; location 'la area' +30
+[10:16:42]   ✓  73  Procurement Coordinator @ cipherminingtechnologiesinc (Denver, CO) — title 'procurement' +39; keywords [construction, workflow, project management, stakeholder] +22; location 'denver' +12
+[10:16:42]   ✓  70  Pricing Analyst @ gibsondunn (Century City; Houston; Los Ang) — title 'analyst' +22; keywords [vendor, stakeholder, excel, ownership] +13; location 'la area' +30; pay up to $90,000 +5
+[10:16:42]   ✓  66  Conflict Analyst @ gibsondunn (Century City; Dallas; Denver; ) — title 'analyst' +22; keywords [data analysis, vendor, excel, ownership] +14; location 'la area' +30
+[10:16:42]   ✓  66  Quality Administrator @ karmanspacedefense (South El Monte, California) — title 'quality' +30; keywords [inspection, documentation] +6; location 'la area' +30
+[10:16:42]   ✓  66  Quality Documentation Specialist  @ karmanspacedefense (Huntington Beach, California) — title 'quality' +30; keywords [inspection, documentation] +6; location 'la area' +30
+[10:16:42]   ✓  65  Production Control Planner  @ karmanspacedefense (Huntington Beach, California) — keywords [process improvement, production planning, workflow, cross-functional] +35; location 'la area' +30
+[10:16:42]   ✓  63  Social Media Coordinator, TikTok & Video @ cabiclothing (Long Beach, California) — title 'coordinator' +22; keywords [sop, excel, scheduling] +11; location 'la area' +30
+[10:16:42]   ✓  60  Quality Inspector - 1st Shift- Contingent @ karmanspacedefense (Brea, California) — title 'quality' +30; location 'la area' +30
+[10:16:42]   ✓  57  Used Electronics Buyer @ creatorsworkhere (New York, NY) — title 'buyer' +32; keywords [inventory, excel, ownership, documentation] +13; location 'new york' +12
+[10:16:42]   ✓  57  Retention and Disposition Coordinator  @ gibsondunn (Dallas; Denver; Houston) — title 'coordinator' +22; keywords [workflow, vendor, stakeholder, draw] +23; location 'denver' +12
+[10:16:42]   ✓  56  Digital Marketing Coordinator @ five9 (United States (Remote)) — title 'coordinator' +22; keywords [cross-functional, stakeholder, excel, documentation] +13; location 'remote' +16; pay up to $108,100 +5
+[10:16:42]   ✓  56  Lateral Conflicts Analyst @ gibsondunn (New York; Washington, D.C.) — title 'analyst' +22; keywords [project management, vendor, excel, ownership] +17; location 'new york' +12; pay up to $90,000 +5
+[10:16:42]   ✓  52  Asset Management Analyst, Origination @ cipherminingtechnologiesinc (New York, NY) — title 'asset manag' +35; keywords [construction] +5; location 'new york' +12
+[10:16:42]   ✓  52  Blockchain Analyst (US) @ incadigitalinc (United States (Remote)) — title 'analyst' +22; keywords [workflow, data analysis, stakeholder, sql] +14; location 'remote' +16
+[10:16:42]   ✓  49  Junior Project Manager @ feverup (New York) — title 'project manager' +30; keywords [project management, data-driven] +7; location 'new york' +12
+[10:16:42]   ✓  48  Production Technician @ karmanspacedefense (Huntington Beach, California) — keywords [continuous improvement, lean, draw, inspection] +18; location 'la area' +30
+[10:16:42]   ✓  48  Production Technician - 2nd shift @ karmanspacedefense (Huntington Beach, California) — keywords [continuous improvement, lean, draw, inspection] +18; location 'la area' +30
+[10:16:42]   ✓  48  Production Technician - 2nd shift @ karmanspacedefense (Huntington Beach, California) — keywords [continuous improvement, lean, draw, inspection] +18; location 'la area' +30
+[10:16:42]   ✓  44  Estimator @ karmanspacedefense (South El Monte, California) — keywords [continuous improvement, draw, excel, documentation] +14; location 'la area' +30
+[10:16:42]   ✓  38  Conflicts Coordinator @ gibsondunn (Century City; Dallas; Houston;) — title 'coordinator' +22; keywords [vendor, excel, ownership] +10; location 'la area' +30; asks 5+ yrs -24
+[10:16:42]   ✓  34  Multi-Intensive Autism Program (MI-A) Support – Up to $220 daily @ kokuateacher (Denver, CO) — title 'program' +22; location 'denver' +12
+[10:16:42]   ✓  27  Customer Service Associate @ creatorsworkhere (New York, NY) — keywords [process improvement, excel, ownership, documentation] +15; location 'new york' +12
+[10:16:42]   ✓  25  Quality & Reliability Engineer @ frontlinewildfire (Los Angeles, CA (Remote)) — title 'quality' +30; keywords [inspection, ownership] +6; location 'la area' +30; pay up to $170,000 +5; pay starts at $145,000, far above your target
+[10:16:42]   ✓  25  Strategy & Operations @ generalgalactic (El Segundo, CA) — title 'strategy & operations' +43; keywords [startup, ownership] +6; location 'la area' +30; pay up to $160,000 +5; pay starts at $110,000, far above 
+[10:16:42]   ✓  25  Design and Manufacturing Engineer (Spin Forming) @ karmanspacedefense (South El Monte, California) — title 'manufacturing' +28; keywords [continuous improvement, supply chain, lean, six sigma] +28; location 'la area' +30; pay up to $165,000 +5; pay st
+[10:16:42]   ✓  25  Associate Construction Project Manager @ lab37 (New York, NY) — title 'project manager' +30; keywords [construction, project management, vendor, inspection] +16; location 'new york' +12; 'healthcare' -15; pay up to
+[10:16:42]   ✓  22  Customer Service Associate - Used Trades @ creatorsworkhere (New York, NY) — keywords [spanish, ownership, documentation] +10; location 'new york' +12
+[10:16:42]   ✓  22  Billing Specialist @ gibsondunn (Dallas; New York; San Francisc) — keywords [vendor, excel, ownership] +10; location 'new york' +12
+[10:16:42]   ✓ … and 4 more new candidates (the 40 with the highest keyword score are listed)
+[10:16:42] Scored 49 new roles: 44 candidates for the résumé check, 5 with nothing going for them, 2986 filtered out by title/location (finding and scoring took 4.2 min)
+[10:16:42] 44 jobs queued: 0 already matched to your résumé, 44 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 497 now
+[10:16:43] Time for this run: 50 min in all (6809 of 1850 free Actions minutes used this month)
+[10:16:43] Accounts: ON (delgado@alumni.usc.edu)
+[10:17:03]   match  88%  Pricing Analyst @ gibsondunn — Strong match for a pricing and analytics role with an industrial engineering background and advanced
+[10:17:03]   match  60%  Finance Operations Analyst @ gibsondunn — Requires a minimum of two years of specific legal finance/billing experience, which is a stretch for
+[10:17:03]   match  85%  Project Coordinator @ grey — Great fit for an entry-level project coordination role with strong organizational and analytical ski
+[10:17:03]   match  78%  Estimator @ karmanspacedefense — Good match for estimating and technical review, leveraging engineering background and attention to d
+[10:17:03]   match  90%  Project Coordinator @ fortitudeminingllc — Excellent fit for a construction and facilities project coordinator role, matching degree, tools, an
+[10:17:03] → Pricing Analyst @ gibsondunn (score 70, match 88%)
+[10:17:19]       step 1: 33 fields (27 required)
+[10:17:19]       writer: github-big: HTTP 404 not a chat-completions reply ('OK\r\n')
+[10:17:19]       writer: github-mini: HTTP 404 not a chat-completions reply ('OK\r\n')
+[10:17:23]       (writer answered 'We value transparency and aim to ensure alignment early in t' -> 'Yes')
+[10:17:24]       (writer answered 'Have you ever been separated from a previous employer under ' -> 'No')
+[10:17:24]       (writer answered 'Certification and Consent:*' -> 'Yes, I have reviewed and I acknowledge, certify, a')
+[10:17:33]       writer: cover letter only 169 words, asking for a fuller letter
+[10:17:57]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:18:06]       mail: found 'Security code for your application to Gibson Dunn'
+[10:18:11]     ✓ applied (1.1 min)
+[10:18:15] → Finance Operations Analyst @ gibsondunn (score 100, match 60%)
+[10:18:31]       step 1: 33 fields (27 required)
+[10:18:33]       (writer answered 'We value transparency and aim to ensure alignment early in t' -> 'Yes')
+[10:18:34]       (writer answered 'Have you ever been separated from a previous employer under ' -> 'No')
+[10:18:35]       (writer answered 'Certification and Consent:*' -> 'Yes, I have reviewed and I acknowledge, certify, a')
+[10:19:02]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:19:13]       mail: found 'Security code for your application to Gibson Dunn'
+[10:19:19]     ✓ applied (1.1 min)
+[10:19:25] → Project Coordinator @ grey (score 85, match 85%)
+[10:19:36]       step 1: 21 fields (13 required)
+[10:19:36]       (writer answered 'Have you ever worked for a WPP Company? *' -> 'I have never worked for a WPP Company')
+[10:19:37]       (writer answered 'Privacy disclosure*' -> 'I have read the Privacy Notice')
+[10:19:52]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:20:05]       mail: found 'Security code for your application to GREY'
+[10:20:13]     ✓ applied (0.8 min)
+[10:20:19] → Estimator @ karmanspacedefense (score 44, match 78%)
+[10:20:22]     ✗ skipped: not open to you: needs a security clearance
+[10:20:22] → Project Coordinator @ fortitudeminingllc (score 90, match 90%)
+[10:20:31]       step 1: 18 fields (9 required)
+[10:20:44]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:20:53]       mail: found 'Security code for your application to Fortitude Mining, LLC'
+[10:20:58]     ✓ applied (0.6 min)
+[10:21:02]   match  80%  Project Performance Analyst @ gibsondunn — Strong analytical and project background fits well, though missing specific enterprise tools like Az
+[10:21:02]   match  90%  Procurement Coordinator @ cipherminingtechnologiesinc — Exceptional fit for an operations and procurement coordinator role in a data center/construction con
+[10:21:02]   match  75%  Strategy & Operations @ generalgalactic — Good generalist operator profile for a space startup, but lacks the specific 1+ year venture capital
+[10:21:02]   match  50%  Conflict Analyst @ gibsondunn — Requires 3-4 years of specific legal conflict analyst experience in a law firm, which the candidate 
+[10:21:02]   match  40%  Conflicts Coordinator @ gibsondunn — Requires 5 years of legal conflicts experience in a large firm, which exceeds the candidate's entry-
+[10:21:02] → Project Performance Analyst @ gibsondunn (score 77, match 80%)
+[10:21:17]       step 1: 33 fields (27 required)
+[10:21:20]       (writer answered 'We value transparency and aim to ensure alignment early in t' -> 'Yes')
+[10:21:20]       (writer answered 'Have you ever been separated from a previous employer under ' -> 'No')
+[10:21:21]       (writer answered 'Certification and Consent:*' -> 'Yes, I have reviewed and I acknowledge, certify, a')
+[10:21:50]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:21:58]       mail: found 'Security code for your application to Gibson Dunn'
+[10:22:03]     ✓ applied (1.0 min)
+[10:22:11] → Procurement Coordinator @ cipherminingtechnologiesinc (score 73, match 90%)
+[10:22:17]       step 1: 11 fields (7 required)
+[10:22:25]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:22:33]       mail: found 'Security code for your application to Cipher Digital'
+[10:22:38]     ✓ applied (0.5 min)
+[10:22:47] → Strategy & Operations @ generalgalactic (score 25, match 75%)
+[10:22:53]       step 1: 11 fields (8 required)
+[10:23:04]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:23:13]       mail: found 'Security code for your application to General Galactic'
+[10:23:18]     ✓ applied (0.5 min)
+[10:23:20]   match  85%  Associate Construction Project Manager @ lab37 — Strong match for construction project management, equipment installation, and contractor coordinatio
+[10:23:20]   match  75%  Quality Documentation Specialist @ karmanspacedefense — Good match for documentation and process coordination, though heavily weighted toward manufacturing/
+[10:23:20]   match  60%  Lateral Conflicts Analyst @ gibsondunn — Weak fit due to lack of specific legal conflicts analysis experience, though general analytical and 
+[10:23:20]   match  50%  Inventory Control Clerk @ karmanspacedefense — Weak fit as the role leans heavily into warehouse floor inventory handling and forklift operation ra
+[10:23:20]   match  70%  Asset Management Analyst, Origination @ cipherminingtechnologiesinc — Good match for real estate development, site diligence, and project tracking, though slightly light 
+[10:23:28] → Conflict Analyst @ gibsondunn (score 66, match 50%)
+[10:23:43]       step 1: 33 fields (27 required)
+[10:23:54]       (writer answered 'We value transparency and aim to ensure alignment early in t' -> 'Yes')
+[10:23:54]       (writer answered 'Have you ever been separated from a previous employer under ' -> 'No')
+[10:23:54]       (writer answered 'Certification and Consent:*' -> 'Yes, I have reviewed and I acknowledge, certify, a')
+[10:23:59]       writer: cover letter only 143 words, asking for a fuller letter
+[10:24:23]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:24:31]       mail: found 'Security code for your application to Gibson Dunn'
+[10:24:36]     ✓ applied (1.1 min)
+[10:24:43] → Associate Construction Project Manager @ lab37 (score 25, match 85%)
+[10:24:52]       step 1: 15 fields (6 required)
+[10:25:02]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:25:10]       mail: found 'Security code for your application to Lab37'
+[10:25:15]     ✓ applied (0.5 min)
+[10:25:20] → Quality Documentation Specialist @ karmanspacedefense (score 77, match 75%)
+[10:25:23]     ✗ skipped: not open to you: needs a security clearance
+[10:25:23] → Lateral Conflicts Analyst @ gibsondunn (score 56, match 60%)
+[10:25:38]       step 1: 33 fields (27 required)
+[10:25:49]       (writer answered 'We value transparency and aim to ensure alignment early in t' -> 'Yes')
+[10:25:54]       (writer answered 'Have you ever been separated from a previous employer under ' -> 'No')
+[10:25:56]       (writer answered 'Certification and Consent:*' -> 'Yes, I have reviewed and I acknowledge, certify, a')
+[10:26:15]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:26:23]       mail: found 'Security code for your application to Gibson Dunn'
+[10:26:29]     ✓ applied (1.1 min)
+[10:26:29]   match  75%  Quality Documentation Specialist  @ karmanspacedefense — same role at this employer, checked before: not open to you: needs a security clearance
+[10:26:35] → Inventory Control Clerk @ karmanspacedefense (score 81, match 50%)
+[10:26:37]     ✗ skipped: not open to you: needs a security clearance
+[10:26:37] → Quality Documentation Specialist  @ karmanspacedefense (score 66, match 75%)
+[10:26:40]     ✗ skipped: not open to you: needs a security clearance
+[10:26:40] → Asset Management Analyst, Origination @ cipherminingtechnologiesinc (score 52, match 70%)
+[10:26:46]       step 1: 11 fields (7 required)
+[10:26:54]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:27:02]       mail: found 'Security code for your application to Cipher Digital'
+[10:27:07]     ✓ applied (0.5 min)
+[10:27:08]   match  50%  Digital Marketing Coordinator @ five9 — same role at this employer, checked before: Weak fit because the candidate's background is in indust
+[10:27:11]   match  75%  Quality Administrator @ karmanspacedefense — Strong attention to detail and data background fit well, though missing specific formal quality mana
+[10:27:11]   match  50%  Design and Manufacturing Engineer (Spin Forming) @ karmanspacedefense — Requires 5+ years of manufacturing engineering experience, exceeding the candidate's new graduate st
+[10:27:11]   match  40%  Used Electronics Buyer @ creatorsworkhere — Retail electronics buying and evaluation role lacks the professional office profile and relevant ope
+[10:27:11]   match  60%  Blockchain Analyst (US) @ incadigitalinc — Strong data and scripting skills, but lacks the specific professional blockchain investigation and O
+[10:27:11]   match  82%  Production Control Planner  @ karmanspacedefense — Industrial engineering degree and supply chain/operations background align well with entry-level pro
+[10:27:12] → Quality Administrator @ karmanspacedefense (score 66, match 75%)
+[10:27:15]     ✗ skipped: not open to you: needs a security clearance
+[10:27:15] → Design and Manufacturing Engineer (Spin Forming) @ karmanspacedefense (score 25, match 50%)
+[10:27:18]     ✗ skipped: not open to you: needs a security clearance
+[10:27:18] → Blockchain Analyst (US) @ incadigitalinc (score 52, match 60%)
+[10:27:27]       step 1: 17 fields (10 required)
+[10:27:27]       (writer answered 'Are you fluent in English?*' -> 'Yes')
+[10:27:41]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:27:49]       mail: found 'Security code for your application to Inca Digital, Inc.'
+[10:27:54]     ✓ applied (0.6 min)
+[10:27:55]   match  40%  People Operations Coordinator  @ jumptrading — same role at this employer, checked before: The posting text is incomplete and appears to be a navig
+[10:27:57]   match  55%  Quality & Reliability Engineer @ frontlinewildfire — Requires 5+ years of quality/reliability engineering experience for deployed hardware, which exceeds
+[10:27:57]   match  75%  Inventory Analyst @ hoonigan — Good match for supply chain and analytical skills, though the 3-5 years experience requirement is a 
+[10:27:57]   match  20%  Social Media Coordinator, TikTok & Video @ cabiclothing — Role focuses on TikTok content creation and video production, which does not align with the candidat
+[10:27:57]   match  80%  Assistant Property Manager - Inkwell at Baseline ~ Broomfield, CO @ davisdevelopment — Strong fit given the candidate's extensive luxury property management and operations background.
+[10:27:57]   match  10%  Multi-Intensive Autism Program (MI-A) Support – Up to $220 daily @ kokuateacher — Substitute teaching role is not a salaried professional office job suitable for a new industrial eng
+[10:28:02] → Production Control Planner  @ karmanspacedefense (score 65, match 82%)
+[10:28:05]     ✗ skipped: pays too little: tops out near $62,400 a year (your floor is $72,800)
+[10:28:05] → Quality & Reliability Engineer @ frontlinewildfire (score 25, match 55%)
+[10:28:20]       step 1: 26 fields (19 required)
+[10:28:20]       (writer answered 'Have you personally owned hardware failure investigations, i' -> 'No, I do not have this experience.')
+[10:28:20]       (writer answered 'Do you have hands-on experience with both supplier/contract ' -> 'I have experience with neither.')
+[10:28:42]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:28:51]       mail: found 'Security code for your application to Frontline Wildfire Def'
+[10:28:56]     ✓ applied (0.8 min)
+[10:28:59] → Inventory Analyst @ hoonigan (score 91, match 75%)
+[10:29:09]       step 1: 17 fields (9 required)
+[10:29:09]       (writer answered 'How many years experience with SAP, WMS, Power BI, or simila' -> 'Less than 1')
+[10:29:20]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:29:28]       mail: found 'Security code for your application to Hoonigan'
+[10:29:34]     ✓ applied (0.6 min)
+[10:29:37]   match  30%  Grounds Specialist - The Elson Longmont - Longmont, CO @ davisdevelopment — Hands-on grounds maintenance role falling below professional office criteria.
+[10:29:37]   match  72%  Member Support Specialist @ fruitful — Strong customer and financial service orientation, though a slight shift from engineering.
+[10:29:37]   match  25%  Housekeeping Specialist - Inkwell at Baseline ~ Broomfield, CO @ davisdevelopment — Housekeeping and manual maintenance role below professional office criteria.
+[10:29:37]   match  40%  Customer Service Associate @ creatorsworkhere — Retail customer service role below professional business graduate standards.
+[10:29:37]   match  40%  Customer Service Associate - Used Trades @ creatorsworkhere — Retail customer service and order processing role below professional office standards.
+[10:29:42] → Assistant Property Manager - Inkwell at Baseline ~ Broomfield, CO @ davisdevelopment (score 18, match 80%)
+[10:29:51]       step 1: 15 fields (12 required)
+[10:30:03]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:30:12]       mail: found 'Security code for your application to Davis Development'
+[10:30:17]     ✓ applied (0.6 min)
+[10:30:26] → Member Support Specialist @ fruitful (score 19, match 72%)
+[10:30:34]       step 1: 14 fields (7 required)
+[10:30:35]       (writer answered 'What timezone are you in?*' -> 'MT')
+[10:30:45]       email: the site asked for a security code after Submit; reading it from the application inbox
+[10:30:53]       mail: found 'Security code for your application to Fruitful'
+[10:30:58]     ✓ applied (0.5 min)
+[10:31:05] Résumé checks this run: 33 (23 passed) in 6 calls. Free writer allowance used today: groq 21k/195k tokens (+12k served from its cache, not counted); groq-20b 18k/195k tokens (+16k served from its cache, not counted); groq-qwen 25k/195k tokens; gemini-lite 32/480 requests (+15k served from its cache, not counted); gemini-flash 0/18 requests; github-mini 1/140 requests (off this run); github-big 1/45 requests (off this run)
+[10:31:05] Summary: 16 applied, 1 skipped, 10 queued, 15 low_score, 2993 filtered. Report: /home/runner/work/autoapply/autoapply/reports/2026-12-20.md
+[10:31:05]   by site  greenhouse: 16 applied, 1 skipped
