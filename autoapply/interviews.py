@@ -985,6 +985,100 @@ def send_follow_up(cfg: dict, db, log=print, search=None, send=None, now: dateti
     return True
 
 
+STRIVE = {   # (2026-12-20) approved in chat: answer Strive Pharmacy's interview invitation (Facility Development Coordinator)
+    "id": "schedule-2026-12-20-strive",
+    "key": "greenhouse:strivepharmacy:5317273007",
+    "query": '"Strive" OR from:strivepharmacy.com',
+    "body": ("Thank you for reaching out about the Facility Development Coordinator role, and sorry for the slow reply. "
+             "I'd love to set up a time to talk.\n\n"
+             "I'm available weekdays after 4:15 PM MST, so any day this week or next from 4:15 to 7:00 works for me. "
+             "I'm happy to adjust if another time is easier for you.\n\n"
+             "Best,\nBrian Delgado-Ortega\n"),
+}
+
+
+def schedule_strive(cfg: dict, db, log=print, search=None, send=None, book_fn=None, now: datetime | None = None) -> str:
+    """Once, on a weekday during business hours: find Strive's interview invitation and answer it.
+    - a scheduling link in it: book the earliest open time inside your interview hours there (no email goes out);
+    - from a person: reply in their thread with the approved text, opening "Hi <first name>," (no greeting line at all
+      when their name can't be read from the sender, never "Hi there");
+    - no invitation found, a no-reply sender, a booking page it can't finish, or you already replied after their
+      invitation: nothing is sent and you're told why, with the link if there is one.
+    You get one email saying what happened."""
+    import os
+    import time as _t
+    from . import mailbox, outcomes
+    me = os.environ.get("IMAP_USER", "")
+    if not mailbox.configured() or not me or db.meta_get(STRIVE["id"], ""):
+        return ""
+    if not business_hours(now):
+        return ""
+    ensure(db)
+    srch = search or mailbox.search
+    since = _t.time() - 60 * 86400
+    try:
+        theirs = srch(since, STRIVE["query"], ("[Gmail]/All Mail", "[Gmail]/Spam"), max_n=60)
+        mine = srch(since, STRIVE["query"].replace('"Strive" OR from:', "to:"), ("[Gmail]/Sent Mail",), max_n=40)
+    except Exception as e:
+        log(f"  strive: inbox not read ({str(e)[:80]}), tried next run")
+        return ""
+    theirs = [m for m in theirs if parseaddr(m.get("from") or "")[1].lower() != me.lower()]
+    inv = [m for m in theirs if outcomes.classify(m.get("subject", ""), m.get("body", "")) == "interview"
+           or links(m)[0] or ASKS_TIMES.search(_plain(m.get("body") or ""))]
+    label = "Strive Pharmacy, Facility Development Coordinator"
+    key = STRIVE["key"]
+
+    def finish(result: str, subject: str, extra: str = "") -> str:
+        db.meta_set(STRIVE["id"], datetime.now().isoformat(timespec="seconds"))
+        db.conn.commit()
+        try:
+            (send or _send)(cfg, me, subject, f"{label}: {result}\n{extra}", new_thread=True)
+        except Exception:
+            pass
+        log(f"  strive: {result[:120]}")
+        return result
+
+    if not inv:
+        return finish("NEEDS YOU. Their interview invitation wasn't found in your mail, so nothing was sent.",
+                      "Strive interview: needs you")
+    m = max(inv, key=lambda x: x["ts"])
+    their = parseaddr(m.get("from") or "")[1].lower()
+    if any(x["ts"] > m["ts"] for x in mine):
+        return finish(f"held. You already replied to them after their invitation, so nothing was sent.",
+                      "Strive interview: already answered")
+    book_url, _ = links(m)
+    if book_url:
+        s, facts = settings(cfg), cfg.get("facts") or {}
+        try:
+            start, why = (book_fn or _book_in_own_browser)(book_url, s, facts, booked_times(db), log)
+        except Exception as e:
+            start, why = None, f"the scheduling page failed ({str(e).splitlines()[0][:80]})"
+        if start:
+            db.conn.execute("UPDATE jobs SET iv_state='scheduled' WHERE key=?", (key,))
+            db.conn.execute("INSERT OR REPLACE INTO interviews (msg_id, job_key, action, starts, at) VALUES (?,?,?,?,?)",
+                            (STRIVE["id"], key, "booked", start.isoformat(timespec="minutes"),
+                             datetime.now().isoformat(timespec="seconds")))
+            return finish(f"BOOKED {start.strftime('%a %b %-d, %-I:%M %p')} MST on their scheduling page.",
+                          "Strive interview booked", f"Page: {book_url}\n")
+        if NO_REPLY.search(their):
+            return finish(f"NEEDS YOU. Pick a time on their scheduling page ({why}): {book_url}",
+                          "Strive interview: needs you")
+    if NO_REPLY.search(their):
+        return finish(f"NEEDS YOU. The invitation came from a no-reply address ({their}), so there's no one to reply to.",
+                      "Strive interview: needs you")
+    first = _first_name(m.get("from") or "")
+    text = (f"Hi {first},\n\n" if first else "") + STRIVE["body"]
+    try:
+        (send or _send)(cfg, m.get("from") or "", m.get("subject") or "", text, m.get("message_id") or "",
+                        sender="Brian Delgado-Ortega")
+    except Exception as e:
+        return finish(f"NEEDS YOU. Sending failed ({str(e)[:60]}).", "Strive interview: needs you")
+    db.conn.execute("UPDATE jobs SET iv_state='replied' WHERE key=?", (key,))
+    note = f" (their booking page couldn't be finished, so your availability went by email instead)" if book_url else ""
+    return finish(f"sent your availability to {their}, as a reply to \"{(m.get('subject') or '')[:70]}\"{note}.",
+                  "Sent: Strive interview reply", f"\nWhat went out:\n\n{text}")
+
+
 # ------------------------------------------------------------------------------------------ one-off emails you approved
 ONE_OFF = {   # (2026-12-03) approved in chat; sent once from your inbox, on a weekday during business hours. {phone} comes from facts.phone in your private config.
     "id": "2026-12-03-audia",
