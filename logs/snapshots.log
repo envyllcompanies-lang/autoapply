@@ -5426,3 +5426,37 @@ label: No
   [button] SUBMIT APPLICATION
   text: We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or 
 
+=== 2026-12-21 03:14:30  unconfirmed  Commercial Field Engineer - Pre-sales @ coderabbit
+url: https://jobs.ashbyhq.com/coderabbit/a5fad4ec-46d4-4e6a-8383-fde5f772bca1/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: '<file> Replace or drag and drop here LinkedIn profile Location Will you now or in the future require CodeRabbit to sponsor your visa? Yes No Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Commercial Field Engineer - Pre-sales
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: LinkedIn profile
+  <input:text #31fc6ccf-b0ae-487e-9f2c-be4a2ff3957c required filled>
+label: Location
+  <input filled>
+  [button] 
+label: Will you now or in the future require CodeRabbit to sponsor your visa?
+  [button] Yes
+  [button] No
+  <input:checkbox name=d38228da-7868-4a18-9737-949774d531b6 question-unanswered>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
