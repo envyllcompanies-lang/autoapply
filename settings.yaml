@@ -68,20 +68,55 @@ search:
     - deployment strategist
     # (2026-10-27, 'more jobs in general') families your list did not include and does not exclude; sales development
     # and account executive stay out (your private exclude list names them). The résumé match still decides each job.
-    - recruiter
-    - recruiting
-    - talent acquisition
-    - human resources
-    - hr generalist
-    - hr assistant
     - people operations
     - executive assistant
     - administrative assistant
-    - office assistant
-    - accountant
-    - accounts payable
-    - accounts receivable
     - field service engineer
+    # (2026-12-20) retargeted to the current résumé: systems and process work, operations, analysis, automation and
+    # integrations, supply chain, construction and property operations. Recruiting, HR and accounting titles were taken
+    # out (the résumé no longer points there). The résumé match still decides each job.
+    - operations analyst
+    - operations coordinator
+    - operations associate
+    - operations specialist
+    - business operations
+    - strategy and operations
+    - product operations
+    - technical operations
+    - business analyst
+    - business systems analyst
+    - systems analyst
+    - process analyst
+    - process engineer
+    - industrial engineer
+    - data analyst
+    - reporting analyst
+    - workflow
+    - automation specialist
+    - automation analyst
+    - automation engineer
+    - integration specialist
+    - integrations
+    - ai operations
+    - ai implementation
+    - solutions analyst
+    - project coordinator
+    - program coordinator
+    - assistant project manager
+    - project analyst
+    - pmo
+    - supply chain
+    - planner
+    - scheduler
+    - procurement
+    - purchasing
+    - vendor management
+    - facilities coordinator
+    - property operations
+    - construction coordinator
+    - consulting analyst
+    - management consultant
+    - associate consultant
   titles_exclude_add:         # (2026-11-24) added to your private exclude list: behavior-therapy roles ('Board Certified Behavior
     - behavior analyst        # Analyst', 'Behavior Technician') matched 'analyst' / 'technician' and took 36 of the 73 failed
     - behavioral analyst      # résumé checks on Nov 24; they need clinical certification
@@ -276,9 +311,10 @@ outreach:                   # (2026-11-24) cold emails to Los Angeles employers 
   preview: 3                # drafts shown in your daily email while sending is off
   pitch: >-                 # the middle paragraph of every email, taken from your résumé (edit freely)
     I'm a USC Industrial and Systems Engineering graduate (B.S., 2025) with hands-on operations experience. At Roaring
-    Fork Property Group I wrote the standard operating procedures and coordinated vendors and inspection schedules across
-    70+ properties, and for a construction company I built the QuickBooks and Excel tracking for invoicing and payroll.
-    I work comfortably in Excel, SQL and Python, and I'm bilingual in English and Spanish.
+    Fork Property Group I maintained luxury estates across the Roaring Fork Valley, coordinated the work with vendors and
+    homeowners, and wrote the standard operating procedures for the maintenance, property management and housekeeping
+    departments. I've also built automations that connect different applications and cut down on manual work, and I'm
+    bilingual in English and Spanish.
 
 notify:
   email: false              # (2026-12-03, your answer) no run summary email; you only get an email if the bot stops
