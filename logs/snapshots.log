@@ -1,679 +1,3 @@
-=== 2026-12-13 00:39:22  not sent  Fraud Intelligence Analyst, Insurance @ sentilink
-url: https://jobs.ashbyhq.com/sentilink/8e9e2ec4-419f-4519-8b6d-314c825d3cb0/application
-stage: page 1
-why: the form was rejected, not sent; page errors: ['Your form needs corrections\n\nMissing entry for required field: Where did you lea', 'Missing entry for required field: Where did you learn about this job?', 'Missing entry for required field: Where did you learn about this job?', 'Where did you learn about this job?']
-# Fraud Intelligence Analyst, Insurance
-# Location
-# Employment Type
-# Location Type
-# Department
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-! Your form needs corrections Missing entry for required field: Where did you learn about this job?
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Location
-  <input filled>
-  [button] 
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Phone Number
-  <input:tel #3512a53f-9a80-47ab-aef9-14c11102d43f required filled>
-label: Yes - I consent to receiving text messages
-label: No - I do not consent to receiving text messages
-label: What is your most recent job title (if applicable)?
-  <input:text #808107bb-ddeb-48aa-8f31-b79a61d756cd required filled>
-label: What is your most recent company?
-  <input:text #338cf393-e322-4e42-81bc-23c66660862f required filled>
-label: How many years of work experience in Fraud do you have?
-  <input:number #20fbbe8e-d60e-453d-b219-25aa3e607a51 required filled>
-label: What industry or vertical does your experience in fraud intelligence primarily focus on?
-  text: For example, Financial Services, Insurance, E-commerce
-  <input:text #0b3159d5-9455-40d3-a993-3c5a4d4075f3 required filled>
-label: What is your highest level of education?
-  <input:radio #71871353-4930-4c87-a323-d7fc541953ae_d5ef7615-db3f-4c01-b57f question-answered>
-label: High School Diploma
-  <input:radio #71871353-4930-4c87-a323-d7fc541953ae_d5ef7615-db3f-4c01-b57f question-answered>
-label: Associate's Degree
-  <input:radio #71871353-4930-4c87-a323-d7fc541953ae_d5ef7615-db3f-4c01-b57f question-answered>
-label: Bachelor's Degree
-  <input:radio #71871353-4930-4c87-a323-d7fc541953ae_d5ef7615-db3f-4c01-b57f question-answered>
-label: Master's Degree
-  <input:radio #71871353-4930-4c87-a323-d7fc541953ae_d5ef7615-db3f-4c01-b57f question-answered>
-label: Doctorate
-label: What is your degree?
-  text: For example: Bachelor of Arts, Master's in Data Science
-  <input:text #b38abecb-c81b-4f0b-bdcf-bc766cd3b2c8 required filled>
-label: Please add your LinkedIn profile
-  <input:text #e0e8f918-d365-422c-b4dd-e476c0b225a1 required filled>
-label: Are you legally authorized to work in the United States? (This includes OPT and all work visas.)
-  [button] Yes
-  [button] No
-  <input:checkbox name=9c4cf4e2-eb2c-4795-a112-8e2c870ce1a7 question-answered>
-label: Will you now or in the future require SentiLink to sponsor an immigration case in order to employ you?
-  text: If you’ll require SentiLink to commence, i.e., “sponsor,” an immigration or work permit case in order to employ you, either now or at some p
-  [button] Yes
-  [button] No
-  <input:checkbox name=6abe2c59-213f-467d-9c57-a18ff62188f3 question-unanswered>
-label: Do you live in the US or plan to live in the US by the time you start working?
-  [button] Yes
-  [button] No
-  <input:checkbox name=9fc2f172-964b-43a2-8caa-a8f9f6816197 question-answered>
-label: Where did you learn about this job?
-  <input empty>
-  [button] 
-  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
-  text: SentiLink provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientati
-  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
-label: Gender
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_gende question-answered>
-label: Male
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_gende question-answered>
-label: Female
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_gende question-answered>
-label: Decline to self-identify
-label: Race
-  text: Native Hawaiian or Other Pacific Islander
-  text: American Indian or Alaska Native
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_race- question-answered>
-label: Hispanic or Latino
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_race- question-answered>
-label: White (Not Hispanic or Latino)
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_race- question-answered>
-label: Black or African American (Not Hispanic or Latino)
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_race- question-answered>
-label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_race- question-answered>
-label: Asian (Not Hispanic or Latino)
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_race- question-answered>
-label: American Indian or Alaska Native (Not Hispanic or Latino)
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_race- question-answered>
-label: Two or More Races (Not Hispanic or Latino)
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_race- question-answered>
-  text: SELF-IDENTIFICATION OF VETERAN STATUS
-  text: If you believe that you belong to any of the following categories of protected veterans, please indicate by making the appropriate selection
-  text: Recently separated veteran
-  text: Active duty wartime or campaign badge veteran
-  text: Armed forces service medal veteran
-label: Veteran Status
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_veter question-answered>
-label: I identify as one or more of the classifications of protected veteran listed above
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_veter question-answered>
-label: I am not a protected veteran
-  <input:radio #510fa004-98a7-488d-8ebf-eb0c49e24f3f__systemfield_eeoc_veter question-answered>
-label: I decline to self-identify for protected veteran status
-  [button] Submit Application
-
-=== 2026-12-13 00:53:35  not sent  Fraud Intelligence Analyst, AML @ sentilink
-url: https://jobs.ashbyhq.com/sentilink/4e599acf-ec79-4d07-af26-a15062a2a7f5/application
-stage: page 1
-why: the form was rejected, not sent; page errors: ['Your form needs corrections\n\nMissing entry for required field: Where did you lea', 'Missing entry for required field: Where did you learn about this job?', 'Missing entry for required field: Where did you learn about this job?', 'Where did you learn about this job?']
-# Fraud Intelligence Analyst, AML
-# Location
-# Employment Type
-# Location Type
-# Department
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-! Your form needs corrections Missing entry for required field: Where did you learn about this job?
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Location
-  <input filled>
-  [button] 
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Phone Number
-  <input:tel #3512a53f-9a80-47ab-aef9-14c11102d43f required filled>
-label: Yes - I consent to receiving text messages
-label: No - I do not consent to receiving text messages
-label: What is your most recent job title (if applicable)?
-  <input:text #808107bb-ddeb-48aa-8f31-b79a61d756cd required filled>
-label: What is your most recent company?
-  <input:text #338cf393-e322-4e42-81bc-23c66660862f required filled>
-label: How many years of work experience in Fraud do you have?
-  <input:number #20fbbe8e-d60e-453d-b219-25aa3e607a51 required filled>
-label: What industry or vertical does your experience in fraud intelligence primarily focus on?
-  text: For example, Financial Services, Insurance, E-commerce
-  <input:text #0b3159d5-9455-40d3-a993-3c5a4d4075f3 required filled>
-label: What is your highest level of education?
-  <input:radio #0beea571-4e2c-4ed4-90bb-832e6860d0e2_d5ef7615-db3f-4c01-b57f question-answered>
-label: High School Diploma
-  <input:radio #0beea571-4e2c-4ed4-90bb-832e6860d0e2_d5ef7615-db3f-4c01-b57f question-answered>
-label: Associate's Degree
-  <input:radio #0beea571-4e2c-4ed4-90bb-832e6860d0e2_d5ef7615-db3f-4c01-b57f question-answered>
-label: Bachelor's Degree
-  <input:radio #0beea571-4e2c-4ed4-90bb-832e6860d0e2_d5ef7615-db3f-4c01-b57f question-answered>
-label: Master's Degree
-  <input:radio #0beea571-4e2c-4ed4-90bb-832e6860d0e2_d5ef7615-db3f-4c01-b57f question-answered>
-label: Doctorate
-label: What is your degree?
-  text: For example: Bachelor of Arts, Master's in Data Science
-  <input:text #b38abecb-c81b-4f0b-bdcf-bc766cd3b2c8 required filled>
-label: Please add your LinkedIn profile
-  <input:text #e0e8f918-d365-422c-b4dd-e476c0b225a1 required filled>
-label: Are you legally authorized to work in the United States? (This includes OPT and all work visas.)
-  [button] Yes
-  [button] No
-  <input:checkbox name=9c4cf4e2-eb2c-4795-a112-8e2c870ce1a7 question-answered>
-label: Will you now or in the future require SentiLink to sponsor an immigration case in order to employ you?
-  text: If you’ll require SentiLink to commence, i.e., “sponsor,” an immigration or work permit case in order to employ you, either now or at some p
-  [button] Yes
-  [button] No
-  <input:checkbox name=6abe2c59-213f-467d-9c57-a18ff62188f3 question-unanswered>
-label: Do you live in the US or plan to live in the US by the time you start working?
-  [button] Yes
-  [button] No
-  <input:checkbox name=9fc2f172-964b-43a2-8caa-a8f9f6816197 question-answered>
-label: Where did you learn about this job?
-  <input empty>
-  [button] 
-  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
-  text: SentiLink provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientati
-  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
-label: Gender
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_gende question-answered>
-label: Male
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_gende question-answered>
-label: Female
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_gende question-answered>
-label: Decline to self-identify
-label: Race
-  text: Native Hawaiian or Other Pacific Islander
-  text: American Indian or Alaska Native
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_race- question-answered>
-label: Hispanic or Latino
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_race- question-answered>
-label: White (Not Hispanic or Latino)
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_race- question-answered>
-label: Black or African American (Not Hispanic or Latino)
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_race- question-answered>
-label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_race- question-answered>
-label: Asian (Not Hispanic or Latino)
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_race- question-answered>
-label: American Indian or Alaska Native (Not Hispanic or Latino)
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_race- question-answered>
-label: Two or More Races (Not Hispanic or Latino)
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_race- question-answered>
-  text: SELF-IDENTIFICATION OF VETERAN STATUS
-  text: If you believe that you belong to any of the following categories of protected veterans, please indicate by making the appropriate selection
-  text: Recently separated veteran
-  text: Active duty wartime or campaign badge veteran
-  text: Armed forces service medal veteran
-label: Veteran Status
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_veter question-answered>
-label: I identify as one or more of the classifications of protected veteran listed above
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_veter question-answered>
-label: I am not a protected veteran
-  <input:radio #dcf29283-11a8-4037-bb50-fedf2da882f7__systemfield_eeoc_veter question-answered>
-label: I decline to self-identify for protected veteran status
-  [button] Submit Application
-
-=== 2026-12-13 00:54:17  not sent  Fraud Intelligence Analyst, Insurance @ sentilink
-url: https://jobs.ashbyhq.com/sentilink/8e9e2ec4-419f-4519-8b6d-314c825d3cb0/application
-stage: page 1
-why: the form was rejected, not sent; page errors: ['Your form needs corrections\n\nMissing entry for required field: Where did you lea', 'Missing entry for required field: Where did you learn about this job?', 'Missing entry for required field: Where did you learn about this job?', 'Where did you learn about this job?']
-# Fraud Intelligence Analyst, Insurance
-# Location
-# Employment Type
-# Location Type
-# Department
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-! Your form needs corrections Missing entry for required field: Where did you learn about this job?
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Location
-  <input filled>
-  [button] 
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Phone Number
-  <input:tel #3512a53f-9a80-47ab-aef9-14c11102d43f required filled>
-label: Yes - I consent to receiving text messages
-label: No - I do not consent to receiving text messages
-label: What is your most recent job title (if applicable)?
-  <input:text #808107bb-ddeb-48aa-8f31-b79a61d756cd required filled>
-label: What is your most recent company?
-  <input:text #338cf393-e322-4e42-81bc-23c66660862f required filled>
-label: How many years of work experience in Fraud do you have?
-  <input:number #20fbbe8e-d60e-453d-b219-25aa3e607a51 required filled>
-label: What industry or vertical does your experience in fraud intelligence primarily focus on?
-  text: For example, Financial Services, Insurance, E-commerce
-  <input:text #0b3159d5-9455-40d3-a993-3c5a4d4075f3 required filled>
-label: What is your highest level of education?
-  <input:radio #d5bb1283-3a41-47b2-8e06-b6508ec51b1c_d5ef7615-db3f-4c01-b57f question-answered>
-label: High School Diploma
-  <input:radio #d5bb1283-3a41-47b2-8e06-b6508ec51b1c_d5ef7615-db3f-4c01-b57f question-answered>
-label: Associate's Degree
-  <input:radio #d5bb1283-3a41-47b2-8e06-b6508ec51b1c_d5ef7615-db3f-4c01-b57f question-answered>
-label: Bachelor's Degree
-  <input:radio #d5bb1283-3a41-47b2-8e06-b6508ec51b1c_d5ef7615-db3f-4c01-b57f question-answered>
-label: Master's Degree
-  <input:radio #d5bb1283-3a41-47b2-8e06-b6508ec51b1c_d5ef7615-db3f-4c01-b57f question-answered>
-label: Doctorate
-label: What is your degree?
-  text: For example: Bachelor of Arts, Master's in Data Science
-  <input:text #b38abecb-c81b-4f0b-bdcf-bc766cd3b2c8 required filled>
-label: Please add your LinkedIn profile
-  <input:text #e0e8f918-d365-422c-b4dd-e476c0b225a1 required filled>
-label: Are you legally authorized to work in the United States? (This includes OPT and all work visas.)
-  [button] Yes
-  [button] No
-  <input:checkbox name=9c4cf4e2-eb2c-4795-a112-8e2c870ce1a7 question-answered>
-label: Will you now or in the future require SentiLink to sponsor an immigration case in order to employ you?
-  text: If you’ll require SentiLink to commence, i.e., “sponsor,” an immigration or work permit case in order to employ you, either now or at some p
-  [button] Yes
-  [button] No
-  <input:checkbox name=6abe2c59-213f-467d-9c57-a18ff62188f3 question-unanswered>
-label: Do you live in the US or plan to live in the US by the time you start working?
-  [button] Yes
-  [button] No
-  <input:checkbox name=9fc2f172-964b-43a2-8caa-a8f9f6816197 question-answered>
-label: Where did you learn about this job?
-  <input empty>
-  [button] 
-  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
-  text: SentiLink provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientati
-  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
-label: Gender
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_gende question-answered>
-label: Male
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_gende question-answered>
-label: Female
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_gende question-answered>
-label: Decline to self-identify
-label: Race
-  text: Native Hawaiian or Other Pacific Islander
-  text: American Indian or Alaska Native
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_race- question-answered>
-label: Hispanic or Latino
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_race- question-answered>
-label: White (Not Hispanic or Latino)
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_race- question-answered>
-label: Black or African American (Not Hispanic or Latino)
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_race- question-answered>
-label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_race- question-answered>
-label: Asian (Not Hispanic or Latino)
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_race- question-answered>
-label: American Indian or Alaska Native (Not Hispanic or Latino)
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_race- question-answered>
-label: Two or More Races (Not Hispanic or Latino)
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_race- question-answered>
-  text: SELF-IDENTIFICATION OF VETERAN STATUS
-  text: If you believe that you belong to any of the following categories of protected veterans, please indicate by making the appropriate selection
-  text: Recently separated veteran
-  text: Active duty wartime or campaign badge veteran
-  text: Armed forces service medal veteran
-label: Veteran Status
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_veter question-answered>
-label: I identify as one or more of the classifications of protected veteran listed above
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_veter question-answered>
-label: I am not a protected veteran
-  <input:radio #b67391f9-a31f-4e28-809b-ad3567ff5143__systemfield_eeoc_veter question-answered>
-label: I decline to self-identify for protected veteran status
-  [button] Submit Application
-
-=== 2026-12-13 00:54:59  not sent  Fraud Intelligence Analyst, Public Sector @ sentilink
-url: https://jobs.ashbyhq.com/sentilink/193a343f-497b-45c6-9468-e387357b5ff0/application
-stage: page 1
-why: the form was rejected, not sent; page errors: ['Your form needs corrections\n\nMissing entry for required field: Where did you lea', 'Missing entry for required field: Where did you learn about this job?', 'Missing entry for required field: Where did you learn about this job?', 'Where did you learn about this job?']
-# Fraud Intelligence Analyst, Public Sector
-# Location
-# Employment Type
-# Location Type
-# Department
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-! Your form needs corrections Missing entry for required field: Where did you learn about this job?
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Location
-  <input filled>
-  [button] 
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Phone Number
-  <input:tel #3512a53f-9a80-47ab-aef9-14c11102d43f required filled>
-label: Yes - I consent to receiving text messages
-label: No - I do not consent to receiving text messages
-label: What is your most recent job title (if applicable)?
-  <input:text #808107bb-ddeb-48aa-8f31-b79a61d756cd required filled>
-label: What is your most recent company?
-  <input:text #338cf393-e322-4e42-81bc-23c66660862f required filled>
-label: How many years of work experience in Fraud do you have?
-  <input:number #20fbbe8e-d60e-453d-b219-25aa3e607a51 required filled>
-label: What industry or vertical does your experience in fraud intelligence primarily focus on?
-  text: For example, Financial Services, Insurance, E-commerce
-  <input:text #0b3159d5-9455-40d3-a993-3c5a4d4075f3 required filled>
-label: What is your highest level of education?
-  <input:radio #40e6efc0-7903-4455-95d1-c13ed099cd86_d5ef7615-db3f-4c01-b57f question-answered>
-label: High School Diploma
-  <input:radio #40e6efc0-7903-4455-95d1-c13ed099cd86_d5ef7615-db3f-4c01-b57f question-answered>
-label: Associate's Degree
-  <input:radio #40e6efc0-7903-4455-95d1-c13ed099cd86_d5ef7615-db3f-4c01-b57f question-answered>
-label: Bachelor's Degree
-  <input:radio #40e6efc0-7903-4455-95d1-c13ed099cd86_d5ef7615-db3f-4c01-b57f question-answered>
-label: Master's Degree
-  <input:radio #40e6efc0-7903-4455-95d1-c13ed099cd86_d5ef7615-db3f-4c01-b57f question-answered>
-label: Doctorate
-label: What is your degree?
-  text: For example: Bachelor of Arts, Master's in Data Science
-  <input:text #b38abecb-c81b-4f0b-bdcf-bc766cd3b2c8 required filled>
-label: Please add your LinkedIn profile
-  <input:text #e0e8f918-d365-422c-b4dd-e476c0b225a1 required filled>
-label: Are you legally authorized to work in the United States? (This includes OPT and all work visas.)
-  [button] Yes
-  [button] No
-  <input:checkbox name=9c4cf4e2-eb2c-4795-a112-8e2c870ce1a7 question-answered>
-label: Will you now or in the future require SentiLink to sponsor an immigration case in order to employ you?
-  text: If you’ll require SentiLink to commence, i.e., “sponsor,” an immigration or work permit case in order to employ you, either now or at some p
-  [button] Yes
-  [button] No
-  <input:checkbox name=6abe2c59-213f-467d-9c57-a18ff62188f3 question-unanswered>
-label: Do you live in the US or plan to live in the US by the time you start working?
-  [button] Yes
-  [button] No
-  <input:checkbox name=9fc2f172-964b-43a2-8caa-a8f9f6816197 question-answered>
-label: Where did you learn about this job?
-  <input empty>
-  [button] 
-  text: U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION
-  text: SentiLink provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientati
-  text: We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is stric
-label: Gender
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_gende question-answered>
-label: Male
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_gende question-answered>
-label: Female
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_gende question-answered>
-label: Decline to self-identify
-label: Race
-  text: Native Hawaiian or Other Pacific Islander
-  text: American Indian or Alaska Native
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_race- question-answered>
-label: Hispanic or Latino
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_race- question-answered>
-label: White (Not Hispanic or Latino)
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_race- question-answered>
-label: Black or African American (Not Hispanic or Latino)
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_race- question-answered>
-label: Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_race- question-answered>
-label: Asian (Not Hispanic or Latino)
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_race- question-answered>
-label: American Indian or Alaska Native (Not Hispanic or Latino)
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_race- question-answered>
-label: Two or More Races (Not Hispanic or Latino)
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_race- question-answered>
-  text: SELF-IDENTIFICATION OF VETERAN STATUS
-  text: If you believe that you belong to any of the following categories of protected veterans, please indicate by making the appropriate selection
-  text: Recently separated veteran
-  text: Active duty wartime or campaign badge veteran
-  text: Armed forces service medal veteran
-label: Veteran Status
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_veter question-answered>
-label: I identify as one or more of the classifications of protected veteran listed above
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_veter question-answered>
-label: I am not a protected veteran
-  <input:radio #2039ea85-aa44-44a9-9c27-603e5b6d7694__systemfield_eeoc_veter question-answered>
-label: I decline to self-identify for protected veteran status
-  [button] Submit Application
-
-=== 2026-12-13 16:01:53  unconfirmed  GTM Strategy and Operations Associate | Housing  @ EliseAI
-url: https://jobs.ashbyhq.com/EliseAI/bec3a7d9-3ee0-4fdf-8918-81f7a36f08b9/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'eal candidate for the recruiting team at EliseAI. Submit Application EliseAI may use Artificial Intelligence with this application. Learn more. Cookie Preferences Powered by Privacy PolicySecurityVulnerability Disclosure'
-# GTM Strategy and Operations Associate | Housing
-# Location
-# Employment Type
-# Location Type
-# Department
-  text: GTM Strategy and Operations
-  text: This job has application limits
-  text: Please note that applicants who have been considered and not selected for this role within the prior 30 days are not eligible to reapply for
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-# Your Information
-label: Name
-  text: Please add your full legal name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: Phone Number
-  <input:tel #c685d34b-1a20-4b63-be91-5f6dbae570ee required filled>
-label: Location
-  <input:text #40742463-46de-4379-945b-37d4badfd1d0 required filled>
-label: Which office(s) are you applying to? Please select all that apply.
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_1b20842f-5761-42d1-8854 question-unanswered>
-label: New York
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_1b20842f-5761-42d1-8854 question-unanswered>
-label: Boston
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_1b20842f-5761-42d1-8854 question-unanswered>
-label: Toronto
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_1b20842f-5761-42d1-8854 question-unanswered>
-label: Chicago
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_1b20842f-5761-42d1-8854 question-unanswered>
-label: Austin
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_1b20842f-5761-42d1-8854 question-unanswered>
-label: San Francisco
-label: LinkedIn Profile
-  <input:text #90d57250-a9b6-454a-8b2b-b59d0427933b filled>
-label: How did you hear about EliseAI?
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: LinkedIn
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: X
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: Other social media or online community (eg., Instagram, Reddit, Youtube)
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: Search engine, or AI assistant (e.g., Google, ChatGPT)
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: Job board (e.g. Wellfound, Indeed)
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: Podcast, article, or other media
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: EliseAI event or conference
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: Outdoor or transit advertisement (e.g., billboard, subway, BART)
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: EliseAI employee
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: Friend or colleague (word of mouth)
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: Recruiter outreach (EliseAI or external agency)
-  <input:checkbox #81acf333-b2a2-436c-8c26-37abc1016044_a764e60e-0112-438b-bab4 question-unanswered>
-label: Other (please specify)
-label: If you selected "Other " above please specify how you heard about EliseAI.
-  <textarea #a1c8251a-9ebc-434a-b15a-318a3a3c8759 empty>
-label: If you were contacted by a recruiter or a current/former employee, please specify who.
-  <input:text #911d6756-2731-4f86-b045-56edabbd9f0b empty>
-label: Are you legally authorized to work in the United States?
-  [button] Yes
-  [button] No
-  <input:checkbox name=3da17da2-b730-4135-a161-76b46ccc30b4 question-answered>
-label: Will you now, or in the future, require sponsorship for employment visa status (e.g. H-1B, TN visa status)?
-  <textarea #60ea1706-dfce-4473-8fc2-c5aa4998fc74 required filled>
-label: EliseAI is an in-office company. Are you comfortable working from our office 5 days per week?
-  <input:text #d5471b01-ae18-4515-8bb1-0e5724c4e8ed required filled>
-label: Please provide a range of your compensation expectations.
-  <input:text #366d1776-3565-475a-a0cd-f815122d5848 required filled>
-label: In a few sentences, tell us why you are an ideal candidate for the recruiting team at EliseAI.
-  <textarea #db624b4c-a2c7-472b-9d9d-95bed972c30e required filled>
-  [button] Submit Application disabled
-  [button] Cookie Preferences
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
-=== 2026-12-13 23:58:30  blocked  Analyst, Ad Operations (Hybrid - New York City) @ scripps
-url: https://scripps.wd115.myworkdayjobs.com/scripps_careers/job/New-York-NY/Analyst--Ad-Operations--Hybrid---New-York-City-_JR037151/apply/applyManually
-why: not a real application form: could not reach Workday's form; page shows: cloudflare_error:Security Check
-
-Support ID: a6
-! Security Check Support ID: a698eab2ec2d1214 – Client IP: 40.84.218.146 {cloudflare_error}
-
-=== 2026-12-14 00:00:20  skipped  Account Associate - Commercial Insurance @ isccareers
-url: https://job-boards.greenhouse.io/isccareers/jobs/4762369005
-stage: page 1
-why: can't truthfully answer required: The information and answers I have provided in my applicatio
-# Account Associate - Commercial Insurance
-  [button] Apply
-  text: About Integrated Specialty Coverages
-  text: Integrated Specialty Coverages, LLC (ISC) is a growth stage technology and data-driven commercial MGA and insurance wholesaler leading innov
-  text: Backed by one of the leading private equity firms, Onex Partners, and led by a forward-thinking management team, ISC is combining the worlds
-  text: The Account Associate provides administrative and operational support to senior underwriting and broker staff, ensuring accurate and timely 
-  text: Integrated Specialty Coverages (ISC) acquired USASIA, a Pomona-based wholesale brokerage, in May 2026. USASIA is well known for its strong c
-  text: This role is hybrid with spending time in the Pomona office & working remote from home office.
-  text: Enter and update account, quote, and policy information in the agency management system with a high degree of accuracy.
-  text: Accurately enter data received on applications into carrier online rating portals.
-  text: Ensure data integrity by following established naming conventions, coding standards, and documentation requirements.
-  text: Prepare, review, and process bind orders in coordination with the brokers and underwriters.
-  text: Complete post-bind tasks, including policy issuance, endorsements, and cancellations.
-  text: Confirm all required forms, signatures, and documentation are complete.
-  text: Manage inbound calls, connecting customers and team members to ensure a seamless and positive experience.
-  text: Process mid-term changes, cancellations, reinstatements, and renewal documentation.
-  text: Track and follow up on outstanding carrier requests to ensure timely resolution.
-  text: Manage assigned task queues to ensure timely support and provide administrative support to the business unit as needed.
-  text: Assist in preparing quote proposals, summaries, and market comparison documents when needed.
-  text: Ensure compliance with carrier and regulatory documentation requirements.
-  text: Communicate with carrier and retail agent partners.
-  text: Bachelor's degree or higher preferred
-  text: 0-1 year related experience
-  text: Working towards CPCU, CIC, CRIS, and Property & Casualty License
-  text: Ability to be flexible, embrace change, and quickly pivot in response to shifting priorities
-  text: Strong customer service experience
-  text: Ability to work collaboratively with team members and other departments
-  text: Strong desire to learn, explore new ideas, and seek out new knowledge
-  text: This role also offers bonus pay. Your ISC Talent Acquisition representative will share more details about the bonus component should you adv
-  text: The starting hourly pay scale for this position is listed below. Actual starting pay will be based on factors such as skills, qualifications
-  text: ISC's salary ranges are determined by role and level. The range displayed on each job posting reflects the minimum and maximum target for ne
-  text: Benefits of Working at ISC
-  text: Employee Ownership Program - every eligible employee shares in the financial rewards that grow when the company grows
-  text: Professional development opportunities
-  text: Work from home reimbursement for remote/hybrid roles
-  text: Canary emergency financial assistance program
-  text: Comprehensive medical, dental, vision
-  text: Confidential, Employee Assistance Program
-  text: Health Savings Account, includes company contribution
-  text: Voluntary benefits - supplemental accident, critical illness, hospital insurance
-  text: 401(k) Plan with company match contribution
-  text: Addition Wealth Financial Wellness Program
-  text: Applicants may contact the ISC HR department via e-mail or phone to request and arrange for an accommodation that will allow the applicant t
-  text: ISC believes in creating long-term relationships by being responsive and relevant and by consistently delivering value to our community of c
-  text: Diversity creates a healthier atmosphere: All qualified applicants will receive consideration for employment without regard to race, color, 
-  text: **Must be legally authorized to work in the United States.**
-  text: **ISC participates in the Federal E-Verify program**
-  text: Interested in building your career at Integrated Specialty Coverages, LLC? Get future opportunities sent straight to your email.
-# Apply for this job
-  text: indicates a required field
-  [button] Autofill my application
-<iframe about:blank>
-  text: Autofill imports your profile info into this application.
-label: First Name*
-  <input:text #first_name required empty>
-label: Last Name*
-  <input:text #last_name required empty>
-label: Preferred First Name
-  <input:text #preferred_name empty>
-label: Email*
-  <input:text #email required empty>
-label: Phone
-label: Country*
-  <input:text #country required empty>
-  [button] 
-  <input required empty>
-  <input:tel #phone required empty>
-  [button] Attach
-label: Attach
-  <input:file #resume no-file>
-  [button] Dropbox
-  [button] Google Drive
-  [button] Enter manually
-label: Enter manually
-  text: Accepted file types: pdf, doc, docx, txt, rtf
-  [button] Attach
-  <input:file #cover_letter no-file>
-  [button] Dropbox
-  [button] Google Drive
-  [button] Enter manually
-label: Do you have experience in a commercial insurance brokerage or a production underwriting environment? If Yes, P
-  <input:text #question_9340760005 empty>
-label: Are you currently legally eligible to work in the United States of America?*
-  <input:text #question_9340761005 required empty>
-  [button] 
-  <input required empty>
-label: Tell us how you are using AI, or, learning AI for work.*
-  <textarea #question_9340762005 required empty>
-label: Will you now, or in the future, require sponsorship for employment in the United States of America? (e.g. H-1B
-  <input:text #question_9340763005 required empty>
-  [button] 
-  <input required empty>
-label: Are you a current or former employee of Integrated Specialty Coverages or any of its affiliates?*
-  <input:text #question_9340764005 required empty>
-  [button] 
-  <input required empty>
-label: LinkedIn Profile URL*
-  <input:text #question_9340765005 required empty>
-label: Website
-  <input:text #question_9340766005 empty>
-label: Street Address (line 1)*
-  <input:text #question_9340767005 required empty>
-label: Street Address (line 2)
-  <input:text #question_9340768005 empty>
-label: City*
-  <input:text #question_9340769005 required empty>
-label: State*
-  <input:text #question_9340770005 required empty>
-  [button] 
-  <input required empty>
-label: ZIP Code*
-  <input:text #question_9340771005 required empty>
-label: What is the highest level of educational degree you have obtained?*
-  <input:text #question_9340772005[] required empty>
-  [button] 
-  <input required empty>
-label: Are you related to any current employees of ISC or it's affiliates?*
-  <input:text #question_9340773005 required empty>
-  [button] 
-  <input required empty>
-label: The information and answers
-
 === 2026-12-14 05:29:29  skipped  Logistics Associate - Main Campus (Day Shift) Must be Flexible @ msk
 url: https://msk.wd108.myworkdayjobs.com/MSKCC_Careers_Primary/job/New-York-NY/Logistics-Associate---Main-Campus--Day-Shift--Must-be-Flexible_105124/apply/applyManually
 stage: Application Questions
@@ -5405,4 +4729,749 @@ label: What are your compensation expectations?
   <input:text #d87c7c93-2ae2-4eae-b7a6-51be3689facb required filled>
   [button] Submit Application disabled
 <iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-21 18:25:30  skipped  LA Galaxy, Program Development Coordinator @ aegworldwide
+url: https://job-boards.greenhouse.io/aegworldwide/jobs/8987355002
+stage: page 1
+why: can't truthfully answer required: Equal Employment Opportunity Statement AEG believes in equal
+# LA Galaxy, Program Development Coordinator
+  [button] Apply
+  text: The Program Development Coordinator plays a key role in the delivery, quality, and growth of LA Galaxy youth soccer programming by serving a
+  text: Represent the LA Galaxy at Galaxy run youth soccer programs and events by building strong relationships with coaches, players, families, fac
+  text: Assist with coach development and education. Observe coaching performance during sessions, provide on site feedback, assist with coverage ne
+  text: Serve as Coach program liaison at assigned programs by overseeing session flow, coordinating staff, and ensuring a positive, consistent part
+  text: Coordinate soccer equipment needs by ensuring required program equipment is prepared and distributed for programs.
+  text: Support coach recruiting, interviewing, and onboarding efforts by collaborating on recruitment strategies and helping prepare coaches for su
+  text: Contribute to curriculum development and execution by assisting with session design, coaching objectives, and consistent delivery aligned wi
+  text: Perform other programming department duties as assigned.
+  text: Collaborate with the Programming team on new program ideation, development, and execution to assist with pathway expansion, increased partic
+  text: High School Diploma or its equivalency (BA/BS Degree Preferred)
+  text: Coaching and event related work experience preferred
+  text: Experience with working with youth (ages 5-16)
+  text: Commitment to the mission, vision and core values of the LA Galaxy
+  text: Ability to multi-task and prioritize work assignments in a fast-paced environment
+  text: Ability to be a clear thinker, analyze and resolve problems, exercising good judgement
+  text: Ability to work cooperatively and professionally with other departments
+  text: Knowledge of youth soccer landscape in Southern California
+  text: Proficient in account management database systems and ability to learn required business systems
+  text: Excellent Customer Service Skills
+  text: Must be proficient with Microsoft Excel and Outlook
+  text: Clear, concise written and verbal communication skills
+  text: Highly motivated, with a positive attitude
+  text: Detail oriented and ability to work independently
+  text: Fluency in Spanish preferred
+  text: This position is not eligible for a bonus under the current bonus plan requirements.
+  text: This position may be eligible for benefits (ACA qualification).
+  text: AEG reserves the right to change or modify the employee’s job description whether orally or in writing, at any time during the employment re
+  text: AEG's policy is to hire the most qualified applicants, and we comply with all applicable federal, state and local employment laws in making 
+  text: Employer does not offer work visa sponsorship for this position.
+  text: Interested in building your career at AEG Worldwide? Get future opportunities sent straight to your email.
+# Apply for this job
+  text: indicates a required field
+  [button] Autofill my application
+<iframe about:blank>
+  text: Autofill imports your profile info into this application.
+label: First Name*
+  <input:text #first_name required empty>
+label: Last Name*
+  <input:text #last_name required empty>
+label: Email*
+  <input:text #email required empty>
+label: Phone
+label: Country*
+  <input:text #country required empty>
+  [button] 
+  <input required empty>
+  <input:tel #phone required empty>
+label: Location (City)*
+  <input:text #candidate-location required empty>
+  <input required empty>
+  [button] Locate me
+  [button] Attach
+label: Attach
+  <input:file #resume no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: Enter manually
+  text: Accepted file types: pdf, doc, docx, txt, rtf
+  [button] Attach
+  <input:file #cover_letter no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: School*
+  <input:text #school--0 required empty>
+  [button] 
+  <input required empty>
+label: Degree*
+  <input:text #degree--0 required empty>
+  [button] 
+  <input required empty>
+label: Discipline*
+  <input:text #discipline--0 required empty>
+  [button] 
+  <input required empty>
+label: Start date month
+  <input:text #start-month--0 empty>
+  [button] 
+label: Start date year
+  <input:number #start-year--0 empty>
+label: End date month
+  <input:text #end-month--0 empty>
+  [button] 
+label: End date year
+  <input:number #end-year--0 empty>
+  [button] Add another
+label: Current Company*
+  <input:text #question_39572426002 required empty>
+label: Current Title*
+  <input:text #question_39572427002 required empty>
+label: LinkedIn Profile
+  <input:text #question_39572428002 empty>
+label: Website
+  <input:text #question_39572429002 empty>
+label: Are you currently employed by AEG or any affiliates- full time or part time?*
+  <input:text #question_39572430002 required empty>
+  [button] 
+  <input required empty>
+label: Have you previously been employed with AEG or any affiliates either full-time or part-time?*
+  <input:text #question_39572431002 required empty>
+  [button] 
+  <input required empty>
+label: Are you at least 18 years of age or older ?*
+  <input:text #question_39572432002 required empty>
+  [button] 
+  <input required empty>
+label: Are you authorized to work in the US? *
+  <input:text #question_39572433002 required empty>
+  [button] 
+  <input required empty>
+label: Offers of employment are contingent upon passing pre-employment background checks. Drug and/or credit check sc
+  <input:text #question_39572434002 required empty>
+  [button] 
+  <input required empty>
+label: Do you acknowledge the AEG HR Privacy Notice?*
+  <input:text #question_39572435002 required empty>
+  [button] 
+  <input required empty>
+label: Do you acknowledge the AEG Job Applicant Privacy Policy?*
+  <input:text #question_39572436002 required empty>
+  [button] 
+  <input required empty>
+  text: AEG Job Applicant Privacy Policy
+label: Are you able to perform all essential job duties with or without accommodation?*
+  <input:text #question_39572437002 required empty>
+  [button] 
+  <input required empty>
+label: Equal Employment Opportunity Statement AEG believes in equal employment opportunities for all, regardless of r
+  <input:text #question_39572438002 required empty>
+  [button] 
+  <input required empty>
+label: This role is designated as fully onsite five days per week. Do you acknowledge and agree to this onsite work r
+  <input:text #question_39572439002 required empty>
+  [button] 
+  <input required empty>
+# U.S. Standard Demographic Questions
+  text: We invite applicants to share their demographic background. If you choose to complete this survey, your responses may be used to identify ar
+label: How would you describe your gender identity? (mark all that apply)
+  <input:text #<phone> empty>
+  [button] 
+label: How would you describe your racial/ethnic background? (mark all that apply)
+  <input:text #<phone> empty>
+  [button] 
+label: How would you describe your sexual orientation?
+
+=== 2026-12-21 18:27:13  skipped  Buyer II [C] @ novanta
+url: https://novanta.wd5.myworkdayjobs.com/novanta-careers/job/North-Syracuse-NY/Buyer-II--C-_R010003/apply/applyManually
+stage: Application Questions 1 of 2
+why: can't truthfully answer required: Within the United States; United Kingdom; Germany; Czech Republic; China; Netherlands; France; Spain; Italy; Other Country Not Listed
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+  [button] English #languageSelectorButton {utilityMenuButton}
+  [button] Settings #settingsSelectorButton {utilityMenuButton}
+  [button] <email> {utilityMenuButton} opens-true
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Candidate Home {navigationItem-Candidate Home}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# Buyer II [C]
+label: completed step 1 of 7
+label: My Information
+label: completed step 2 of 7
+label: My Experience
+{progressBarActiveStep} current step 3 of 7 Application Questions 1 of 2
+label: current step 3 of 7
+label: Application Questions 1 of 2
+label: step 4 of 7
+label: Application Questions 2 of 2
+label: step 5 of 7
+label: Voluntary Disclosures
+label: step 6 of 7
+label: Self Identify
+label: step 7 of 7
+label: Review
+# Application Questions 1 of 2
+# Errors Found
+! Error-To which countries? The field To which countries? is required and must have a value. {errorHeading}
+{applyFlowPrimaryQuestionsPage}
+ {formField-838f10534c020110c002de1e0002a04d}
+label: Are you legally eligible for employment in the country where the job is located?*
+  [dropdown] chosen #primaryQuestionnaire--838f10534c020110c002de1e0002a04d
+ {formField-838f10534c0201d5a76bd39d0002d64d}
+label: What is your required notice period with your current employer?
+  <textarea #primaryQuestionnaire--838f10534c0201d5a76bd39d0002d64d filled>
+ {formField-838f10534c020106e479d39d0002d74d}
+label: Are you available to relocate?*
+  [dropdown] chosen #primaryQuestionnaire--838f10534c020106e479d39d0002d74d
+ {formField-838f10534c0201ccb7b11caf0002ef4d}
+label: To which countries?*
+  <input:checkbox #838f10534c0201d2525687ad0002db4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Within the United States
+  <input:checkbox #838f10534c0201aac67687ad0002dd4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: United Kingdom
+  <input:checkbox #838f10534c02013f2d9187ad0002df4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Germany
+  <input:checkbox #838f10534c02010f37ac87ad0002e14d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Czech Republic
+  <input:checkbox #838f10534c020161392288ad0002e34d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: China
+  <input:checkbox #838f10534c02011f656688ad0002e54d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Netherlands
+  <input:checkbox #838f10534c020173828288ad0002e74d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: France
+  <input:checkbox #838f10534c020132aa9d88ad0002e94d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Spain
+  <input:checkbox #838f10534c02012106ba88ad0002eb4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Italy
+  <input:checkbox #838f10534c02014087d388ad0002ed4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Other Country Not Listed
+! Error: The field To which countries? is required and must have a value. {inputAlert}
+ {formField-838f10534c020141e074c0b90002f74d}
+label: Does a family member currently work for Novanta?*
+  [dropdown] chosen #primaryQuestionnaire--838f10534c020141e074c0b90002f74d
+  [button] Back {pageFooterBackButton}
+  [button] Save and Continue {pageFooterNextButton}
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link] Privacy Policy {privacyLink}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-21 18:29:16  skipped  VOC Analyst @ swbc
+url: https://swbc.wd1.myworkdayjobs.com/swbccareers/job/Remote-Site---TX/VOC-Analyst-1_R0015828-2/apply/applyManually
+stage: Application Questions
+why: can't truthfully answer required: Are you a tobacco user? Tobacco products include, but are no
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+# Careers at SWBC
+  [button] Settings #settingsSelectorButton {utilityMenuButton}
+  [button] <email> {utilityMenuButton} opens-true
+  [button] SWBC.com {navigationItem-SWBC.com}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Candidate Home {navigationItem-Candidate Home}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# VOC Analyst
+label: completed step 1 of 6
+label: My Information
+label: completed step 2 of 6
+label: My Experience
+{progressBarActiveStep} current step 3 of 6 Application Questions
+label: current step 3 of 6
+label: Application Questions
+label: step 4 of 6
+label: Voluntary Disclosures
+label: step 5 of 6
+label: Self Identify
+label: step 6 of 6
+label: Review
+# Application Questions
+{applyFlowPrimaryQuestionsPage}
+ {formField-d2c20ca8ce7101e35f4bb679f41ce587}
+label: What is your current base salary/hourly rate? Did you receive any bonus, commission, or other additional compe
+  <textarea #primaryQuestionnaire--d2c20ca8ce7101e35f4bb679f41ce587 required empty>
+ {formField-d2c20ca8ce7101261158b679f41ce687}
+label: Do you desire an hourly or salary position?*
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce7101261158b679f41ce687
+ {formField-d2c20ca8ce710172f6b43ceff41c3a89}
+label: Type of employment desired.*
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce710172f6b43ceff41c3a89
+ {formField-d2c20ca8ce7101092edf3ceff41c3e89}
+label: Date available for work.*
+  text: current value is MM/DD/YYYY
+  <input #primaryQuestionnaire--d2c20ca8ce7101092edf3ceff41c3e89-dateS {dateSectionMonth-input} required empty>
+  <input #primaryQuestionnaire--d2c20ca8ce7101092edf3ceff41c3e89-dateS {dateSectionDay-input} required empty>
+  <input #primaryQuestionnaire--d2c20ca8ce7101092edf3ceff41c3e89-dateS {dateSectionYear-input} required empty>
+  [button]  {dateIcon}
+ {formField-d2c20ca8ce7101ba68e43ceff41c3f89}
+label: List days and times you are available to work, please specify AM or PM.*
+  <textarea #primaryQuestionnaire--d2c20ca8ce7101ba68e43ceff41c3f89 required empty>
+ {formField-d2c20ca8ce71017c47e93ceff41c4089}
+label: Have you previously been employed by, or worked as a contractor or temporary employee for, SWBC?*
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce71017c47e93ceff41c4089
+ {formField-d2c20ca8ce71011ff8183deff41c4689}
+label: Do you have any relatives working for SWBC?*
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce71011ff8183deff41c4689
+ {formField-d2c20ca8ce710136142a3deff41c4a89}
+label: Select the highest level of education that you have completed. Please note that SWBC will verify this informat
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce710136142a3deff41c4a89
+ {formField-d2c20ca8ce71018f04803deff41c5889}
+label: Are you legally eligible for employment in this country? (all new hires will be required to provide proof of e
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce71018f04803deff41c5889
+ {formField-d2c20ca8ce7101be379f3deff41c5b89}
+label: Have you ever been convicted of a felony? A conviction does not necessarily disqualify you from employment. Th
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce7101be379f3deff41c5b89
+ {formField-d2c20ca8ce7101f4d6b23deff41c5f89}
+label: Have you been convicted of a misdemeanor in the last seven (7) years? A conviction does not necessarily disqua
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce7101f4d6b23deff41c5f89
+ {formField-d2c20ca8ce71018facd83deff41c6389}
+label: Are you a tobacco user? Tobacco products include, but are not limited to; cigarettes (of any kind including he
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce71018facd83deff41c6389
+  [button] Back {pageFooterBackButton}
+  [button] Save and Continue {pageFooterNextButton}
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-21 18:29:49  skipped  Administrative Assistant - The Fonda @ aegworldwide
+url: https://job-boards.greenhouse.io/aegworldwide/jobs/8936678002
+stage: page 1
+why: can't truthfully answer required: Equal Employment Opportunity Statement AEG believes in equal
+# Administrative Assistant - The Fonda
+  [button] Apply
+  text: Serve as the primary onsite administrative point of contact, including coordinating inter-office communications, ordering office supplies, r
+  text: Provide administrative and customer service support, including maintenance requests, ticketing assistance, high-volume inquiries, venue emai
+  text: Coordinate with Ticketing and Operations on escalated or specialized guest needs, including ADA requests, complaints, and ticketing issues v
+  text: Coordinate weekly cash deliveries and organize funds by show.
+  text: Work regular weekly box office shift.
+  text: Coordinate venue repairs and maintenance, including scheduling support and providing onsite access for plumbing, electrical, HVAC, pest cont
+  text: Manage venue poster program, including selecting appropriate show posters, maintaining exterior displays, printing/picking up calendar and s
+  text: Assist with GM expense tracking/processing.
+  text: Support Activations & Partnerships with sponsor site tours, venue measurements, and other onsite logistical needs.
+  text: Manage and maintain supervisor's calendar. Establish and maintain filing systems, contact lists and other databases including CRM database e
+  text: High School Diploma or its equivalency
+  text: 1-2 years of office administration work experience
+  text: Strong written and verbal communication skills.
+  text: Ability to prioritize and multi-task to meet deadlines.
+  text: Strong interpersonal, organizational, and customer service skills.
+  text: Ability to effectively collaborate and build productive working relationships across multiple departments.
+  text: Ability to work independently and as part of a team.
+  text: Proficient in Microsoft Office Suite (Word, Excel, Outlook); and ability to learn required business systems.
+  text: This position is not eligible for a bonus under the current bonus plan requirements.
+  text: AEG reserves the right to change or modify the employee’s job description whether orally or in writing, at any time during the employment re
+  text: AEG's policy is to hire the most qualified applicants. We are an equal opportunity employer and will not discriminate against any individual
+  text: Employer does not offer work visa sponsorship for this position.
+  text: Interested in building your career at AEG Worldwide? Get future opportunities sent straight to your email.
+# Apply for this job
+  text: indicates a required field
+  [button] Autofill my application
+<iframe about:blank>
+  text: Autofill imports your profile info into this application.
+label: First Name*
+  <input:text #first_name required empty>
+label: Last Name*
+  <input:text #last_name required empty>
+label: Preferred First Name
+  <input:text #preferred_name empty>
+label: Email*
+  <input:text #email required empty>
+label: Phone
+label: Country*
+  <input:text #country required empty>
+  [button] 
+  <input required empty>
+  <input:tel #phone required empty>
+label: Location (City)*
+  <input:text #candidate-location required empty>
+  <input required empty>
+  [button] Locate me
+  [button] Attach
+label: Attach
+  <input:file #resume no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: Enter manually
+  text: Accepted file types: pdf, doc, docx, txt, rtf
+  [button] Attach
+  <input:file #cover_letter no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: School*
+  <input:text #school--0 required empty>
+  [button] 
+  <input required empty>
+label: Degree*
+  <input:text #degree--0 required empty>
+  [button] 
+  <input required empty>
+label: Discipline*
+  <input:text #discipline--0 required empty>
+  [button] 
+  <input required empty>
+label: Start date month
+  <input:text #start-month--0 empty>
+  [button] 
+label: Start date year
+  <input:number #start-year--0 empty>
+label: End date month
+  <input:text #end-month--0 empty>
+  [button] 
+label: End date year
+  <input:number #end-year--0 empty>
+  [button] Add another
+label: Current Company*
+  <input:text #question_39193409002 required empty>
+label: Current Title*
+  <input:text #question_39193410002 required empty>
+label: LinkedIn Profile
+  <input:text #question_39193411002 empty>
+label: Website
+  <input:text #question_39193412002 empty>
+label: Are you at least 18 years of age or older ?*
+  <input:text #question_39193413002 required empty>
+  [button] 
+  <input required empty>
+label: Are you authorized to work in the US? *
+  <input:text #question_39193414002 required empty>
+  [button] 
+  <input required empty>
+label: Are you currently employed by AEG or any affiliates- full time or part time?*
+  <input:text #question_39193415002 required empty>
+  [button] 
+  <input required empty>
+label: Have you previously been employed with AEG or any affiliates either full-time or part-time?*
+  <input:text #question_39193416002 required empty>
+  [button] 
+  <input required empty>
+label: Offers of employment are contingent upon passing pre-employment background checks. Drug and/or credit check sc
+  <input:text #question_39193417002 required empty>
+  [button] 
+  <input required empty>
+label: Do you acknowledge the AEG HR Privacy Notice?*
+  <input:text #question_39193418002 required empty>
+  [button] 
+  <input required empty>
+label: Do you acknowledge the AEG Job Applicant Privacy Policy?*
+  <input:text #question_39193419002 required empty>
+  [button] 
+  <input required empty>
+  text: AEG Job Applicant Privacy Policy
+label: Are you able to perform all essential job duties with or without accommodation?*
+  <input:text #question_39193420002 required empty>
+  [button] 
+  <input required empty>
+label: Equal Employment Opportunity Statement AEG believes in equal employment opportunities for all, regardless of r
+  <input:text #question_39193421002 required empty>
+  [button] 
+  <input required empty>
+# AEG Custom Demographic Questions (US)
+  text: It is AEG's policy to prohibit unlawful discrimination against any employee or applicant for employment based on any legally protected chara
+label: Gender: I identify as*
+  <input:text #<phone> required empty>
+  [button] 
+  <input required empty>
+# Voluntary Self-Identification
+  text: For government reporting purposes, we ask candidates to respond to the below self-identification survey. Completion of the form is entirely 
+  text: As set forth in AEG Worldwide’s Equal Employment Opportunity policy, we do not discriminate on the basis of any protected group status under
+label: Gender
+  <input:text #gender empty>
+  [button] 
+label: Are you Hispanic/Latino?
+  <input:text #hispanic_ethnicity empty>
+  [button] 
+  text: Race & Ethnicity Definitions
+  text: If you believe you belong to any of the categories of protected veterans listed below, please indicate by making the appropriate selection. 
+  text: A "disabled veteran" is one of the following: a veteran of the U.S. military, ground, naval or air service who is entitled to compensation (
+  text: A "recently separated veteran" means any veteran during t
+
+=== 2026-12-21 18:31:46  skipped  Analyst, M&A Operations and AI Enablement @ talentmanagementsolution
+url: https://talentmanagementsolution.wd3.myworkdayjobs.com/perseus-careers1/job/Remote---USA/Analyst--M-A-Operations-and-AI-Enablement_R55869/apply/applyManually
+stage: My Information
+why: stuck on Workday's 'My Information' page; Workday says: ['the page did not move on after Next']; fields flagged: none
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [button] English #languageSelectorButton {utilityMenuButton}
+  [button] Sign In {utilityButtonSignIn}
+  [button] Corporate site {navigationItem-Corporate site}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# Analyst, M&A Operations and AI Enablement
+{progressBarActiveStep} current step 1 of 6 My Information
+label: current step 1 of 6
+label: My Information
+label: step 2 of 6
+label: My Experience
+label: step 3 of 6
+label: Application Questions
+label: step 4 of 6
+label: Voluntary Disclosures
+label: step 5 of 6
+label: Self Identify
+label: step 6 of 6
+label: Review
+# My Information
+  [button] Next {pageFooterNextButton} disabled
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-21 18:31:59  skipped  Guest Services Coordinator @ fletcherjonesmotorcars
+url: https://job-boards.greenhouse.io/fletcherjonesmotorcars/jobs/5326862007
+stage: page 1
+why: can't truthfully answer required: What is your preferred method of communication?*
+# Guest Services Coordinator
+  [button] Apply
+  text: At Fletcher Jones Motorcars, our mission is to deliver a world class guest experience through the pursuit of excellence. It is this journey,
+  text: We are currently seeking a Guest Services Coordinator to join our team. As a Guest Services Coordinator, you will play an important role in 
+  text: Professional development assistance
+  text: Coordinate communication between the Business Development Center (BDC), Service Advisors, and other dealership personnel to ensure a seamles
+  text: Schedule service appointments across multiple communication channels based on guest needs and department availability.
+  text: Assist management in maintaining an accurate and efficient service appointment schedule.
+  text: Conduct proactive guest outreach regarding recalls, prepaid maintenance, warranty-related follow-up, and other service needs, scheduling app
+  text: Monitor guest communications to ensure inquiries are addressed, timely vehicle status updates are provided, and outstanding concerns receive
+  text: Coordinate vehicle status requests, pricing inquiries, and tow-in arrangements with appropriate Service Department personnel.
+  text: Assist guests with service-related concerns, identify appropriate solutions, and partner with management to resolve escalated concerns.
+  text: Collaborate with courtesy vehicle and valet teams to improve operational efficiency and enhance the guest experience.
+  text: Track and analyze guest feedback, communication activity, and service coordination metrics to identify trends and opportunities for improvem
+  text: Provide management with constructive feedback and recommendations regarding processes, procedures, and guest experience opportunities.
+  text: Assist management in developing and implementing processes that improve service delivery, communication, and guest satisfaction.
+  text: Support the Guest Services Lead in the daily operation of the department.
+  text: A genuine passion for delivering a world class guest experience.
+  text: Strong verbal, written, and interpersonal communication skills.
+  text: Excellent organizational, time management, and multitasking abilities.
+  text: Strong problem-solving and conflict resolution skills.
+  text: Ability to work collaboratively across departments in a fast-paced environment.
+  text: Proficiency with computers and the ability to learn dealership systems and communication platforms.
+  text: High school diploma or equivalent, two years of related experience or training, or an equivalent combination of education and experience.
+  text: At Fletcher Jones Motorcars, we attract, nurture, and retain the most talented people in the industry by providing the highest quality work 
+  text: We are an Equal Opportunity Employer
+# Apply for this job
+  text: indicates a required field
+label: First Name*
+  <input:text #first_name required empty>
+label: Last Name*
+  <input:text #last_name required empty>
+label: Email*
+  <input:text #email required empty>
+label: Phone
+label: Country*
+  <input:text #country required empty>
+  [button] 
+  <input required empty>
+  <input:tel #phone required empty>
+label: Location (City)*
+  <input:text #candidate-location required empty>
+  <input required empty>
+  [button] Locate me
+  [button] Attach
+label: Attach
+  <input:file #resume no-file>
+  [button] Dropbox
+  [button] Google Drive
+  [button] Enter manually
+label: Enter manually
+  text: Accepted file types: pdf, doc, docx, txt, rtf
+label: Address*
+  <input:text #question_13708625007 required empty>
+label: City*
+  <input:text #question_13708626007 required empty>
+label: State*
+  <input:text #question_13708627007 required empty>
+  [button] 
+  <input required empty>
+label: Zip/Postal Code*
+  <input:text #question_13708628007 required empty>
+label: Are you authorized to work in the United States?*
+  <input:text #question_13708629007 required empty>
+  [button] 
+  <input required empty>
+label: Are you open to receiving SMS communications from our team? *
+  <input:text #question_13708630007 required empty>
+  [button] 
+  <input required empty>
+  text: Terms of Use | Privacy Policy
+label: What is your preferred method of communication?*
+  <input:text #question_13708631007 required empty>
+  [button] 
+  <input required empty>
+label: How did you hear about us?*
+  <input:text #question_13708633007 required empty>
+  [button] 
+  <input required empty>
+label: Referred by an employee? Please provide their name:
+  <input:text #question_13708634007 empty>
+label: I certify that answers given herein are true, accurate, and complete to the best of my knowledge. I authorize 
+  <input:text #question_13708635007 required empty>
+  text: Please type your name to verify:
+label: Please enter the date*
+  <input:text #question_13708636007 required empty>
+  [button] Submit application
+<iframe https://www.recaptcha.net/recaptcha/enterprise/anchor>
+
+=== 2026-12-21 18:40:42  skipped  Property Tax Agent @ swbc
+url: https://swbc.wd1.myworkdayjobs.com/swbccareers/job/Remote-Site---TX/Property-Tax-Agent_R0015916/apply/applyManually
+stage: Application Questions
+why: can't truthfully answer required: Are you a tobacco user? Tobacco products include, but are no
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+# Careers at SWBC
+  [button] Settings #settingsSelectorButton {utilityMenuButton}
+  [button] <email> {utilityMenuButton} opens-true
+  [button] SWBC.com {navigationItem-SWBC.com}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Candidate Home {navigationItem-Candidate Home}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# Property Tax Agent
+label: completed step 1 of 6
+label: My Information
+label: completed step 2 of 6
+label: My Experience
+{progressBarActiveStep} current step 3 of 6 Application Questions
+label: current step 3 of 6
+label: Application Questions
+label: step 4 of 6
+label: Voluntary Disclosures
+label: step 5 of 6
+label: Self Identify
+label: step 6 of 6
+label: Review
+# Application Questions
+{applyFlowPrimaryQuestionsPage}
+ {formField-d2c20ca8ce7101e35f4bb679f41ce587}
+label: What is your current base salary/hourly rate? Did you receive any bonus, commission, or other additional compe
+  <textarea #primaryQuestionnaire--d2c20ca8ce7101e35f4bb679f41ce587 required empty>
+ {formField-d2c20ca8ce7101261158b679f41ce687}
+label: Do you desire an hourly or salary position?*
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce7101261158b679f41ce687
+ {formField-d2c20ca8ce710172f6b43ceff41c3a89}
+label: Type of employment desired.*
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce710172f6b43ceff41c3a89
+ {formField-d2c20ca8ce7101092edf3ceff41c3e89}
+label: Date available for work.*
+  text: current value is MM/DD/YYYY
+  <input #primaryQuestionnaire--d2c20ca8ce7101092edf3ceff41c3e89-dateS {dateSectionMonth-input} required empty>
+  <input #primaryQuestionnaire--d2c20ca8ce7101092edf3ceff41c3e89-dateS {dateSectionDay-input} required empty>
+  <input #primaryQuestionnaire--d2c20ca8ce7101092edf3ceff41c3e89-dateS {dateSectionYear-input} required empty>
+  [button]  {dateIcon}
+ {formField-d2c20ca8ce7101ba68e43ceff41c3f89}
+label: List days and times you are available to work, please specify AM or PM.*
+  <textarea #primaryQuestionnaire--d2c20ca8ce7101ba68e43ceff41c3f89 required empty>
+ {formField-d2c20ca8ce71017c47e93ceff41c4089}
+label: Have you previously been employed by, or worked as a contractor or temporary employee for, SWBC?*
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce71017c47e93ceff41c4089
+ {formField-d2c20ca8ce71011ff8183deff41c4689}
+label: Do you have any relatives working for SWBC?*
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce71011ff8183deff41c4689
+ {formField-d2c20ca8ce710136142a3deff41c4a89}
+label: Select the highest level of education that you have completed. Please note that SWBC will verify this informat
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce710136142a3deff41c4a89
+ {formField-d2c20ca8ce71018f04803deff41c5889}
+label: Are you legally eligible for employment in this country? (all new hires will be required to provide proof of e
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce71018f04803deff41c5889
+ {formField-d2c20ca8ce7101be379f3deff41c5b89}
+label: Have you ever been convicted of a felony? A conviction does not necessarily disqualify you from employment. Th
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce7101be379f3deff41c5b89
+ {formField-d2c20ca8ce7101f4d6b23deff41c5f89}
+label: Have you been convicted of a misdemeanor in the last seven (7) years? A conviction does not necessarily disqua
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce7101f4d6b23deff41c5f89
+ {formField-d2c20ca8ce71018facd83deff41c6389}
+label: Are you a tobacco user? Tobacco products include, but are not limited to; cigarettes (of any kind including he
+  [dropdown] nothing chosen #primaryQuestionnaire--d2c20ca8ce71018facd83deff41c6389
+  [button] Back {pageFooterBackButton}
+  [button] Save and Continue {pageFooterNextButton}
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-21 18:41:16  skipped  Production Technician [C] @ novanta
+url: https://novanta.wd5.myworkdayjobs.com/novanta-careers/job/North-Syracuse-NY/Production-Technician--C-_R009747/apply/applyManually
+stage: Application Questions 1 of 2
+why: can't truthfully answer required: Within the United States; United Kingdom; Germany; Czech Republic; China; Netherlands; France; Spain; Italy; Other Country Not Listed
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+  [button] English #languageSelectorButton {utilityMenuButton}
+  [button] Settings #settingsSelectorButton {utilityMenuButton}
+  [button] <email> {utilityMenuButton} opens-true
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Candidate Home {navigationItem-Candidate Home}
+{applyFlowPage}
+  [button] Back to Job Posting {backToJobPosting}
+# Production Technician [C]
+label: completed step 1 of 7
+label: My Information
+label: completed step 2 of 7
+label: My Experience
+{progressBarActiveStep} current step 3 of 7 Application Questions 1 of 2
+label: current step 3 of 7
+label: Application Questions 1 of 2
+label: step 4 of 7
+label: Application Questions 2 of 2
+label: step 5 of 7
+label: Voluntary Disclosures
+label: step 6 of 7
+label: Self Identify
+label: step 7 of 7
+label: Review
+# Application Questions 1 of 2
+# Errors Found
+! Error-To which countries? The field To which countries? is required and must have a value. {errorHeading}
+{applyFlowPrimaryQuestionsPage}
+ {formField-838f10534c020110c002de1e0002a04d}
+label: Are you legally eligible for employment in the country where the job is located?*
+  [dropdown] chosen #primaryQuestionnaire--838f10534c020110c002de1e0002a04d
+ {formField-838f10534c0201d5a76bd39d0002d64d}
+label: What is your required notice period with your current employer?
+  <textarea #primaryQuestionnaire--838f10534c0201d5a76bd39d0002d64d filled>
+ {formField-838f10534c020106e479d39d0002d74d}
+label: Are you available to relocate?*
+  [dropdown] chosen #primaryQuestionnaire--838f10534c020106e479d39d0002d74d
+ {formField-838f10534c0201ccb7b11caf0002ef4d}
+label: To which countries?*
+  <input:checkbox #838f10534c0201d2525687ad0002db4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Within the United States
+  <input:checkbox #838f10534c0201aac67687ad0002dd4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: United Kingdom
+  <input:checkbox #838f10534c02013f2d9187ad0002df4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Germany
+  <input:checkbox #838f10534c02010f37ac87ad0002e14d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Czech Republic
+  <input:checkbox #838f10534c020161392288ad0002e34d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: China
+  <input:checkbox #838f10534c02011f656688ad0002e54d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Netherlands
+  <input:checkbox #838f10534c020173828288ad0002e74d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: France
+  <input:checkbox #838f10534c020132aa9d88ad0002e94d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Spain
+  <input:checkbox #838f10534c02012106ba88ad0002eb4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Italy
+  <input:checkbox #838f10534c02014087d388ad0002ed4d-838f10534c0201ccb7b11caf000 required question-unanswered>
+label: Other Country Not Listed
+! Error: The field To which countries? is required and must have a value. {inputAlert}
+ {formField-838f10534c020141e074c0b90002f74d}
+label: Does a family member currently work for Novanta?*
+  [dropdown] chosen #primaryQuestionnaire--838f10534c020141e074c0b90002f74d
+  [button] Back {pageFooterBackButton}
+  [button] Save and Continue {pageFooterNextButton}
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link] Privacy Policy {privacyLink}
+  text: © 2026 Workday, Inc. All rights reserved.
 
