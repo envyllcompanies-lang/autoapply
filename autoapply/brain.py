@@ -1901,6 +1901,13 @@ class Brain:
             got = pick(re.compile(r"^\W*no\b", re.I))
             if got is not _UNSET:
                 return got
+        if ob.startswith("y") and self._OUTSIDE_BIZ_Q.search(q):
+            if has_opts:                       # you own Envy LLC (registered 2026-12-20): answer Yes
+                got = pick(re.compile(r"^\W*yes\b", re.I))
+                if got is not _UNSET:
+                    return got
+            elif kind in ("text", "textarea") and self.facts.get("outside_business_detail"):
+                return str(self.facts["outside_business_detail"])
         yes_rx = re.compile(r"^\W*yes\b|\b(i )?(hereby )?(authorize|consent|agree|acknowledge|accept)\b", re.I)
         no_rx = re.compile(r"\b(do not|don.t|not) (authorize|consent|agree|accept)|decline|disagree|refuse|^\W*no\b", re.I)
         if has_opts and cons.get("consent_boxes") and not re.search(r"arbitrat|\bjury\b|class[- ]action", q) and \
