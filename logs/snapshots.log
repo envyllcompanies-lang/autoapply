@@ -1,48 +1,3 @@
-=== 2026-12-15 05:09:50  skipped  Testing Specialist (Bilingual) @ The National Center for Construction Education
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4731314
-stage: page 4
-why: stuck on step 4; page says: ['What makes you a great fit for this position? (required)\n\nMust be 1000 character']; fields flagged: none; buttons: :Previous Step; btnNext:Next Step
-  text: Testing Specialist (Bilingual)
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-  text: Are you a U.S. citizen or do you have permanent authorization to work in the U.S.? Please identify the type of employment authorization you 
-  <input:radio #multiQuestionAnswer481857_0 question-unanswered>
-label: I am a U.S. Citizen
-  <input:radio #multiQuestionAnswer481857_1 question-unanswered>
-label: Permanent Resident Card (Green Card)
-  <input:radio #multiQuestionAnswer481857_2 question-unanswered>
-label: Employment Based Visa (EB1, EB2, etc.)
-  <input:radio #multiQuestionAnswer481857_3 question-unanswered>
-label: Other
-  <input:radio #multiQuestionAnswer481857_4 question-answered>
-label: None of the above
-label: If you answered "Other" above, please specify the type of employment authorization you currently hold.
-  <textarea:text #screener-question-1-textarea empty>
-  text: Would you agree to a drug and background screening?
-  <input:radio #multiQuestionAnswer481858_0 question-answered>
-label: Yes
-  <input:radio #multiQuestionAnswer481858_1 question-unanswered>
-label: No
-  text: How many years experience do you have?
-  <input:checkbox #multiQuestionAnswer481859_0 question-unanswered>
-label: 0-1 years
-  <input:checkbox #multiQuestionAnswer481859_1 question-unanswered>
-label: 2-3 years
-  <input:checkbox #multiQuestionAnswer481859_2 question-answered>
-label: More than 3 years
-label: What makes you a great fit for this position?
-  <textarea:text #screener-question-4-textarea filled>
-label: Must be 1000 characters or fewer
-label: Please provide links to your social media accounts, as applicable (i.e. Facebook, Twitter, Instagram, LinkedIn
-  <textarea:text #screener-question-5-textarea filled>
-  [button] Previous Step
-  [button] Next Step {btnNext}
-  text: The National Center for Construction Education: Privacy Policy
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
 === 2026-12-15 05:25:13  blocked  Project Accountant @ waremalcomb
 url: https://jobs.lever.co/waremalcomb/3dfc27b8-b792-4a9a-a59e-c65d08cad30b/apply
 stage: page 1
@@ -5537,4 +5492,51 @@ label: Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black o
 label: Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify
 <iframe https://newassets.hcaptcha.com/captcha/v1/e13bf770dc0932d26d39f47d8c0ea332061c85>
   [button] SUBMIT APPLICATION
+
+=== 2026-12-22 19:26:13  unconfirmed  Administrative Assistant | Luxury High-Rise - East Denver @ wrmc
+url: https://apply.workable.com/wrmc/j/BDEE937A01/apply
+stage: page 1
+why: no confirmation after submit; page ends: 'formation, sexual orientation, gender identity or any other reason prohibited by law in provision of employment opportunities and benefits. View website View all jobs Help Accessibility Cookie settings Powered byWorkable'
+# Administrative Assistant | Luxury High-Rise - East Denver
+  text: Save time by importing your resume in one of the following formats: .pdf, .doc, .docx, .odt, or .rtf.
+  [button] Import resume from opens-true
+# Personal information
+  [link] Clear
+label: * First name
+label: * Last name
+label: * Email
+label: Headline (Optional)
+  [button] +1 opens-dialog
+  <input:tel #input_phone required filled>
+  text: The hiring team may use this number to contact you about this job.
+label: * Address
+  text: Include your city, region, and country, so that employers can easily manage your application.
+label: SVGs not supported by this browser.
+label: Choose file
+  <input:file #input_files_input_k5HXIHHLNbW8LBae no-file>
+# Profile
+  [link] Clear
+  text: <first>_<middle>_delgado_ortega_
+  [button] SVGs not supported by this browser.
+label: Replace file
+  <input:file #input_files_input_OW6h94hlTZ7uLxmK has-file>
+label: Summary (Optional)
+  [button] + Add
+  [button] + Add
+label: Licenses & Certifications (Optional)
+# Details
+  [link] Clear
+label: Cover letter (Optional)
+  text: How did you hear about the position?
+  <input name=CA_38469 required filled>
+label: If you were referred by an employee, please list the name of the employee here. (Optional)
+label: * What is your expected pay?
+  text: Do you have a valid Drivers License?
+label: YES
+label: NO
+label: * Please describe your level of proficiency with Microsoft Office (especially Word, Excel, and Outlook), and s
+label: * How many years of experience do you have working in similar roles (office support, administrative, or custom
+  [button] Submit application
+  text: WRMC, Inc. does not discriminate on the basis of race, sex, color, religion, age, national origin, marital status, disability, veteran statu
+  [button] Cookie settings
 
