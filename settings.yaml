@@ -263,6 +263,17 @@ writer:
     - {name: mistral, base_url: "https://api.mistral.ai/v1", role: match, model: [mistral-small-latest, mistral-medium-latest],
        api_key_env: MISTRAL_API_KEY, rpm: 20, tpm: 400000, tpd: 3000000, batch: 5}
 
+# (2026-12-23) consulting and freelance project leads: one-time projects rarely reach job boards, so the bot also reads
+# Hacker News' "Seeking freelancer" thread, Reddit hiring posts, Freelancer.com's open projects and the contract listings on
+# the remote job feeds, keeps the ones that match your consulting services, and emails them to you (nothing is bid on or sent).
+projects:
+  enabled: true
+  every_hours: 20           # one email a day at most, and only when something new fits
+  min_score: 3              # how strongly a post has to match your services (one automation / workflow / SOP word is enough)
+  max_age_days: 21          # older posts are left out
+  max_per_email: 25
+  skip: []                  # sources to leave out: hn, reddit, freelancer, remote_contract
+
 aggregators:
   jobboard:                 # a public daily snapshot of ~1.4 million open postings on 20,000+ company career sites
     enabled: true

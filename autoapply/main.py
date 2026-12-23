@@ -530,6 +530,11 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
             interviews.send_one_off(cfg, db, log)            # a one-off email you approved in chat, sent once
             interviews.answer_query(cfg, db, co_name, log)   # the list when you ask: email yourself "interviews"
             interviews.living_list(cfg, db, co_name, log)    # ...and on its own whenever a new invitation arrives
+            try:      # (2026-12-23) consulting and freelance project leads, emailed to you once a day when new ones fit
+                from . import projects
+                projects.run(cfg, db, log)
+            except Exception as e:
+                log(f"  consulting leads: skipped this run ({str(e)[:100]})")
         except Exception as e:
             log(f"  interviews: skipped this run ({str(e)[:100]})")
             try:          # a failure here could mean an interview went unscheduled: you hear about it once a day at most
