@@ -2717,3 +2717,25 @@ Implementa; backToJobPosting:Back to Job Posting; jobTitleHeading:Implementation
 [19:07:59]   by site  greenhouse: 1 applied
 [19:07:59]   by site  workable: 1 manual
 [19:07:59]   by site  ashby: 1 manual
+[19:26:09] === autoapply run (LIVE) build 2026-12-02-a ===
+[19:26:10] Writer: essays, cover letters and unusual multiple-choice questions use github-big, github-mini, groq, groq-20b, groq-qwen, gemini-lite (free tiers, in that order); résumé-match checks use gemini-flash, gemini-lite, groq-20b, groq-qwen (at most this part of a shared model's day: gemini-lite 60%, groq-20b 25%, groq-qwen 25%); not used: cerebras (no CEREBRAS_API_KEY), mistral (no MISTRAL_API_KEY)
+[19:26:11] mail: logged in to delgado@alumni.usc.edu OK
+[19:26:25] Discovering jobs…
+[19:26:25] Job search already ran at 19:05 (searches run every 3 h): this run only applies
+[19:26:26]   agg/jobboard: today's snapshot was already read (it changes once a day)
+[19:26:26] 0 open roles, 0 new
+[19:26:26] Scored 0 new roles: 0 candidates for the résumé check, 0 with nothing going for them, 0 filtered out by title/location (finding and scoring took 0.3 min)
+[19:26:26] 5 jobs queued: 0 already matched to your résumé, 5 waiting for that check (best prospects first; the bar is a match of 50% in Los Angeles, 50% near home, 60% remote, 60% elsewhere). Applying to up to 473 now
+[19:26:26] Time for this run: 50 min in all (7929 of 1850 free Actions minutes used this month)
+[19:26:27] Accounts: ON (delgado@alumni.usc.edu)
+[19:26:38]   match  55%  Technical Consultant - RTSM (Remote) @ veeva — same role at this employer, checked before: Candidate has programming skills, but lacks the required
+[19:26:39]   match  55%  Technical Consultant - RTSM (Remote) @ veeva — same role at this employer, checked before: same role at this employer, checked before: Candidate ha
+[19:26:39]   match  60%  Consultant - Congress Event @ veeva — same role at this employer, checked before: apply by hand (human check): lever stops every automated
+[19:26:39] → Consultant - Congress Event @ veeva (match 60%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[19:26:42]   match  75%  Configuration Consultant - RTSM @ veeva — Strong client-facing configuration and systems background, though lacking specific life sciences or 
+[19:26:42] → Configuration Consultant - RTSM @ veeva (match 75%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[19:26:43]   match  75%  Configuration Consultant - RTSM @ veeva — same role at this employer, checked before: apply by hand (human check): lever stops every automated
+[19:26:43] → Configuration Consultant - RTSM @ veeva (match 75%): on your apply-by-hand list (lever asks every applicant to pass a human check)
+[19:26:43] Résumé checks this run: 5 (3 passed) in 1 calls. Free writer allowance used today: groq 53k/195k tokens (+18k served from its cache, not counted); groq-20b 36k/195k tokens (+4k served from its cache, not counted); groq-qwen 20k/195k tokens; gemini-lite 74/480 requests (+9k served from its cache, not counted); gemini-flash 0/18 requests; github-mini 3/140 requests; github-big 3/45 requests
+[19:26:43] Summary: 2 low_score. Report: /home/runner/work/autoapply/autoapply/reports/2026-12-23.md
+[19:26:43]   by site  lever: 3 manual
