@@ -44,6 +44,8 @@ T_MID = re.compile(r"\b(intermediate|experienced|mid[- ]level|specialist iii|con
 
 # -------------------------------------------------------------------------------------------------------- eligibility
 ALLOW_CONTRACT = False      # main sets it from search.allow_contract: contract and contract-to-hire office roles are applied to
+ALLOW_FREELANCE = False     # main sets it from search.allow_freelance: freelance / 1099 consulting projects are applied to
+                            # (gig work like delivery or rideshare is still left out), and 'Consultant' is not read as mid-level
 NOT_ELIGIBLE = [
     # ('full-time and part-time openings', 'benefits for part-time employees' in the fine print of a full-time job: not part-time)
     (re.compile(r"(?<!full[- ]time and )(?<!full[- ]time or )(?<!full[- ]time/)(?<!full[- ]time & )(?<!full[- ]time, )"
@@ -202,6 +204,8 @@ def classify(title: str, desc: str = "", pay_low: float | None = None, pay_high:
     for rx, why in TITLE_NOT_ELIGIBLE:
         if why.startswith("hourly retail") and re.search(r"\b(analyst|planner|planning|strategy|buyer)\b", t, re.I):
             continue                                   # corporate retail roles (store operations analyst, retail planner)
+        if why == "freelance / gig work" and ALLOW_FREELANCE and not re.search(r"\bgig\b", t, re.I):
+            continue                                   # one-time consulting / freelance projects are fine (search.allow_freelance)
         if why == "contract role" and ALLOW_CONTRACT:
             continue                                   # contract / contract-to-hire office roles are fine (search.allow_contract)
         if rx.search(t):
@@ -228,7 +232,7 @@ def classify(title: str, desc: str = "", pay_low: float | None = None, pay_high:
     elif (m := T_NUMERAL.search(t)):
         title_lvl = 2
         reasons.append(f"level {m.group(1) or m.group(2)} title")
-    elif T_MID.search(t):
+    elif (mid := T_MID.search(t)) and not (ALLOW_FREELANCE and mid.group(0).lower() == "consultant"):
         title_lvl = 2
         reasons.append(f"title says '{T_MID.search(t).group(0)}'")
     elif T_ENTRY.search(t) or T_ONE.search(t):

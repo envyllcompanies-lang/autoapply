@@ -19,6 +19,10 @@ search:
     other: 60                 #   Denver, New York and the rest
   la_area: true               # a posting anywhere in the Los Angeles area counts as Los Angeles (Irvine, Torrance, Burbank,
                               # Long Beach, El Segundo...), in the location filter, the match bar and the queue order
+  remote_only: true           # (2026-12-23) only remote roles open in the US: a posting whose location or text says hybrid
+                              # or on-site is left out, wherever it is (LA, home and Denver included)
+  allow_freelance: true       # (2026-12-23) one-time consulting and freelance (1099) projects are applied to as well as
+                              # full-time roles; gig work (delivery, rideshare) is still left out
   allow_contract: true        # (2026-11-24, 'employed asap') contract, contract-to-hire and temp-to-hire roles are applied to;
                               # freelance / 1099 gig work and plain seasonal or temporary jobs are still left out
   min_score_without_match: 90 # when the free match check has no allowance left: only jobs whose keyword score is this high go
@@ -117,6 +121,37 @@ search:
     - consulting analyst
     - management consultant
     - associate consultant
+    # (2026-12-23) from the services in your consulting work: remote roles and one-time projects in the same areas
+    - consultant
+    - consulting
+    - operations consultant
+    - process consultant
+    - automation consultant
+    - ai consultant
+    - ai automation
+    - business process
+    - process improvement analyst
+    - workflow automation
+    - no-code
+    - low-code
+    - zapier
+    - crm administrator
+    - systems administrator, business
+    - reporting specialist
+    - dashboard
+    - bi analyst
+    - pricing analyst
+    - cost analyst
+    - inventory analyst
+    - demand planner
+    - workforce management
+    - scheduling analyst
+    - project controls
+    - bookkeeper
+    - back office
+    - social media coordinator
+    - social media specialist
+    - social media manager
   titles_exclude_add:         # (2026-11-24) added to your private exclude list: behavior-therapy roles ('Board Certified Behavior
     - behavior analyst        # Analyst', 'Behavior Technician') matched 'analyst' / 'technician' and took 36 of the 73 failed
     - behavioral analyst      # résumé checks on Nov 24; they need clinical certification

@@ -297,12 +297,22 @@ def batch_size(brain, default: int = BATCH) -> int:
         return default
 
 
+CONSULTING = False   # main sets it from search.allow_freelance: one-time consulting / freelance projects are wanted too
+
+
 def _system(profile: dict) -> str:
     """The fixed opening of every match check: the rules and the candidate's side. It is the same in every call, and goes
     first, so a provider that caches repeated prompt openings (Groq does) counts it once."""
-    return (f"{PROMPT}\n\nCANDIDATE\n{_digest(profile)}\nTarget: entry-level operations, business operations, "
-            f"process improvement, project coordination, analyst, supply chain and construction/real-estate project or finance "
-            f"roles; 0-3 years of experience.")
+    rules = PROMPT
+    target = ("entry-level operations, business operations, process improvement, project coordination, analyst, "
+              "supply chain and construction/real-estate project or finance roles; 0-3 years of experience.")
+    if CONSULTING:
+        rules = rules.replace("salaried professional office role", "professional office role (salaried, contract, or a "
+                              "one-time consulting or freelance project)").replace("freelance or gig work, ", "gig work, ")
+        target += (" Remote only. One-time consulting or freelance projects are wanted too: workflow and process "
+                   "improvement, automation and integrations between applications, data and reporting, scheduling and "
+                   "planning, back-office setup, project controls and social media growth for a business.")
+    return f"{rules}\n\nCANDIDATE\n{_digest(profile)}\nTarget: {target}"
 
 
 def parse_fits(out: str, n: int) -> list[tuple[int | None, str]]:

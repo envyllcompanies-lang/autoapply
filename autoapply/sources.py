@@ -905,6 +905,26 @@ def _excluded_word(k: str, t: str) -> bool:
     return False
 
 
+# (2026-12-23) remote only: a location that says remote, unless it also says hybrid or on-site ('Hybrid - Remote', 'Remote or
+# on-site in Denver' is read as not fully remote), or a description that says the role is remote in the US.
+PART_REMOTE_LOC = re.compile(r"hybrid|on[- ]?site|in[- ]office|flex", re.I)
+ONSITE_TEXT = re.compile(r"\bhybrid (role|position|schedule|work|model|environment)|\bthis (is )?(a |an )?hybrid\b|\bin[- ]office "
+                         r"(role|position|requirement|\d)|\bon[- ]?site (role|position|required|\d)|\b(days?|times?) (a|per) week "
+                         r"(in|at) (the|our) office\b|\b(not|isn.t|is not) (a )?(fully )?remote\b|\bnot eligible for remote\b", re.I)
+
+
+def remote_role(job: Job) -> bool:
+    """True when the posting is a remote role open in the US, from its location field or its own text."""
+    if foreign_place(job.location):
+        return False
+    if remote_in_text(job.description):
+        return True
+    loc = norm_location(job.location)
+    if not REMOTE_RX.search(loc) or PART_REMOTE_LOC.search(loc):
+        return False
+    return not ONSITE_TEXT.search(" ".join((job.description or "").split())[:9000])
+
+
 def prefilter(job: Job, search: dict) -> str | None:
     """Cheap keyword gate before spending tokens. Returns a rejection reason or None."""
     title = level_title(job.title)
@@ -932,6 +952,8 @@ def prefilter(job: Job, search: dict) -> str | None:
         return "role is tied to another country"
     if FLORIDA_RX.search(job.location or "") or FLORIDA_RX.search(title):
         return "tied to Florida (you don't want on-site or Florida-only roles there)"
+    if search.get("remote_only") and not remote_role(job):
+        return "not a remote role (you're applying to remote jobs only)"
     if remote_in_text(job.description) and not foreign_place(job.location):
         return None          # the posting says it is remote in the US: where its location field puts it does not matter
     in_la = bool(search.get("la_area")) and la_area(job.location)       # anywhere in the Los Angeles area counts as Los Angeles

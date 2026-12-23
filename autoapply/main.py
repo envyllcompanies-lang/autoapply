@@ -398,6 +398,7 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
     s["_onsite_ok"] = list((cfg.get("facts") or {}).get("relocation_ok_locations") or [])
     s["_pay_floor"] = (cfg.get("scoring") or {}).get("salary_floor")
     level.ALLOW_CONTRACT = bool(s.get("allow_contract", False))       # contract / contract-to-hire office roles
+    level.ALLOW_FREELANCE = prescreen.CONSULTING = bool(s.get("allow_freelance", False))   # one-time consulting projects
     from . import jobboard as _jb
     _jb.TITLE_KEYS = [str(x).lower() for x in s.get("titles_include") or []]   # the employer-posting lookup keeps only your titles
     _jb.BASE = base
@@ -850,6 +851,10 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
                 db.update(job.key, status="filtered", reason=why_lv)
                 log(f"  ✗ {job.title} @ {job.company}: {why_lv[:120]}")
                 return "drop", None
+        if s.get("remote_only") and not sources.remote_role(job):     # its full posting says hybrid / on-site after all
+            db.update(job.key, status="filtered", reason="not a remote role (you're applying to remote jobs only)")
+            log(f"  ✗ {job.title} @ {job.company}: not fully remote")
+            return "drop", None
         if sources.REMOTE_UNCONFIRMED in (job.location or ""):       # its posting text was never read: not confirmed remote
             db.update(job.key, status="filtered", reason="its site marks it remote, but the posting could not be read to confirm it")
             return "drop", None
