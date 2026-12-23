@@ -1,54 +1,3 @@
-=== 2026-12-16 00:52:09  blocked  Coordinator, Influencer Marketing, Naturium @ elfbeauty
-url: https://jobs.lever.co/elfbeauty/40d59f36-a7ed-4391-a61b-389a3fbd79a8/apply
-stage: page 1
-why: hCaptcha (a human check: the bot stops here) after submit
-# Coordinator, Influencer Marketing, Naturium
-  text: Marketing (Naturium & Rhode) – Integrated Marketing Communications /
-# SUBMIT YOUR APPLICATION
-label: Resume/CV ✱ <file> Success!
-label: Full name ✱
-label: He/him
-label: She/her
-label: They/them
-label: Xe/xem
-label: Ze/hir
-label: Ey/em
-label: Hir/hir
-label: Fae/faer
-label: Hu/hu
-label: Use name only
-label: Custom
-  text: Let the employer know what pronouns you use so that they can address you correctly.
-label: Email ✱
-label: Phone ✱
-label: Current location ✱
-label: Current company ✱
-# LINKS
-label: LinkedIn URL
-label: Twitter URL
-label: GitHub URL
-label: Portfolio URL
-label: Other website
-# PREFERRED NAME
-  <input:text name=cards[aea72c25-29ae-46c2-b465-f9c7761fa0 required filled>
-  <input:text name=cards[aea72c25-29ae-46c2-b465-f9c7761fa0 required filled>
-# BACHELOR'S DEGREE REQUIREMENT - NATURIUM
-  <input:text name=cards[0e608686-09a3-46e2-894d-6e05162355 required filled>
-# NATURIUM LOCATION
-  <textarea name=cards[08b9b1d4-8ae6-4db1-b723-1becdd550f required filled>
-# NATURIUM HYBRID MODEL
-  <textarea name=cards[1eb1c0b8-2d3e-4a74-b555-7f22169705 required filled>
-# NATURIUM - SALARY EXPECTATION
-  <textarea name=cards[6a2e2bd0-4deb-495c-b06b-8c2466a6b3 required filled>
-# U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION (Completion is voluntary and will not subject you to adverse tre
-  text: Our company values diversity. To ensure that we comply with reporting requirements and to learn more about how we can increase diversity in 
-label: Gender Select ... Male Female Decline to self-identify
-label: Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or L
-label: Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify
-<iframe https://newassets.hcaptcha.com/captcha/v1/114a537285a21de4d3ddc48914d586aab8fcb0>
-  [button] SUBMIT APPLICATION
-  text: We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or 
-
 === 2026-12-16 04:22:25  skipped  People Operations Specialist @ lighthouse
 url: https://job-boards.eu.greenhouse.io/lighthouse/jobs/5072482101
 stage: page 1
@@ -5509,6 +5458,42 @@ label: NO
   text: Do you have a Bachelor's Degree?
   text: Do you have experience working with Python?
   text: Please confirm you agree with the base salary of $40,000 USD.
+  [button] Submitting… disabled
+  [button] Cookie settings
+
+=== 2026-12-23 08:50:42  blocked  Finance and Research Analyst @ turing-enterprise-inc
+url: https://apply.workable.com/turing-enterprise-inc/j/A08C236D43/apply
+stage: page 1
+why: Cloudflare's human check held the submit (the form only talked to the check, not the employer)
+# Finance and Research Analyst
+  text: Save time by importing your resume in one of the following formats: .pdf, .doc, .docx, .odt, or .rtf.
+  [button] Import resume from opens-true
+# Personal information
+  [link] Clear
+label: * First name
+label: * Last name
+label: * Email
+label: Headline (Optional)
+  [button] +1 opens-dialog
+  <input:tel #input_phone filled>
+  text: The hiring team may use this number to contact you about this job.
+label: Address (Optional)
+  text: Include your city, region, and country, so that employers can easily manage your application.
+label: SVGs not supported by this browser.
+label: Choose file
+  <input:file #input_files_input_gPF4DW1jAplylavd no-file>
+# Profile
+  [link] Clear
+  [button] + Add
+  [button] + Add
+label: Summary (Optional)
+  text: <first>_<middle>_delgado_ortega_
+  [button] SVGs not supported by this browser.
+label: Replace file
+  <input:file #input_files_input_HWTvPympwwbzyr29 has-file>
+# Details
+  [link] Clear
+label: Cover letter (Optional)
   [button] Submitting… disabled
   [button] Cookie settings
 
