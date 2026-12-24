@@ -1,52 +1,3 @@
-=== 2026-12-16 20:02:23  skipped  Purchasing Agent @ Graham Manufacturing
-url: https://recruiting.paylocity.com/Recruiting/Jobs/Apply/4704595
-stage: page 2
-why: can't truthfully answer required: What schedule are you looking for? (required)
-  [button] 
-  [button] 
-  [button] 
-  [button] 
-  text: (Please select N/A if you are an External Candidate) For Internal Employees - Have you notified your supervisor about applying to this posit
-  <input:radio #multiQuestionAnswer744634_0 question-unanswered>
-label: Yes
-  <input:radio #multiQuestionAnswer744634_1 question-unanswered>
-label: No
-  <input:radio #multiQuestionAnswer744634_2 question-unanswered>
-label: N/A
-label: Why are you searching for a job?/Why is your resume out there?
-  <textarea:text #screener-question-1-textarea empty>
-label: Why did you apply for this position?
-  <textarea:text #screener-question-2-textarea empty>
-label: What are you passionate about?
-  <textarea:text #screener-question-3-textarea empty>
-  text: What schedule are you looking for?
-  <input:radio #multiQuestionAnswer744641_0 question-unanswered>
-label: Any
-  <input:radio #multiQuestionAnswer744641_1 question-unanswered>
-label: Mon - Fri (day shift)
-  <input:radio #multiQuestionAnswer744641_2 question-unanswered>
-label: 2nd shift (Mon - Thur 10 hour days)
-  <input:radio #multiQuestionAnswer744641_3 question-unanswered>
-label: Part time hours through the week
-label: What is your interview availability?
-  <textarea:text #screener-question-5-textarea empty>
-  text: Do you have a valid US drivers license?
-  <input:radio #multiQuestionAnswer881732_0 question-unanswered>
-  <input:radio #multiQuestionAnswer881732_1 question-unanswered>
-  text: Are you a U.S. Citizen, or are you legally authorized to work in the United States?
-  <input:radio #multiQuestionAnswer881733_0 question-unanswered>
-  <input:radio #multiQuestionAnswer881733_1 question-unanswered>
-  text: Will you now or in the future require sponsorship for employment visa status (e.g., H-1B visa status)?
-  <input:radio #multiQuestionAnswer1496317_0 question-unanswered>
-  <input:radio #multiQuestionAnswer1496317_1 question-unanswered>
-label: What do you need from a new position to maintain your current life style?
-  <textarea:text #screener-question-9-textarea empty>
-  [button] Previous Step
-  [button] Next Step {btnNext}
-  text: Graham Manufacturing: Privacy Policy
-  text: SMS Terms and Conditions and Privacy Policy
-  [button] 
-
 === 2026-12-16 20:03:09  skipped  Growth Marketing Associate @ iterativehealth
 url: https://job-boards.greenhouse.io/iterativehealth/jobs/4735440006
 stage: page 1
@@ -5472,4 +5423,170 @@ label: Are you Hispanic/Latino?
   [button] 
   text: Race & Ethnicity Definitions
   text: If you believe you belong to any of the categorie
+
+=== 2026-12-24 16:15:13  unconfirmed  Digital Marketing Analyst @ butterflymx
+url: https://jobs.ashbyhq.com/butterflymx/922dc56d-00ac-452b-8a93-b29930628f6a/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ') We speak up, (5) We think big, do small, (6) We are tenacious. Submit Application ButterflyMX may use Artificial Intelligence with this application. Learn more. Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Digital Marketing Analyst
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+# Basic Contact Information
+label: Full Legal Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone Number
+  <input:tel #be945e12-c6af-4d92-a006-24e78ad6722c required filled>
+label: Yes - I consent to receiving text messages
+label: No - I do not consent to receiving text messages
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Current Home Address (this is required in order for your application to be considered)
+  text: Please provide your full address in this format:
+  text: Street Number, Street Name
+  text: (Apt or Unit # if applicable)
+  <textarea #5bcb987e-5561-4923-89f4-dde3a05bbe63 required filled>
+label: Current State & Country
+  <input filled>
+  [button] 
+label: LinkedIn Profile
+  <input:url #88c386c4-8f68-451b-9076-06d63ff18bdd required filled>
+# Profile
+label: Are you legally authorized to work in the United States without current or future visa sponsorship?
+  [button] Yes
+  [button] No
+  <input:checkbox name=f808bdeb-c2e2-4794-ba22-a561b17d0460 question-answered>
+label: What are your annual compensation requirements?
+  text: Please Note - The text box only accepts numeric inputs.
+  <input:number #b42bab67-7ffb-421c-bb75-107f298a5b4b required filled>
+label: Please pick one of our company values and provide an example of how you have demonstrated this value in your d
+  text: (1) We delight our customers, (2) We take ownership, (3) We are a community of collaborators, (4) We speak up, (5) We think big, do small, (
+  <textarea #7eeb679f-9e92-46d1-8771-021f25a18515 required filled>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2026-12-24 16:17:04  blocked  Outdoor Data Operations Contractor @ alltrails
+url: https://jobs.lever.co/alltrails/d7389e57-253f-4e10-9fd7-cc4eac13e6d1/apply
+stage: page 1
+why: hCaptcha (a human check: the bot stops here) after submit
+# Outdoor Data Operations Contractor
+  text: Data Integrity – Data Integrity /
+# SUBMIT YOUR APPLICATION
+label: Resume/CV ✱ <file> Success!
+label: Full name ✱
+label: He/him
+label: She/her
+label: They/them
+label: Xe/xem
+label: Ze/hir
+label: Ey/em
+label: Hir/hir
+label: Fae/faer
+label: Hu/hu
+label: Use name only
+label: Custom
+  text: Let the employer know what pronouns you use so that they can address you correctly.
+label: Email ✱
+label: Phone
+label: Current location
+label: Current company
+# LINKS
+label: LinkedIn URL ✱
+label: Twitter URL
+label: GitHub URL
+label: Portfolio URL
+label: Other website
+# US CONTRACTOR
+  <select name=cards[ec3af08b-0580-4b18-a7e1-36f99294f5 required filled options=3>
+  <select name=cards[ec3af08b-0580-4b18-a7e1-36f99294f5 required filled options=6>
+  <select name=cards[ec3af08b-0580-4b18-a7e1-36f99294f5 required filled options=3>
+label: Yes, I am based in the United States
+label: No, I do not live in the United States
+  <select name=cards[ec3af08b-0580-4b18-a7e1-36f99294f5 required filled options=3>
+  <textarea name=cards[ec3af08b-0580-4b18-a7e1-36f99294f5 required filled>
+# U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION (Completion is voluntary and will not subject you to adverse tre
+  text: Our company values diversity. To ensure that we comply with reporting requirements and to learn more about how we can increase diversity in 
+label: Gender Select ... Male Female Decline to self-identify
+label: Race Select ... Hispanic or Latino White (Not Hispanic or Latino) Black or African American (Not Hispanic or L
+label: Veteran status Select ... I am a veteran I am not a veteran Decline to self-identify
+<iframe https://newassets.hcaptcha.com/captcha/v1/e1bb21152518b434fb80779c3a38262d90abcb>
+  [button] SUBMIT APPLICATION
+  text: We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or 
+
+=== 2026-12-24 16:17:46  unconfirmed  Recruitment Operations & Systems Specialist @ absorblms
+url: https://jobs.ashbyhq.com/absorblms/642dbdc8-77e3-4853-9908-7ff11661f6f7/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'n opt out on this page. Opting out will not impact your candidacy in any way. Yes, I consent to be recorded Opt out of recording Recruiting Privacy Policy Submit Application Privacy PolicySecurityVulnerability Disclosure'
+# Recruitment Operations & Systems Specialist
+# LOCATION
+# EMPLOYMENT TYPE
+# LOCATION TYPE
+# DEPARTMENT
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+# Applicant Information
+label: Full Name
+  <input:text #_systemfield_name required filled>
+label: Street Address
+  <input:text #8377504a-8b1c-4b7a-b8dd-0587fccb80d1 required filled>
+label: Location
+  <input filled>
+  [button] 
+label: Postal/Zip Code
+  <input:text #0b7a0218-8246-4fdf-bc48-23d9750a2801 required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone Number
+  <input:tel #4d6dc1a0-72d7-4973-8c52-58914db32606 required filled>
+label: Yes - I consent to receiving text messages
+label: No - I do not consent to receiving text messages
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Cover Letter
+  <input:file #17726c38-c887-46f8-8dd6-944d3736b0d9 no-file>
+  [button] Upload File disabled
+label: LinkedIn
+  <input:text #cbb8066f-c339-4155-b631-09411c9cc841 required filled>
+# Additional Information
+label: Are you authorized to work in the country you are applying to without sponsorship? Please note that Absorb doe
+  [button] Yes
+  [button] No
+  <input:checkbox name=3c18d90e-539f-4663-9fc8-62672698ae46 question-answered>
+label: How did you hear about this opportunity?
+  <input:radio #17dfd3b5-d6f4-4ea8-98e8-3d336aec925f_09053af7-76b7-43c0-bf52 question-answered>
+label: Absorb Career Site
+  <input:radio #17dfd3b5-d6f4-4ea8-98e8-3d336aec925f_09053af7-76b7-43c0-bf52 question-answered>
+  <input:radio #17dfd3b5-d6f4-4ea8-98e8-3d336aec925f_09053af7-76b7-43c0-bf52 question-answered>
+label: Indeed
+  <input:radio #17dfd3b5-d6f4-4ea8-98e8-3d336aec925f_09053af7-76b7-43c0-bf52 question-answered>
+label: Glassdoor
+  <input:radio #17dfd3b5-d6f4-4ea8-98e8-3d336aec925f_09053af7-76b7-43c0-bf52 question-answered>
+label: Employee Referral
+  <input:radio #17dfd3b5-d6f4-4ea8-98e8-3d336aec925f_09053af7-76b7-43c0-bf52 question-answered>
+label: Other
+label: What are your base salary expectations for this position?
+  <input:number #313da419-0242-449d-8797-73da10ed2396 required filled>
+label: Interview Recording Consent
+  text: To keep your interview experience seamless and distraction-free, we use an AI Notetaker to record and transcribe our interviews. This helps 
+  <input:radio #17dfd3b5-d6f4-4ea8-98e8-3d336aec925f__systemfield_recording_ question-answered>
+label: Yes, I consent to be recorded
+  <input:radio #17dfd3b5-d6f4-4ea8-98e8-3d336aec925f__systemfield_recording_ question-answered>
+label: Opt out of recording
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
 
