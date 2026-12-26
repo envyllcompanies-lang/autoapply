@@ -1,186 +1,3 @@
-=== 2026-12-17 03:09:47  unconfirmed  Marketing Specialist, Strategy @ EliseAI
-url: https://jobs.ashbyhq.com/EliseAI/b03f6cf5-3129-40d8-a263-ef2c4fab9a6e/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'rovide a range of your compensation expectations. Submit Application EliseAI may use Artificial Intelligence with this application. Learn more. Cookie Preferences Powered by Privacy PolicySecurityVulnerability Disclosure'
-# Marketing Specialist, Strategy
-# Location
-# Employment Type
-# Location Type
-# Department
-  text: This job has application limits
-  text: Please note that applicants who have been considered and not selected for this role within the prior 30 days are not eligible to reapply for
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-# Your Information
-label: Name
-  text: Please add your full legal name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: Phone Number
-  <input:tel #151bf1b5-ace9-4c1a-b101-6f1b8f48307c required filled>
-label: Location
-  <input:text #8dbe36de-8085-4998-8ccc-161acf1d4983 required filled>
-label: Which office(s) are you applying to? Please select all that apply.
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_45304119-e329-49b0-913c question-unanswered>
-label: New York
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_45304119-e329-49b0-913c question-unanswered>
-label: Boston
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_45304119-e329-49b0-913c question-unanswered>
-label: Toronto
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_45304119-e329-49b0-913c question-unanswered>
-label: Chicago
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_45304119-e329-49b0-913c question-unanswered>
-label: Austin
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_45304119-e329-49b0-913c question-unanswered>
-label: San Francisco
-label: LinkedIn Profile
-  <input:text #8daa341b-bd84-4cee-82f6-cf728fdc50ab filled>
-label: How did you hear about EliseAI?
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: LinkedIn
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: X
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: Other social media or online community (eg., Instagram, Reddit, Youtube)
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: Search engine, or AI assistant (e.g., Google, ChatGPT)
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: Job board (e.g. Wellfound, Indeed)
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: Podcast, article, or other media
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: EliseAI event or conference
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: Outdoor or transit advertisement (e.g., billboard, subway, BART)
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: EliseAI employee
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: Friend or colleague (word of mouth)
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: Recruiter outreach (EliseAI or external agency)
-  <input:checkbox #f43ed43e-5cf3-4adc-be79-e0aa64a69ca9_0146c06d-c966-48ec-8320 question-unanswered>
-label: Other (please specify)
-label: If you selected "Other " above please specify how you heard about EliseAI.
-  <textarea #67e1ac4a-f661-42bb-88d0-67c74fe62e3a empty>
-label: If you were contacted by a recruiter or a current/former employee, please specify who.
-  <input:text #1fb5d710-10fb-4b8e-b174-3b34e7ccc4f4 empty>
-label: Are you legally authorized to work in the United States?
-  [button] Yes
-  [button] No
-  <input:checkbox name=8a0b2ae0-fb0d-4e20-a014-e14f5ccce3ea question-answered>
-label: Will you now, or in the future, require sponsorship for employment visa status (e.g. H-1B, TN visa status)?
-  <textarea #d1e503df-03a1-4f63-b6c8-faed52df30ae required filled>
-label: EliseAI is an in-office company. Are you comfortable working from our office 5 days per week?
-  <input:text #ebc7f307-d14c-4a02-ae54-c68ea19038d9 required filled>
-label: Please provide a range of your compensation expectations.
-  <input:text #38c3cf37-459f-4fe9-ae2b-0233611fe28f required filled>
-  [button] Submit Application disabled
-  [button] Cookie Preferences
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
-=== 2026-12-17 03:29:04  blocked  Business Operations @ modernfi
-url: https://jobs.ashbyhq.com/modernfi/32529d10-d028-4d5b-b700-a0ffe3049881/application
-stage: page 1
-why: not a real application form (3 fields, no résumé upload); page shows: :Replace; :Submit Application
-# Business Operations
-# Location
-# Employment Type
-# Location Type
-# Department
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace
-  [button] Submit Application
-
-=== 2026-12-17 06:29:52  blocked  Business Operations @ modernfi
-url: https://jobs.ashbyhq.com/modernfi/32529d10-d028-4d5b-b700-a0ffe3049881/application
-stage: page 1
-why: not a real application form (3 fields, no résumé upload); page shows: :Replace; :Submit Application
-# Business Operations
-# Location
-# Employment Type
-# Location Type
-# Department
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace
-  [button] Submit Application
-
-=== 2026-12-17 13:16:18  unconfirmed  Manufacturing Engineer @ helicon
-url: https://jobs.ashbyhq.com/helicon/8e5b5d69-5d4a-425d-88bf-81e6c996b402/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'C. 1158 Authorized to work in the United States under the Deferred Action for Childhood Arrivals (DACA) program Other If Other, please explain: Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
-# Manufacturing Engineer
-# Location
-# Employment Type
-# Location Type
-# Department
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: LinkedIn
-  <input:url #5a0efe10-4bca-4d44-9153-2d2556a55e18 required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: Describe your single most impressive accomplishment
-  <textarea #fcf3250a-7531-47e8-a128-a15995877b21 required filled>
-label: What else should we know about you?
-  <textarea #a7b61301-dbe7-4ac6-ac35-9168e9ed8d0a empty>
-# Work Authorization
-label: Are you legally authorized to work in the United States?
-  [button] Yes
-  [button] No
-  <input:checkbox name=e21eeea2-f361-4e77-89de-a5aa7e44cda2 question-answered>
-label: Will you now or in the future require sponsorship for employment visa status (e.g., H-1B)
-  [button] Yes
-  [button] No
-  <input:checkbox name=62571a17-3290-48d5-bdab-67a9574ee110 question-unanswered>
-label: Citizenship Status
-  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
-label: U.S. citizen or national of the United States
-  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
-label: U.S. lawful permanent resident
-  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
-label: Refugee under 8 U.S.C. 1157
-  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
-label: Asylee under 8 U.S.C. 1158
-  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
-label: Authorized to work in the United States under the Deferred Action for Childhood Arrivals (DACA) program
-  <input:radio #c61581d3-5e47-413f-8779-0a80b725e7b7_9d086b60-5b5d-4013-b70b question-answered>
-label: Other
-label: If Other, please explain:
-  <textarea #8b5b379b-3c09-4eb3-9306-25419b57a2f3 empty>
-  [button] Submit Application disabled
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
 === 2026-12-17 15:44:10  skipped  Publishing Operations Analyst @ plos
 url: https://job-boards.eu.greenhouse.io/plos/jobs/5059210101
 stage: page 1
@@ -5621,6 +5438,128 @@ label: Data Consent
   <input:radio #9c4452ea-3aee-466b-b100-4acf6f73eb47__systemfield_data_conse question-unanswered>
 label: I agree
   <input:radio #9c4452ea-3aee-466b-b100-4acf6f73eb47__systemfield_data_conse question-unanswered>
+label: No, I do not agree
+  [button] Submit Application
+
+=== 2026-12-26 11:06:06  skipped  AI Process Forward Deployed Engineer @ camunda
+url: https://jobs.ashbyhq.com/camunda/987fb6e0-1e22-45e5-b152-57acbcb59cb2/application
+stage: page 1
+why: can't truthfully answer required: Which best describes your experience with AI agents or agent; Data Consent I understand and consent that Camunda may trans
+# AI Process Forward Deployed Engineer
+# Location
+  text: Remote; Canada; United States
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+  text: This job has application limits
+  text: Please Note: we have set up limits for applications for this role. The following limits apply to applications for all jobs:
+  text: Candidates may not apply more than 2 times in any 30 day span for any job
+  text: Candidates may not re-apply to the same role within 60 days if not presented with an offer
+label: What is your preferred name?
+  <input:text #_systemfield_name required empty>
+label: Email
+  <input:email #_systemfield_email required empty>
+label: Resume
+  <input:file #_systemfield_resume required no-file>
+  [button] Upload File
+label: Location
+  text: If your town/village does not show up, please select the nearest city
+  <input empty>
+  [button] 
+label: What best describes your production experience at a large enterprise?
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_27ef587d-c1a4-4df4-aef0 question-unanswered>
+label: I have shipped and operated a system in a large enterprise (1,000+ employees) including production support.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_27ef587d-c1a4-4df4-aef0 question-unanswered>
+label: I have shipped at a large enterprise but did not own production operations.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_27ef587d-c1a4-4df4-aef0 question-unanswered>
+label: I have only shipped in smaller companies or startups.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_27ef587d-c1a4-4df4-aef0 question-unanswered>
+label: No production deployment experience.
+label: Which best describes your experience with AI agents or agentic workflows?
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_129ede99-83f4-4ca3-9f44 question-unanswered>
+label: I have built and operated agentic systems in production, including testing for non-determinism and failure rec
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_129ede99-83f4-4ca3-9f44 question-unanswered>
+label: I have built agents in staging or demo environments but not in production.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_129ede99-83f4-4ca3-9f44 question-unanswered>
+label: I have only used off-the-shelf AI tools; I have not built agent systems.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_129ede99-83f4-4ca3-9f44 question-unanswered>
+label: No experience with AI agents.
+label: Which best describes your experience with workflow automation or BPMN?
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_6bdb3cd2-e06f-4a75-8faa question-unanswered>
+label: I have configured, debugged, or written BPMN workflows in a production environment.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_6bdb3cd2-e06f-4a75-8faa question-unanswered>
+label: I have worked with workflow tools conceptually or in a design capacity but not technically.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_6bdb3cd2-e06f-4a75-8faa question-unanswered>
+label: No experience with BPMN or workflow automation.
+label: Are you legally eligible to work in the country where you’re planning to work from?
+  [button] Yes
+  [button] No
+  <input:checkbox name=3ffa0699-59b9-4d85-8f98-565bfcc78730 question-unanswered>
+label: If you are eligible, please select the status that allows you to work and live in that Country.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_2481a5ae-3383-4d21-9ffb question-unanswered>
+label: I am a citizen / permanent resident of the country where I plan to live & work from.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_2481a5ae-3383-4d21-9ffb question-unanswered>
+label: I have a work visa in the country where I plan to live & work from.
+  <input:radio #0709149c-f87f-4f4e-adee-c4ace5c10b86_2481a5ae-3383-4d21-9ffb question-unanswered>
+label: I require sponsorship / employer support from Camunda in the country where I plan to live & work from.
+label: What is your Legal first and last name?
+  <input:text #5aa27471-a517-4da8-881a-b8228ebcc5dc required empty>
+label: What is your phone number
+  text: Please include a country code
+  <input:tel #1937450c-cfe6-40e4-aec0-5f0faf27a358 required empty>
+label: Yes - I consent to receiving SMS text messages
+label: No - I do not consent to receiving SMS text messages
+label: Yes - I consent to receiving WhatsApp messages
+label: No - I do not consent to receiving WhatsApp messages
+label: What are your pronouns for others to use when referring to you?
+  <input empty>
+  [button] 
+label: Are you able and willing to work remotely?
+  [button] Yes
+  [button] No
+  <input:checkbox name=17971f65-bfc8-4087-8664-78c86196daa3 question-unanswered>
+label: What are your salary expectations?
+  <input:text #b037746d-04ee-42f2-8e70-7f4c2999b596 required empty>
+label: LinkedIn Profile
+  <input:text #ad7d5f36-6172-46f4-9558-7ef8abdb42fd required empty>
+label: Have you dicussed this role with any employee of Camunda?
+  text: please leave this field blank
+  [button] Yes
+  [button] No
+  <input:checkbox name=898aa992-cf28-4703-a85b-02213206d83b question-unanswered>
+label: Are you related to any current employees?
+  [button] Yes
+  [button] No
+  <input:checkbox name=342d14a0-238e-4bc7-bd24-5cc6b4b41f02 question-unanswered>
+label: What is the first line of your address?
+  <input:text #39bb1a95-2aad-4ec8-b134-6c7b1afec6e1 required empty>
+label: What is the second line of your address (if relevant)?
+  <input:text #101f0105-5726-4b81-a0cb-314b1685d98d empty>
+label: City
+  <input:text #9cf771db-79c2-4bc3-adde-750e266829c6 required empty>
+label: State/Region
+  <input:text #a3d9ae81-72e0-4666-b2d9-bc50584b99a4 empty>
+label: Post Code
+  <input:text #dc8cd514-762c-42d7-a014-970993ad95c4 required empty>
+label: Country
+  <input empty>
+  [button] 
+label: Do you consent to BrightHire's Interview Integrity feature analyzing your interview for potential fraud signal
+  [button] Yes
+  [button] No
+  <input:checkbox name=bd212fd6-50cf-4299-b507-58aca80390f6 question-unanswered>
+label: Data Consent
+  text: https://legal.camunda.com/privacy-and-data-protection#applicant-privacy-policy
+  text: Applicants may also learn more about and opt out of AI usage in their application process by navigating to this webform:
+  text: https://jobs.ashbyhq.com/camunda/automation-notice
+  text: Note: The consent period lasts for 6 months
+  <input:radio #9777f487-a479-40c8-a620-50a62d129ecc__systemfield_data_conse question-unanswered>
+label: I agree
+  <input:radio #9777f487-a479-40c8-a620-50a62d129ecc__systemfield_data_conse question-unanswered>
 label: No, I do not agree
   [button] Submit Application
 
