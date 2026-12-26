@@ -1,133 +1,3 @@
-=== 2026-12-16 20:11:17  skipped  Quality Assurance Specialist - Apheresis Collection Services @ msk
-url: https://msk.wd108.myworkdayjobs.com/mskcc_careers_primary/job/New-York-NY/Quality-Assurance-Specialist---Apheresis-Collection-Services-_103969-1/apply/applyManually
-stage: Application Questions
-why: stuck on Workday's 'Application Questions' page; Workday says: ['Error: The number entered is too large.', 'Error-Desired Annual Pay: The number entered is too large.']; fields flagged: ['Desired Annual Pay:']
-  [link] Skip to main content {accessibilitySkipToMainContent}
-  [button] Settings #settingsSelectorButton {utilityMenuButton}
-  [button] <email> {utilityMenuButton} opens-true
-  [button] Home {navigationItem-Home}
-  [button] Search for Jobs {navigationItem-Search for Jobs}
-  [button] Candidate Home {navigationItem-Candidate Home}
-  [button] Job Alerts {navigationItem-Job Alerts}
-{applyFlowPage}
-  [button] Back to Job Posting {backToJobPosting}
-# Quality Assurance Specialist - Apheresis Collection Services
-label: completed step 1 of 6
-label: My Information
-label: completed step 2 of 6
-label: My Experience
-{progressBarActiveStep} current step 3 of 6 Application Questions
-label: current step 3 of 6
-label: Application Questions
-label: step 4 of 6
-label: Voluntary Disclosures
-label: step 5 of 6
-label: Self Identify
-label: step 6 of 6
-label: Review
-# Application Questions
-# Errors Found
-! Error-Desired Annual Pay: The number entered is too large. {errorHeading}
-{applyFlowPrimaryQuestionsPage}
- {formField-602e5b1032dd1000b49c59e15d730000}
-label: Pronoun
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c59e15d730000
- {formField-602e5b1032dd1000b49c5baf54150001}
-label: Desired Annual Pay:*
-  <input:text #primaryQuestionnaire--602e5b1032dd1000b49c5baf54150001 required INVALID filled>
-! Error: The number entered is too large. {inputAlert}
- {formField-602e5b1032dd1000b49c5baf54150002}
-label: Are you willing to relocate?*
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5baf54150002
- {formField-602e5b1032dd1000b49c5baf54150005}
-label: Do you have relatives employed here?*
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5baf54150005
- {formField-602e5b1032dd1000b49c5c4940100002}
-label: Are you legally authorized to work in the United States?*
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5c4940100002
- {formField-602e5b1032dd1000b49c5c4940100005}
-label: Will you now or in the future (e.g., post-OPT) require sponsorship for employment visa status (e.g., H-1B, TN,
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5c4940100005
- {formField-602e5b1032dd1000b49c5ce328200000}
-label: At MSK, we use an AI feature that helps compare the experience and skills in your application to the minimum r
-  text: A recruiter will always review your application.
-  text: Would you like to opt out of this feature?
-  [dropdown] chosen #primaryQuestionnaire--602e5b1032dd1000b49c5ce328200000
-  [button] Back {pageFooterBackButton}
-  [button] Save and Continue {pageFooterNextButton}
-# Follow Us
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link]  {socialIcon}
-  [link] MSKCC Privacy Practices {privacyLink}
-  text: © 2026 Workday, Inc. All rights reserved.
-
-=== 2026-12-16 20:16:54  unconfirmed  Financial Analyst, Marketing Finance @ hims-and-hers
-url: https://jobs.ashbyhq.com/hims-and-hers/5e5c5163-70c6-486c-a213-8f6ef28abcc4/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'to Apostrophe or Honest Health. Yes No Recruiting Privacy Policy Submit Application Hims & Hers may use Artificial Intelligence with this application. Learn more. Powered by Privacy PolicySecurityVulnerability Disclosure'
-# Financial Analyst, Marketing Finance
-# Location
-# Employment Type
-# Location Type
-# Department
-# Compensation
-  text: This job has application limits
-  text: To ensure that we can give proper consideration to everyone who's excited about joining Hims & Hers, we ask that you please only apply to a 
-  text: We truly appreciate your interest in Hims & Hers and look forward to staying connected!
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-# Candidate Information
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Phone Number
-  <input:tel #6a5b8951-e2e9-4b64-970f-646b1767d850 required filled>
-label: Location
-  <input filled>
-  [button] 
-label: LinkedIn Profile URL
-  text: If you don't have a LinkedIn profile, please write NA
-  <input:text #b4a56cae-1048-46fc-adad-4ca36d72cfb0 required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: Are you legally authorized to work in the U.S. without restriction for any employer?
-  [button] Yes
-  [button] No
-  <input:checkbox name=377d255f-df56-4684-a821-774c66fdd681 question-answered>
-label: Will you now or in the future require immigration sponsorship by Hims & Hers in order to work for Hims & Hers 
-  [button] Yes
-  [button] No
-  <input:checkbox name=c191608f-d6ea-41ed-9535-848e5cf02a1f question-unanswered>
-label: Have you previously worked for hims & hers as an employee or contractor/consultant?
-  text: This includes any subsidiary companies, including but not limited to Apostrophe or Honest Health.
-  [button] Yes
-  [button] No
-  <input:checkbox name=60afb84b-76d4-4de6-b5a9-9b0395706643 question-unanswered>
-  [button] Submit Application disabled
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
-=== 2026-12-16 23:46:39  blocked  Project Coordinator I @ CRB
-url: https://jobs.smartrecruiters.com/oneclick-ui/company/CRB/publication/30fce202-0f72-4f88-9dbf-80529cf181ce
-why: DataDome check (a human check: the bot stops here)
-<iframe https://geo.captcha-delivery.com/captcha/>
-
-=== 2026-12-16 23:46:51  blocked  VDC Project Coordinator I @ CRB
-url: https://jobs.smartrecruiters.com/oneclick-ui/company/CRB/publication/459a1646-a68a-4be9-b0e0-b415b86fcb99
-why: DataDome check (a human check: the bot stops here)
-<iframe https://geo.captcha-delivery.com/captcha/>
-
-=== 2026-12-16 23:48:45  blocked  Process Engineer I @ CRB
-url: https://jobs.smartrecruiters.com/oneclick-ui/company/CRB/publication/157a1c1a-7dd7-45fe-9423-9411c05eee48
-why: DataDome check (a human check: the bot stops here)
-<iframe https://geo.captcha-delivery.com/captcha/>
-
 === 2026-12-17 03:09:47  unconfirmed  Marketing Specialist, Strategy @ EliseAI
 url: https://jobs.ashbyhq.com/EliseAI/b03f6cf5-3129-40d8-a263-ef2c4fab9a6e/application
 stage: page 1
@@ -5631,4 +5501,126 @@ label: Degree Obtained (required)
 label: Graduation Date (required)
   <input:text #txt-educationHistory-graduationDate-0 {txt-educationHistory-graduationDate-0} filled>
   [button]  {educationHistory.graduationDate.0.picker-button} opens-d
+
+=== 2026-12-26 07:43:35  skipped  AI Process Forward Deployed Engineer @ camunda
+url: https://jobs.ashbyhq.com/camunda/987fb6e0-1e22-45e5-b152-57acbcb59cb2/application
+stage: page 1
+why: can't truthfully answer required: Which best describes your experience with AI agents or agent; Data Consent I understand and consent that Camunda may trans
+# AI Process Forward Deployed Engineer
+# Location
+  text: Remote; Canada; United States
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+  text: This job has application limits
+  text: Please Note: we have set up limits for applications for this role. The following limits apply to applications for all jobs:
+  text: Candidates may not apply more than 2 times in any 30 day span for any job
+  text: Candidates may not re-apply to the same role within 60 days if not presented with an offer
+label: What is your preferred name?
+  <input:text #_systemfield_name required empty>
+label: Email
+  <input:email #_systemfield_email required empty>
+label: Resume
+  <input:file #_systemfield_resume required no-file>
+  [button] Upload File
+label: Location
+  text: If your town/village does not show up, please select the nearest city
+  <input empty>
+  [button] 
+label: What best describes your production experience at a large enterprise?
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_27ef587d-c1a4-4df4-aef0 question-unanswered>
+label: I have shipped and operated a system in a large enterprise (1,000+ employees) including production support.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_27ef587d-c1a4-4df4-aef0 question-unanswered>
+label: I have shipped at a large enterprise but did not own production operations.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_27ef587d-c1a4-4df4-aef0 question-unanswered>
+label: I have only shipped in smaller companies or startups.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_27ef587d-c1a4-4df4-aef0 question-unanswered>
+label: No production deployment experience.
+label: Which best describes your experience with AI agents or agentic workflows?
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_129ede99-83f4-4ca3-9f44 question-unanswered>
+label: I have built and operated agentic systems in production, including testing for non-determinism and failure rec
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_129ede99-83f4-4ca3-9f44 question-unanswered>
+label: I have built agents in staging or demo environments but not in production.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_129ede99-83f4-4ca3-9f44 question-unanswered>
+label: I have only used off-the-shelf AI tools; I have not built agent systems.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_129ede99-83f4-4ca3-9f44 question-unanswered>
+label: No experience with AI agents.
+label: Which best describes your experience with workflow automation or BPMN?
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_6bdb3cd2-e06f-4a75-8faa question-unanswered>
+label: I have configured, debugged, or written BPMN workflows in a production environment.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_6bdb3cd2-e06f-4a75-8faa question-unanswered>
+label: I have worked with workflow tools conceptually or in a design capacity but not technically.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_6bdb3cd2-e06f-4a75-8faa question-unanswered>
+label: No experience with BPMN or workflow automation.
+label: Are you legally eligible to work in the country where you’re planning to work from?
+  [button] Yes
+  [button] No
+  <input:checkbox name=3ffa0699-59b9-4d85-8f98-565bfcc78730 question-unanswered>
+label: If you are eligible, please select the status that allows you to work and live in that Country.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_2481a5ae-3383-4d21-9ffb question-unanswered>
+label: I am a citizen / permanent resident of the country where I plan to live & work from.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_2481a5ae-3383-4d21-9ffb question-unanswered>
+label: I have a work visa in the country where I plan to live & work from.
+  <input:radio #9b750d4f-8357-47f4-abf3-a1e4e9c42aef_2481a5ae-3383-4d21-9ffb question-unanswered>
+label: I require sponsorship / employer support from Camunda in the country where I plan to live & work from.
+label: What is your Legal first and last name?
+  <input:text #5aa27471-a517-4da8-881a-b8228ebcc5dc required empty>
+label: What is your phone number
+  text: Please include a country code
+  <input:tel #1937450c-cfe6-40e4-aec0-5f0faf27a358 required empty>
+label: Yes - I consent to receiving SMS text messages
+label: No - I do not consent to receiving SMS text messages
+label: Yes - I consent to receiving WhatsApp messages
+label: No - I do not consent to receiving WhatsApp messages
+label: What are your pronouns for others to use when referring to you?
+  <input empty>
+  [button] 
+label: Are you able and willing to work remotely?
+  [button] Yes
+  [button] No
+  <input:checkbox name=17971f65-bfc8-4087-8664-78c86196daa3 question-unanswered>
+label: What are your salary expectations?
+  <input:text #b037746d-04ee-42f2-8e70-7f4c2999b596 required empty>
+label: LinkedIn Profile
+  <input:text #ad7d5f36-6172-46f4-9558-7ef8abdb42fd required empty>
+label: Have you dicussed this role with any employee of Camunda?
+  text: please leave this field blank
+  [button] Yes
+  [button] No
+  <input:checkbox name=898aa992-cf28-4703-a85b-02213206d83b question-unanswered>
+label: Are you related to any current employees?
+  [button] Yes
+  [button] No
+  <input:checkbox name=342d14a0-238e-4bc7-bd24-5cc6b4b41f02 question-unanswered>
+label: What is the first line of your address?
+  <input:text #39bb1a95-2aad-4ec8-b134-6c7b1afec6e1 required empty>
+label: What is the second line of your address (if relevant)?
+  <input:text #101f0105-5726-4b81-a0cb-314b1685d98d empty>
+label: City
+  <input:text #9cf771db-79c2-4bc3-adde-750e266829c6 required empty>
+label: State/Region
+  <input:text #a3d9ae81-72e0-4666-b2d9-bc50584b99a4 empty>
+label: Post Code
+  <input:text #dc8cd514-762c-42d7-a014-970993ad95c4 required empty>
+label: Country
+  <input empty>
+  [button] 
+label: Do you consent to BrightHire's Interview Integrity feature analyzing your interview for potential fraud signal
+  [button] Yes
+  [button] No
+  <input:checkbox name=bd212fd6-50cf-4299-b507-58aca80390f6 question-unanswered>
+label: Data Consent
+  text: https://legal.camunda.com/privacy-and-data-protection#applicant-privacy-policy
+  text: Applicants may also learn more about and opt out of AI usage in their application process by navigating to this webform:
+  text: https://jobs.ashbyhq.com/camunda/automation-notice
+  text: Note: The consent period lasts for 6 months
+  <input:radio #9c4452ea-3aee-466b-b100-4acf6f73eb47__systemfield_data_conse question-unanswered>
+label: I agree
+  <input:radio #9c4452ea-3aee-466b-b100-4acf6f73eb47__systemfield_data_conse question-unanswered>
+label: No, I do not agree
+  [button] Submit Application
 
