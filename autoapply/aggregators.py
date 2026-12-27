@@ -19,7 +19,7 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; autoapply/1.0; personal job search
 TIMEOUT = 25
 TTL_HOURS = {"linkedin": 2, "jooble": 3, "remotive": 6, "remoteok": 1, "himalayas": 2, "jicy": 2, "wwr": 2, "themuse": 3, "adzuna": 3,
              "workablejobs": 3, "arbeitnow": 3, "workingnomads": 3, "githublists": 3, "builtin": 3, "careerjet": 3, "localfeed": 1,
-             "jobright": 4, "hnhiring": 12}
+             "jobright": 4, "hnhiring": 12, "remotefeeds": 4}
 
 SOURCE_CAP = {"jobright": 1500, "jobboard": 6000}      # big daily lists: more than the usual per-source cap is kept
 
@@ -644,11 +644,55 @@ def localfeed(cfg, base=None):
     return out
 
 
+# (2026-12-26) more remote boards with public RSS feeds. Each is tried and skipped quietly when its feed isn't there; the
+# listings link to the board, and the bot looks for the same posting on the employer's own site before applying.
+REMOTE_FEEDS = {
+    "jobspresso": ["https://jobspresso.co/?feed=job_feed"],
+    "remoteco": ["https://remote.co/remote-jobs/feed/", "https://remote.co/feed/"],
+    "dailyremote": ["https://dailyremote.com/remote-jobs.rss", "https://dailyremote.com/rss"],
+    "justremote": ["https://justremote.co/remote-jobs.rss"],
+    "dynamitejobs": ["https://dynamitejobs.com/remote-jobs/feed", "https://dynamitejobs.com/feed"],
+    "remoteleaf": ["https://remoteleaf.com/feed"],
+    "skipthedrive": ["https://www.skipthedrive.com/feed/"],
+}
+
+
+def remotefeeds(cfg, base=None):
+    out = []
+    names = ((cfg.get("aggregators") or {}).get("remotefeeds") or {}).get("feeds") or list(REMOTE_FEEDS)
+    for name in names:
+        for url in REMOTE_FEEDS.get(name, []):
+            try:
+                root = ET.fromstring(_get(url).content)
+            except Exception:
+                continue
+            got = 0
+            for it in root.iter("item"):
+                t = (it.findtext("title") or "").strip()
+                link = (it.findtext("link") or "").strip()
+                if not t or not link:
+                    continue
+                company = ""
+                for ns_tag in ("{http://wpjobmanager.com}company", "company", "{http://purl.org/dc/elements/1.1/}creator"):
+                    company = company or (it.findtext(ns_tag) or "").strip()
+                m = re.match(r"(.+?)\s+(?:at|@|-|\|)\s+(.+)$", t)
+                title = t
+                if m and not company:
+                    title, company = m.group(1), m.group(2)
+                loc = (it.findtext("{http://wpjobmanager.com}location") or it.findtext("location") or "Remote").strip()
+                out.append(_job(name, company or name, link.rstrip("/").rsplit("/", 1)[-1], title,
+                                loc if "remote" in loc.lower() else f"Remote ({loc})", link, it.findtext("description") or ""))
+                got += 1
+            if got:
+                break
+    return out
+
+
 ALWAYS_ON = ("workablejobs", "arbeitnow", "workingnomads", "githublists", "builtin", "careerjet", "localfeed", "hnhiring",
-             "themuse", "remotive", "remoteok", "jicy", "himalayas", "wwr")      # keyless feeds that run whatever the config's own source list says
+             "themuse", "remotive", "remoteok", "jicy", "himalayas", "wwr", "remotefeeds")      # keyless feeds that run whatever the config's own source list says
 FETCHERS = {"linkedin": linkedin, "jooble": jooble, "remoteok": remoteok, "remotive": remotive, "jicy": jicy, "himalayas": himalayas, "wwr": wwr,
             "themuse": themuse, "adzuna": adzuna, "workablejobs": workablejobs, "arbeitnow": arbeitnow, "workingnomads": workingnomads, "githublists": githublists, "builtin": builtin, "careerjet": careerjet, "localfeed": localfeed,
-            "jobright": jobright, "hnhiring": hnhiring}
+            "jobright": jobright, "hnhiring": hnhiring, "remotefeeds": remotefeeds}
 
 
 # ---------------------------------------------------------------------------------------------- cache + entry point
