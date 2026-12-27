@@ -860,13 +860,12 @@ def redo_approved(cfg: dict, db, company_name, log=print, search=None, send=None
 
 
 # ------------------------------------------------------------------------------------ finding your interview emails
-FIND = {   # (2026-12-08) you asked for these to be found: job key -> Gmail search words for that employer
-    "id": "find-2026-12-08-b",   # the first pass (-a) matched names inside the inbox only and missed archived mail
-    "jobs": {"greenhouse:branch:8207561003": '"Branch" OR from:branch.co OR from:branchapp.com',
-             "greenhouse:affirm:8215380003": '"Affirm" OR from:affirm.com',
-             "bamboohr:curtinmaritime:412": '"Curtin" OR from:curtinmaritime.com',
-             "workday:onni:R-102444": '"Onni" OR from:onni.com',
-             "greenhouse:strivepharmacy:5317273007": '"Strive" OR from:strivepharmacy.com'},
+FIND = {   # you asked for these to be found: job key -> Gmail search words for that employer
+    "id": "find-2026-12-26",     # (2026-12-26) Instead's interview link and the three remote assessments
+    "jobs": {"greenhouse:instead:8034763003": 'from:instead.com OR ("Instead" (interview OR schedule OR availability OR "Executive Assistant"))',
+             "greenhouse:instead:8242295003": 'from:instead.com OR ("Instead" (assessment OR "Field Events"))',
+             "paylocity:Solaris Health Holdings:jb-s-recruiting-paylocity-com-recruiting-Jobs-Details-4714786": '"Solaris Health" OR from:solarishealth.com',
+             "workday:acg:JR18403": '"ACG" (assessment OR "Claim Analyst") OR from:acg.aaa.com'},
 }
 _TIME = re.compile(r"\b(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+[a-z]{3,9}\.?\s+\d{1,2}\b[^.\n]{0,40}?\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?[^.\n]{0,15}"
                    r"|\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?\s*(?:[a-z]{2,4}t\b)?", re.I)
