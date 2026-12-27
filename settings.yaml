@@ -268,7 +268,10 @@ writer:
 # the remote job feeds, keeps the ones that match your consulting services, and emails them to you (nothing is bid on or sent).
 projects:
   enabled: true
-  every_hours: 20           # one email a day at most, and only when something new fits
+  every_hours: 12           # (2026-12-26, was 20) twice a day at most, and only when something new fits
+  ai_rank: true             # the free writer models score each lead 0-10 against your services; best fits first
+  min_ai_score: 4           # leads the models score below this are left out
+  drafts: 8                 # the best fits come with a draft reply in your voice (you edit and send it yourself)
   min_score: 3              # how strongly a post has to match your services (one automation / workflow / SOP word is enough)
   max_age_days: 21          # older posts are left out
   max_per_email: 60          # (2026-12-26, was 25: about 9 in 10 fits never made an email) the rest wait for the next one

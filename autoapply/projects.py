@@ -124,9 +124,12 @@ def reddit(subs=REDDIT_SUBS) -> list[dict]:
     return out
 
 
-FREELANCER_QUERIES = ["workflow automation", "zapier", "process improvement", "operations consultant", "google sheets automation",
-                      "data pipeline", "dashboard", "AI automation", "SOP", "inventory management", "scheduling", "bookkeeping system",
-                      "CRM automation", "social media growth"]
+FREELANCER_QUERIES = ["workflow automation", "zapier", "make.com", "n8n", "process improvement", "operations consultant",
+                      "business process", "google sheets automation", "excel automation", "airtable", "notion setup",
+                      "data pipeline", "dashboard", "reporting automation", "web scraping", "API integration", "AI automation",
+                      "AI agent", "chatgpt automation", "SOP", "standard operating procedures", "inventory management",
+                      "scheduling system", "bookkeeping system", "invoice automation", "CRM automation", "lead generation automation",
+                      "project management setup", "supply chain", "social media growth", "content repurposing"]
 
 
 def freelancer(queries=FREELANCER_QUERIES, base="https://www.freelancer.com") -> list[dict]:
@@ -164,6 +167,20 @@ def remote_contract() -> list[dict]:
                                  j.get("salary") or ""))
     except Exception:
         pass
+    try:
+        for j in _get("https://remoteok.com/api").json():
+            if isinstance(j, dict) and j.get("position") and any(t in ("contract", "freelance", "contractor", "part time")
+                                                                  for t in (x.lower() for x in (j.get("tags") or []))):
+                out.append(_lead("remoteok", j.get("id"), j.get("position") or "", j.get("url") or "", j.get("description") or ""))
+    except Exception:
+        pass
+    try:
+        for j in _get("https://himalayas.app/jobs/api", params={"limit": 100}).json().get("jobs", []):
+            if re.search(r"contract|freelance|part", str(j.get("employmentType") or ""), re.I):
+                out.append(_lead("himalayas", j.get("guid") or j.get("title"), j.get("title") or "",
+                                 j.get("applicationLink") or j.get("guid") or "", j.get("description") or j.get("excerpt") or ""))
+    except Exception:
+        pass
     for jt in ("contract", "freelance"):
         try:
             for j in _get("https://jobicy.com/api/v2/remote-jobs", params={"count": 100, "jobType": jt, "geo": "usa"}).json().get("jobs", []):
@@ -197,8 +214,58 @@ def _summary(body: str, n: int = 260) -> str:
     return b if len(b) <= n else b[:n].rsplit(" ", 1)[0] + "..."
 
 
+# --------------------------------------------------------------------------------------------- AI ranking and drafts
+RANK_PROMPT = ("You screen freelance and consulting project posts for {name}, a solo operations and automation consultant. "
+               "His services: workflow and process improvement, SOPs, automations and integrations between business "
+               "applications (Zapier, APIs, Google Sheets, AI tools), data pipelines, dashboards and reporting, scheduling and "
+               "planning, back-office setup (invoicing, bookkeeping systems), project controls, marketplace listing management "
+               "and social media growth. He does not build websites, apps, logos or design work, and does not do sales.\n\n"
+               "For each numbered post, give a fit score from 0 to 10 (10: squarely his services, a real business, a clear "
+               "scope and a budget worth the work) and one short reason. Reply with one line per post, exactly like:\n"
+               "1 | 8 | reason\n\nPOSTS:\n{posts}")
+
+
+def ai_rank(writer, leads: list[dict], log=print) -> None:
+    """Score each lead 0-10 with the free writer models, ten at a time; leads keep their keyword score when it can't."""
+    for i in range(0, len(leads), 10):
+        chunk = leads[i:i + 10]
+        posts = "\n".join(f"{n}. {x['title']} | {x.get('budget') or 'budget not listed'} | {_summary(x.get('body', ''), 500)}"
+                          for n, x in enumerate(chunk, 1))
+        try:
+            text = writer._complete([{"role": "user", "content": RANK_PROMPT.format(name=writer.name, posts=posts)}],
+                                    max_tokens=60 * len(chunk), log=lambda *a: None, match=True)
+        except Exception as e:
+            log(f"  consulting leads: AI ranking skipped ({str(e)[:60]})")
+            return
+        for line in (text or "").splitlines():
+            m = re.match(r"\s*(\d+)\s*[|.)]\s*(\d+)\s*\|\s*(.+)", line)
+            if m and 1 <= int(m.group(1)) <= len(chunk):
+                x = chunk[int(m.group(1)) - 1]
+                x["ai"] = min(10, int(m.group(2)))
+                x["why"] = m.group(3).strip()[:160]
+
+
+DRAFT_PROMPT = ("Write a short reply {first} could send to this project post, as {first}, in his voice. Say plainly how he'd "
+                "approach this specific job and the relevant experience he actually has (only from the facts you were "
+                "given, never invented). Mention a quick call or a few questions about scope if that fits naturally. "
+                "Concise but not oversimplified, no subject line, no greeting placeholder, sign off with his first name.\n\n"
+                "PROJECT POST:\nTitle: {title}\nBudget: {budget}\n{body}")
+
+
+def draft_reply(writer, lead: dict) -> str:
+    try:
+        text = writer._complete([{"role": "system", "content": writer.system},
+                                 {"role": "user", "content": DRAFT_PROMPT.format(first=writer.first, title=lead["title"],
+                                                                                 budget=lead.get("budget") or "not listed",
+                                                                                 body=_summary(lead.get("body", ""), 2500))}],
+                                max_tokens=450, log=lambda *a: None, prefer=getattr(writer, "write_prefer", ()))
+        return writer._clean(text or "").strip()
+    except Exception:
+        return ""
+
+
 # ----------------------------------------------------------------------------------------------------------- the run
-def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = None) -> int:
+def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = None, writer=None) -> int:
     """Read the sources, keep what fits, and email you the new leads (at most once every 20 hours). Returns how many
     new leads went out."""
     import os
@@ -250,16 +317,38 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
         log("  consulting leads: nothing new that fits")
         return 0
     new.sort(key=lambda x: (-x["score"], -(x["posted"] or 0)))
+    if writer is not None and p.get("ai_rank", True):
+        ai_rank(writer, new[: int(p.get("ai_rank_max", 120))], log)
+        min_ai = int(p.get("min_ai_score", 4))
+        dropped = [x for x in new if "ai" in x and x["ai"] < min_ai]
+        if dropped:
+            db.conn.executemany("UPDATE projects SET sent_at='not a fit (AI)' WHERE id=?", [(x["id"],) for x in dropped])
+            db.conn.commit()
+        new = [x for x in new if not ("ai" in x and x["ai"] < min_ai)]
+        new.sort(key=lambda x: (-(x.get("ai", -1)), -x["score"], -(x["posted"] or 0)))
+        if not new:
+            log("  consulting leads: nothing new that fits")
+            return 0
     waiting = max(0, len(new) - int(p.get("max_per_email", 25)))
     new = new[: int(p.get("max_per_email", 25))]
-    names = {"hn": "Hacker News", "reddit": "Reddit", "freelancer": "Freelancer.com", "remotive": "Remotive", "jobicy": "Jobicy"}
+    drafts = {}
+    if writer is not None:
+        for x in new[: int(p.get("drafts", 8))]:
+            d = draft_reply(writer, x)
+            if d:
+                drafts[x["id"]] = d
+    names = {"hn": "Hacker News", "reddit": "Reddit", "freelancer": "Freelancer.com", "remotive": "Remotive", "jobicy": "Jobicy",
+             "remoteok": "Remote OK", "himalayas": "Himalayas"}
     lines = []
     for i, x in enumerate(new, 1):
         when = datetime.fromtimestamp(x["posted"], ZoneInfo("America/Denver")).strftime("%b %-d") if x["posted"] else ""
         meta = " | ".join(v for v in (names.get(x["source"], x["source"]), x["budget"], when) if v)
-        lines.append(f"{i}. {x['title']}\n   {meta}\n   {_summary(x['body'])}\n   {x['url']}\n")
+        fit = f"Fit {x['ai']}/10: {x.get('why', '')}\n   " if "ai" in x else ""
+        draft = ("   Draft reply:\n" + "\n".join("     " + ln for ln in drafts[x["id"]].splitlines()) + "\n") if x["id"] in drafts else ""
+        lines.append(f"{i}. {x['title']}\n   {meta}\n   {fit}{_summary(x['body'])}\n   {x['url']}\n{draft}")
     text = ("New consulting and freelance projects that match your services, best fits first. Nothing was sent or bid on: "
-            "open the ones you like and answer them yourself, or tell me the numbers and I'll draft replies.\n\n" + "\n".join(lines)
+            "the best fits come with a draft reply you can edit and send yourself; tell me the numbers of any others and "
+            "I'll draft those too.\n\n" + "\n".join(lines)
             + (f"\n{waiting} more that fit are saved for the next email.\n" if waiting else ""))
     me = os.environ.get("IMAP_USER", "")
     if not (me and mailbox.configured()):

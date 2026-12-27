@@ -539,7 +539,7 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
                     log(f"  marking email read: skipped this run ({str(e)[:100]})")
             try:      # (2026-12-23) consulting and freelance project leads, emailed to you once a day when new ones fit
                 from . import projects
-                projects.run(cfg, db, log)
+                projects.run(cfg, db, log, writer=getattr(brain, 'writer', None))
             except Exception as e:
                 log(f"  consulting leads: skipped this run ({str(e)[:100]})")
         except Exception as e:
