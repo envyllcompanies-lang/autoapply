@@ -318,6 +318,30 @@ def _finish_form(page, start: datetime, facts: dict, log) -> tuple[datetime | No
 
 
 # --------------------------------------------------------------------------------------------------------- the pipeline
+def remote_location(loc: str) -> bool:
+    """(2026-12-26) True when a job's listed place says it's remote (and not hybrid or on-site)."""
+    from . import sources
+    l = sources.norm_location(loc or "")
+    return bool(sources.REMOTE_RX.search(l) or re.search(r"work(ing)? from home|\bwfh\b|remote", l, re.I)) \
+        and not sources.PART_REMOTE_LOC.search(l) and not sources.foreign_place(loc or "")
+
+
+def ignore_onsite(db, log=print) -> int:
+    """(2026-12-26, your request) Remote only: an interview invitation for a job that isn't remote is set aside, so it's
+    never booked, answered or put on your interview list."""
+    ensure(db)
+    rows = db.conn.execute("SELECT key, title, company, location FROM jobs WHERE outcome='interview' "
+                           "AND coalesce(iv_state,'')=''").fetchall()
+    n = 0
+    for r in rows:
+        if not remote_location(r["location"]):
+            db.conn.execute("UPDATE jobs SET iv_state='ignored' WHERE key=?", (r["key"],))
+            log(f"  interviews: set aside (not remote) {r['title']} @ {r['company']}, {r['location']}")
+            n += 1
+    db.conn.commit()
+    return n
+
+
 def run(cfg: dict, db, company_name, log=print, notes: list | None = None, dry_run: bool = False, search=None, send=None,
         browser_page=None, now: float | None = None) -> dict:
     """Handle new interview invitations: book through a link, or reply with open times. Returns {action: count}."""
@@ -340,9 +364,10 @@ def run(cfg: dict, db, company_name, log=print, notes: list | None = None, dry_r
         since = max(since, float(db.meta_get("interviews_since", "0") or 0))
     except ValueError:
         pass
+    ignore_onsite(db, log)
     rows = db.conn.execute(
         "SELECT key, company, title, status, outcome FROM jobs WHERE status IN ('applied','unconfirmed','manual') "
-        "AND outcome='interview'").fetchall()
+        "AND outcome='interview' AND coalesce(iv_state,'')!='ignored'").fetchall()
     if not rows:
         return {}
     try:
@@ -532,6 +557,7 @@ def living_list(cfg: dict, db, company_name, log=print, search=None, send=None, 
         return -1
     db.meta_set("living_list_at", str(now))
     ensure(db)
+    ignore_onsite(db, log)
     rows = db.conn.execute("SELECT * FROM jobs WHERE outcome='interview' AND status IN ('applied','unconfirmed','manual') "
                            "AND coalesce(iv_state,'')=''").fetchall()
     if not rows:
