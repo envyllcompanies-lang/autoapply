@@ -31,6 +31,25 @@ TIMEOUT = 25
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, source TEXT, title TEXT, url TEXT, budget TEXT,
             summary TEXT, score INTEGER, found_at TEXT, sent_at TEXT)"""
+EXTRA_COLS = {"contact": "TEXT", "draft": "TEXT", "replied_at": "TEXT", "body": "TEXT"}
+EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+NOT_CONTACT = re.compile(r"no-?reply|noreply|example\.com|@(reddit|freelancer|remotive|jobicy|remoteok|himalayas)\.", re.I)
+
+
+def _ensure(db):
+    db.conn.execute(SCHEMA)
+    have = {r[1] for r in db.conn.execute("PRAGMA table_info(projects)")}
+    for c, t in EXTRA_COLS.items():
+        if c not in have:
+            db.conn.execute(f"ALTER TABLE projects ADD COLUMN {c} {t}")
+
+
+def contact_of(body: str) -> str:
+    """An email address the poster gave to reply to, if the post has one."""
+    for e in EMAIL_RX.findall(body or ""):
+        if not NOT_CONTACT.search(e):
+            return e.rstrip(".")
+    return ""
 
 # Your service areas (from your consulting services): a lead must hit at least one. Weighted: the first group counts most.
 SERVICES = {
@@ -277,7 +296,7 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
     last = float(db.meta_get("projects_last_run", "0") or 0)
     if now - last < float(p.get("every_hours", 20)) * 3600:
         return 0
-    db.conn.execute(SCHEMA)
+    _ensure(db)
     db.meta_set("projects_last_run", str(now))
     found: list[dict] = []
     for name, fn in (fetch or SOURCES).items():
@@ -297,10 +316,11 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
         if db.conn.execute("SELECT 1 FROM projects WHERE id=?", (lead["id"],)).fetchone():
             continue
         ok, s = keep(lead, int(p.get("min_score", 3)))
-        db.conn.execute("INSERT OR IGNORE INTO projects (id, source, title, url, budget, summary, score, found_at, sent_at) "
-                        "VALUES (?,?,?,?,?,?,?,?,?)", (lead["id"], lead["source"], lead["title"], lead["url"], lead["budget"],
-                                                      _summary(lead["body"]), s, datetime.now().isoformat(timespec="seconds"),
-                                                      "" if ok else "not a fit"))
+        db.conn.execute("INSERT OR IGNORE INTO projects (id, source, title, url, budget, summary, score, found_at, sent_at, "
+                        "contact, body) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                        (lead["id"], lead["source"], lead["title"], lead["url"], lead["budget"], _summary(lead["body"]), s,
+                         datetime.now().isoformat(timespec="seconds"), "" if ok else "not a fit", contact_of(lead["body"]),
+                         lead["body"][:4000]))
         if ok:
             new.append({**lead, "score": s})
     db.conn.commit()
@@ -308,7 +328,7 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
     # instead of being dropped
     cutoff = datetime.fromtimestamp(now - max_age).isoformat(timespec="seconds")
     seen_ids = {x["id"] for x in new}
-    for r in db.conn.execute("SELECT id, source, title, url, budget, summary, score FROM projects WHERE sent_at='' "
+    for r in db.conn.execute("SELECT id, source, title, url, budget, coalesce(body, summary), score FROM projects WHERE sent_at='' "
                              "AND score >= ? AND found_at >= ?", (int(p.get("min_score", 3)), cutoff)).fetchall():
         if r[0] not in seen_ids:
             new.append({"id": r[0], "source": r[1], "title": r[2], "url": r[3], "budget": r[4] or "", "body": r[5] or "",
@@ -344,19 +364,32 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
         when = datetime.fromtimestamp(x["posted"], ZoneInfo("America/Denver")).strftime("%b %-d") if x["posted"] else ""
         meta = " | ".join(v for v in (names.get(x["source"], x["source"]), x["budget"], when) if v)
         fit = f"Fit {x['ai']}/10: {x.get('why', '')}\n   " if "ai" in x else ""
-        draft = ("   Draft reply:\n" + "\n".join("     " + ln for ln in drafts[x["id"]].splitlines()) + "\n") if x["id"] in drafts else ""
+        contact = db.conn.execute("SELECT contact FROM projects WHERE id=?", (x["id"],)).fetchone()
+        contact = (contact[0] if contact else "") or ""
+        how = (f"   Reply by email to {contact}: pick it and I send the draft\n" if contact
+               else "   Reply on the site (open the link)\n")
+        draft = how + (("   Draft reply:\n" + "\n".join("     " + ln for ln in drafts[x["id"]].splitlines()) + "\n")
+                       if x["id"] in drafts else "")
         lines.append(f"{i}. {x['title']}\n   {meta}\n   {fit}{_summary(x['body'])}\n   {x['url']}\n{draft}")
-    text = ("New consulting and freelance projects that match your services, best fits first. Nothing was sent or bid on: "
-            "the best fits come with a draft reply you can edit and send yourself; tell me the numbers of any others and "
-            "I'll draft those too.\n\n" + "\n".join(lines)
+    text = ("New consulting and freelance projects that match your services, best fits first. Nothing has been sent.\n\n"
+            "To act on them, reply to this email:\n"
+            "  send 1 3   sends those drafts from your alumni email to posters who gave an email address\n"
+            "  draft 9 12   writes drafts for those and emails them to you first\n"
+            "Leads without an email address are answered on their site: open the link and paste the draft.\n\n"
+            + "\n".join(lines)
             + (f"\n{waiting} more that fit are saved for the next email.\n" if waiting else ""))
     me = os.environ.get("IMAP_USER", "")
     if not (me and mailbox.configured()):
         log(f"  consulting leads: {len(new)} found, but email isn't set up")
         return 0
     from .interviews import _send
+    for x in new:
+        if x["id"] in drafts:
+            db.conn.execute("UPDATE projects SET draft=? WHERE id=?", (drafts[x["id"]], x["id"]))
+    tag = datetime.fromtimestamp(now, ZoneInfo("America/Denver")).strftime("%b %-d %-I%p").replace("AM", "am").replace("PM", "pm")
+    db.meta_set(f"leads:{tag}", json.dumps([x["id"] for x in new]))
     try:
-        (send or _send)(cfg, me, f"Consulting leads: {len(new)} new", text, new_thread=True)
+        (send or _send)(cfg, me, f"Consulting leads: {len(new)} new ({tag})", text, new_thread=True)
     except Exception as e:
         log(f"  consulting leads: email failed ({str(e)[:80]})")
         return 0
@@ -365,3 +398,84 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
     db.conn.commit()
     log(f"  consulting leads: {len(new)} emailed to you")
     return len(new)
+
+
+# ---------------------------------------------------------------------------------------- your answers to a leads email
+PICK_RX = re.compile(r"^\s*(send|draft)\b([\d ,and&]+)", re.I | re.M)
+TAG_RX = re.compile(r"Consulting leads: \d+ new \(([^)]+)\)", re.I)
+
+
+def handle_replies(cfg: dict, db, log=print, writer=None, search=None, send=None) -> int:
+    """Your reply to a 'Consulting leads' email: 'send 1 3' emails those drafts to posters who gave an address (once each),
+    'draft 9 12' writes drafts for those and emails them to you. You get one email saying what happened."""
+    import os
+    from . import mailbox
+    from .interviews import _send
+    if not mailbox.configured():
+        return 0
+    _ensure(db)
+    me = os.environ.get("IMAP_USER", "")
+    since = float(db.meta_get("leads_reply_at", "0") or 0) or time.time() - 3 * 86400
+    try:
+        msgs = (search or mailbox.search)(since, 'subject:"Consulting leads"', ("INBOX", "[Gmail]/Sent Mail"), max_n=30,
+                                          include_own=True)
+    except Exception as e:
+        log(f"  consulting leads: your replies not read ({str(e)[:80]})")
+        return 0
+    mine = sorted([m for m in msgs if m["ts"] > since and me.lower() in (m.get("from") or "").lower()
+                   and (m.get("subject") or "").lower().startswith("re:")], key=lambda m: m["ts"])
+    done = 0
+    seen_ids = set()
+    for m in mine:
+        if m.get("message_id") in seen_ids:
+            continue
+        seen_ids.add(m.get("message_id"))
+        t = TAG_RX.search(m.get("subject") or "")
+        ids = json.loads(db.meta_get(f"leads:{t.group(1)}", "[]") or "[]") if t else []
+        body = (m.get("body") or "").split("\nOn ")[0]            # your words, not the quoted email
+        report = []
+        for kind, nums in PICK_RX.findall(body):
+            for n in [int(x) for x in re.findall(r"\d+", nums)]:
+                if not 1 <= n <= len(ids):
+                    report.append(f"{n}: no lead with that number in that email")
+                    continue
+                r = db.conn.execute("SELECT id, title, url, contact, draft, replied_at, coalesce(body, summary), budget "
+                                    "FROM projects WHERE id=?", (ids[n - 1],)).fetchone()
+                lid, title, url, contact, draft, replied, lbody, budget = r
+                if kind.lower() == "draft" or not draft:
+                    if writer is None:
+                        report.append(f"{n}. {title}: no writer available this run, try again later")
+                        continue
+                    d = draft_reply(writer, {"title": title, "budget": budget, "body": lbody or ""})
+                    if d:
+                        db.conn.execute("UPDATE projects SET draft=? WHERE id=?", (d, lid))
+                        report.append(f"{n}. {title}\n   {url}\n   Draft (reply 'send {n}' to send it" +
+                                      (f" to {contact}" if contact else ", or paste it on the site") + "):\n" +
+                                      "\n".join("     " + ln for ln in d.splitlines()))
+                    continue
+                if replied:
+                    report.append(f"{n}. {title}: already sent on {replied[:10]}")
+                elif not contact:
+                    report.append(f"{n}. {title}: no email address in the post, answer it on the site: {url}\n" +
+                                  "\n".join("     " + ln for ln in draft.splitlines()))
+                else:
+                    try:
+                        clean = re.sub(r"^\s*(\[?\s*hiring\s*\]?|seeking freelancers?)\s*[-:|]*\s*", "", title, flags=re.I)
+                        (send or _send)(cfg, contact, f"Re: {clean[:90]}", draft, new_thread=True,
+                                        sender=(cfg.get("facts") or {}).get("full_name") or "")
+                        db.conn.execute("UPDATE projects SET replied_at=? WHERE id=?",
+                                        (datetime.now().isoformat(timespec="seconds"), lid))
+                        report.append(f"{n}. {title}: sent to {contact}")
+                        done += 1
+                    except Exception as e:
+                        report.append(f"{n}. {title}: sending failed ({str(e)[:60]})")
+        db.meta_set("leads_reply_at", str(m["ts"]))
+        db.conn.commit()
+        if report:
+            try:
+                (send or _send)(cfg, me, m.get("subject") or "Consulting leads", "What happened with your picks:\n\n" +
+                                "\n\n".join(report) + "\n", m.get("message_id") or "")
+            except Exception:
+                pass
+            log(f"  consulting leads: handled your reply ({len(report)} picks)")
+    return done
