@@ -74,10 +74,34 @@ def _strip_html(s: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", s).strip()
 
 
+_GH_LOCK = threading.Lock()
+_GH_PAUSE = [0.0]          # (2026-12-26) when Greenhouse says "too many requests", every board read waits until this time
+
+
+def _gh_get(url: str, **kw):
+    """A Greenhouse board read that waits out "429 Too Many Requests" instead of skipping the board: about 85 boards a day
+    were being skipped that way (Dec 23-26). All threads pause together, then try again, up to 5 times."""
+    import random
+    for attempt in range(5):
+        with _GH_LOCK:
+            wait = _GH_PAUSE[0] - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        r = requests.get(url, headers=UA, timeout=TIMEOUT, **kw)
+        if r.status_code != 429:
+            return r
+        try:
+            after = float(r.headers.get("Retry-After") or 0)
+        except ValueError:
+            after = 0
+        pause = max(after, 5 * 2 ** attempt) + random.uniform(0, 2)
+        with _GH_LOCK:
+            _GH_PAUSE[0] = max(_GH_PAUSE[0], time.time() + pause)
+    return r
+
+
 def greenhouse(token: str) -> list[Job]:
-    r = requests.get(
-        f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs",
-        params={"content": "true"}, headers=UA, timeout=TIMEOUT)
+    r = _gh_get(f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs", params={"content": "true"})
     r.raise_for_status()
     out = []
     for j in r.json().get("jobs", []):

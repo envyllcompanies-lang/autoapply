@@ -81,8 +81,8 @@ def _lead(source, lid, title, url, body, budget="", posted=0.0) -> dict:
 
 # ------------------------------------------------------------------------------------------------------------ sources
 def hn_freelancer(base="https://hn.algolia.com") -> list[dict]:
-    hits = _get(base + "/api/v1/search_by_date", params={"tags": "story,author_whoishiring", "hitsPerPage": 8}).json().get("hits", [])
-    story = next((h for h in hits if re.search(r"freelancer\?", h.get("title", ""), re.I)), None)
+    hits = _get(base + "/api/v1/search_by_date", params={"tags": "story,author_whoishiring", "hitsPerPage": 30}).json().get("hits", [])
+    story = next((h for h in hits if re.search(r"freelancer", h.get("title", ""), re.I)), None)
     if not story:
         return []
     out = []
@@ -93,7 +93,7 @@ def hn_freelancer(base="https://hn.algolia.com") -> list[dict]:
             if str(c.get("parent_id")) != str(story["objectID"]):
                 continue
             body = _clean(c.get("comment_text") or "")
-            if not re.match(r"\s*seeking freelancer", body, re.I):
+            if not re.search(r"seeking freelancers?\b", body[:200], re.I):
                 continue
             first = re.sub(r"^\s*seeking freelancers?\s*[-:|]?\s*", "", body, flags=re.I)[:110]
             out.append(_lead("hn", c.get("objectID"), first, f"https://news.ycombinator.com/item?id={c.get('objectID')}", body,
@@ -237,10 +237,20 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
         if ok:
             new.append({**lead, "score": s})
     db.conn.commit()
+    # (2026-12-26) fits that didn't make an earlier email (more than max_per_email found that day) wait for the next one,
+    # instead of being dropped
+    cutoff = datetime.fromtimestamp(now - max_age).isoformat(timespec="seconds")
+    seen_ids = {x["id"] for x in new}
+    for r in db.conn.execute("SELECT id, source, title, url, budget, summary, score FROM projects WHERE sent_at='' "
+                             "AND score >= ? AND found_at >= ?", (int(p.get("min_score", 3)), cutoff)).fetchall():
+        if r[0] not in seen_ids:
+            new.append({"id": r[0], "source": r[1], "title": r[2], "url": r[3], "budget": r[4] or "", "body": r[5] or "",
+                        "posted": 0, "score": r[6]})
     if not new:
         log("  consulting leads: nothing new that fits")
         return 0
     new.sort(key=lambda x: (-x["score"], -(x["posted"] or 0)))
+    waiting = max(0, len(new) - int(p.get("max_per_email", 25)))
     new = new[: int(p.get("max_per_email", 25))]
     names = {"hn": "Hacker News", "reddit": "Reddit", "freelancer": "Freelancer.com", "remotive": "Remotive", "jobicy": "Jobicy"}
     lines = []
@@ -249,7 +259,8 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
         meta = " | ".join(v for v in (names.get(x["source"], x["source"]), x["budget"], when) if v)
         lines.append(f"{i}. {x['title']}\n   {meta}\n   {_summary(x['body'])}\n   {x['url']}\n")
     text = ("New consulting and freelance projects that match your services, best fits first. Nothing was sent or bid on: "
-            "open the ones you like and answer them yourself, or tell me the numbers and I'll draft replies.\n\n" + "\n".join(lines))
+            "open the ones you like and answer them yourself, or tell me the numbers and I'll draft replies.\n\n" + "\n".join(lines)
+            + (f"\n{waiting} more that fit are saved for the next email.\n" if waiting else ""))
     me = os.environ.get("IMAP_USER", "")
     if not (me and mailbox.configured()):
         log(f"  consulting leads: {len(new)} found, but email isn't set up")

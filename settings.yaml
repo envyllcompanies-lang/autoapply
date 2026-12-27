@@ -271,7 +271,7 @@ projects:
   every_hours: 20           # one email a day at most, and only when something new fits
   min_score: 3              # how strongly a post has to match your services (one automation / workflow / SOP word is enough)
   max_age_days: 21          # older posts are left out
-  max_per_email: 25
+  max_per_email: 60          # (2026-12-26, was 25: about 9 in 10 fits never made an email) the rest wait for the next one
   skip: []                  # sources to leave out: hn, reddit, freelancer, remote_contract
 
 aggregators:
