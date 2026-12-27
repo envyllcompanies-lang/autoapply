@@ -5526,3 +5526,46 @@ why: no confirmation after submit; page errors: ["We couldn't submit your applic
 # Department
 ! We couldn't submit your application Please Note: we have set up limits for applications for this role.
 
+=== 2026-12-27 14:10:26  blocked  Junior Product Manager - Patient Experience @ bask-health
+url: https://apply.workable.com/bask-health-1/j/B2F5B4A286/apply/
+stage: page 1
+why: Cloudflare's human check held the submit (the form only talked to the check, not the employer)
+# Junior Product Manager, Patient Experience
+  text: Save time by importing your resume in one of the following formats: .pdf, .doc, .docx, .odt, or .rtf.
+  [button] Import resume from opens-true
+# Personal information
+  [link] Clear
+label: * First name
+label: * Last name
+label: * Email
+label: Headline (Optional)
+  [button] +1 opens-dialog
+  <input:tel #input_phone filled>
+  text: The hiring team may use this number to contact you about this job.
+label: Address (Optional)
+  text: Include your city, region, and country, so that employers can easily manage your application.
+label: SVGs not supported by this browser.
+label: Choose file
+  <input:file #input_files_input_YKOLXQUTBL0206Om no-file>
+# Profile
+  [link] Clear
+  [button] + Add
+  [button] + Add
+label: Summary (Optional)
+  text: <first>_<middle>_delgado_ortega_
+  [button] SVGs not supported by this browser.
+label: Replace file
+  <input:file #input_files_input_tCT0cT8Z527OFncK has-file>
+# Details
+  [link] Clear
+label: Cover letter (Optional)
+  text: Do you have hands-on coding experience through coursework, personal projects, internships, or professional work?
+label: YES
+label: NO
+label: * Please briefly describe a software product, feature, or technical project you've helped build and your speci
+label: * What are your salary expectations? Please include the amount and currency:
+  text: Will you now or in the future require visa sponsorship?
+label: * Please provide a link to your LinkedIn profile:
+  [button] Submitting… disabled
+  [button] Cookie settings
+
