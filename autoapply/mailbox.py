@@ -624,3 +624,63 @@ def scan_followups(companies: dict, since_ts: float, n: int = 80) -> dict:
                 found[key] = m["subject"]
                 break
     return found
+
+
+# (2026-12-26) one pass, asked for in chat: mark your job-search email as read. Only the inbox, only unread mail from the
+# last 120 days, and only: the bot's own emails to you, mail from application systems and job sites, and job mail
+# (applying, interviews, assessments, decisions, sign-in codes) from an employer you applied to. Everything else is untouched.
+JOB_SENDERS = re.compile(r"@([\w-]+\.)*(greenhouse(-mail)?\.io|greenhouse\.io|lever\.co|hire\.lever\.co|ashbyhq\.com|"
+                         r"myworkday(jobs)?\.com|workday\.com|smartrecruiters\.com|icims\.com|workablemail\.com|workable\.com|"
+                         r"bamboohr\.com|breezy\.hr|recruitee\.com|jazzhr\.com|applytojob\.com|jobvite\.com|paylocity\.com|"
+                         r"ultipro\.com|ukg\.com|taleo\.net|successfactors\.(com|eu)|adp\.com|dayforcehcm\.com|indeed\.com|"
+                         r"indeedemail\.com|ziprecruiter\.com|glassdoor\.com|wellfound\.com|dover\.com|rippling\.com|"
+                         r"rippling-mail\.com|gem\.com|teamtailor\.com|pinpointhq\.com|freshteam\.com|hireology\.com|"
+                         r"phenompeople\.com|oraclecloud\.com|myworkdaysite\.com|hirebridge\.com|careerplug\.com|"
+                         r"jobs\.workable\.com|personio\.de|join\.com|otta\.com|welcometothejungle\.com|builtin\.com|"
+                         r"themuse\.com|linkedin\.com|freelancer\.com|upwork\.com|contra\.com)>?$", re.I)
+JOB_SUBJECT = re.compile(r"appl(y|ied|ying|ication)|interview|assessment|candida(te|cy)|your (submission|resume|profile)|"
+                         r"position|role\b|opportunit|next steps|unfortunately|update on|thank you for your interest|"
+                         r"verif(y|ication)|security code|one.time|confirm your (email|account)|offer", re.I)
+
+
+def mark_job_mail_read(company_names: list[str], log=print, days: int = 120) -> int:
+    user, pw = os.environ["IMAP_USER"], os.environ["IMAP_PASS"]
+    imap = imaplib.IMAP4_SSL(os.environ.get("IMAP_HOST", "imap.gmail.com"), timeout=60)
+    done = 0
+    try:
+        imap.login(user, pw)
+        typ, _ = imap.select("INBOX")                      # not read-only: this pass sets the read flag
+        if typ != "OK":
+            return 0
+        day = time.strftime("%d-%b-%Y", time.gmtime(time.time() - days * 86400))
+        typ, data = imap.uid("search", None, "UNSEEN", "SINCE", day)
+        uids = (data[0] or b"").split() if typ == "OK" else []
+        names = sorted({n for n in company_names if n and len(n) >= 3})
+        hits = []
+        for i in range(0, len(uids), 200):
+            chunk = b",".join(uids[i:i + 200])
+            _, d = imap.uid("fetch", chunk, "(UID BODY.PEEK[HEADER.FIELDS (FROM SUBJECT)])")
+            for part in d:
+                if not isinstance(part, tuple):
+                    continue
+                m = re.search(rb"UID (\d+)", part[0])
+                if not m:
+                    continue
+                msg = email.message_from_bytes(part[1])
+                frm = str(make_header(decode_header(msg.get("From", ""))))
+                subj = str(make_header(decode_header(msg.get("Subject", ""))))
+                addr = parseaddr(frm)[1].lower()
+                info = {"from": frm, "subject": subj, "body": ""}
+                if (addr == user.lower() or JOB_SENDERS.search(addr)
+                        or (JOB_SUBJECT.search(subj) and any(names_employer(n, info) for n in names))):
+                    hits.append(m.group(1))
+        for i in range(0, len(hits), 300):
+            imap.uid("store", b",".join(hits[i:i + 300]), "+FLAGS", "(\\Seen)")
+        done = len(hits)
+        log(f"  marked {done} of {len(uids)} unread inbox emails as read (job search only)")
+    finally:
+        try:
+            imap.logout()
+        except Exception:
+            pass
+    return done

@@ -530,6 +530,13 @@ def _run(cfg_path: str, dry_run: bool, limit: int | None, t_start: float):
             interviews.send_one_off(cfg, db, log)            # a one-off email you approved in chat, sent once
             interviews.answer_query(cfg, db, co_name, log)   # the list when you ask: email yourself "interviews"
             interviews.living_list(cfg, db, co_name, log)    # ...and on its own whenever a new invitation arrives
+            if not db.meta_get("markread-2026-12-26", ""):   # asked in chat: job-search email marked read, once
+                try:
+                    names = [co_name(r) for r in db.conn.execute("SELECT DISTINCT company FROM jobs WHERE status='applied'")]
+                    mailbox.mark_job_mail_read(names, log)
+                    db.meta_set("markread-2026-12-26", datetime.now().isoformat(timespec="seconds"))
+                except Exception as e:
+                    log(f"  marking email read: skipped this run ({str(e)[:100]})")
             try:      # (2026-12-23) consulting and freelance project leads, emailed to you once a day when new ones fit
                 from . import projects
                 projects.run(cfg, db, log)
