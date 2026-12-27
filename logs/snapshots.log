@@ -1,3 +1,54 @@
+=== 2026-12-17 16:01:39  blocked  Strategy and Operations Associate @ torchdental
+url: https://jobs.lever.co/torchdental/ad789ce5-1033-42bb-947a-c47394b9e08f/apply
+stage: page 1
+why: hCaptcha (a human check: the bot stops here) after submit
+# Strategy and Operations Associate
+# SUBMIT YOUR APPLICATION
+label: Resume/CV ✱ <file> Success!
+label: Full name ✱
+label: Email ✱
+label: Phone ✱
+label: Current location
+label: Current company
+# LINKS
+label: LinkedIn URL
+label: Twitter URL
+label: GitHub URL
+label: Portfolio URL
+<iframe https://newassets.hcaptcha.com/captcha/v1/9a2e1d9f816a30feb9b7c632fea9f2f3d29478>
+  [button] SUBMIT APPLICATION
+  text: We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or 
+
+=== 2026-12-17 16:38:13  unconfirmed  GTM Associate @ modal
+url: https://jobs.ashbyhq.com/modal/26039f3d-4b95-4534-9e62-0c4d2c6d462d/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' <file> Replace or drag and drop here Are you excited and able to work from our office 5 days a week? Yes No Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# GTM Associate
+# Location
+# Employment Type
+# Department
+# Compensation
+  text: $120K – $180K • Offers Equity
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Are you excited and able to work from our office 5 days a week?
+  [button] Yes
+  [button] No
+  <input:checkbox name=0ab89665-6442-4028-8a33-c36672635007 question-answered>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
 === 2026-12-18 02:43:02  unconfirmed  AI Analyst @ kin
 url: https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc/application
 stage: page 1
@@ -5476,116 +5527,79 @@ label: * Please provide a link to your LinkedIn profile:
   [button] Submitting… disabled
   [button] Cookie settings
 
-=== 2026-12-27 15:46:04  skipped  Data Platform & Integration Engineer (Contract) @ impiricus
-url: https://job-boards.greenhouse.io/impiricus/jobs/5519287008
-stage: page 1
-why: can't truthfully answer required: Please attach relevant sample projects. *
-# Data Platform & Integration Engineer (Contract)
-  [button] Apply
-  text: NOTICE TO RECRUITING AGENCIES:
-  text: Please do not contact our recruiters
-  text: , hiring managers, or other employees
-# Who We Are
-  text: Impiricus is the first and only AI-powered HCP Engagement Engine. In 2025, Deloitte named Impiricus the #1 fastest growing company in North 
-# About the Project
-  text: Experience completing internal apps for Ops and Finance using LLM-assisted development.
-  text: Experience building and shipping AI agents that automate Ops workflows.
-  text: Experience carrying out Snowflake housekeeping (access, cost, performance) as a bounded support engagement.
-  text: Architecture documentation, configuration documentation, and runbooks are delivered with each milestone.
-# Requirements
-  text: Proven record of completing Snowflake projects from design to delivery, including data modeling and performance tuning with SQL and Python.
-  text: Experience delivering end-to-end ETL/ELT pipeline projects in production with Airbyte, Airflow (or Snowpark) and dbt.
-  text: Experience successfully completing infrastructure projects using Terraform/IaC and CI/CD, from initial setup through staging deployment (Spa
-  text: Has taken cloud projects on AWS or GCP through to successful go live.
-  text: Has seen SaaS-to-warehouse ingestion projects (e.g., HubSpot, NetSuite, Clay) through to completion, including reconciliation against source
-  text: Experience leading a business ontology and data catalog project from definition to final handoff.
-  text: Track record of finishing API and system integration projects on schedule and tested end to end.
-  text: Experience wrapping up projects with documentation and runbooks that let client teams operate the finished work.
-# Preferred
-  text: Experience closing out metric/semantic layer and dashboard projects in Sigma, Tableau, or Power BI.
-  text: Has shipped finished apps built with LLM-assisted development, including frontend work.
-  text: Has taken agentic workflow projects from concept to working release.
-# Engagement Terms
-  text: Fixed-scope, milestone-based contract with a defined end date. Not an ongoing or full-time role.
-  text: Estimated effort of 30 to 40 hours per week.
-  text: Post-delivery support (e.g., NetSuite integration, SaaS-to-Snowflake connections) is scoped separately as a bounded, time-limited period.
-# To Apply
-  text: Submit an application including relevant project examples.
-# Important Notice
-  text: Please do not contact our recruiters, hiring managers, or other employees
-  text: Interested in building your career at Impiricus? Get future opportunities sent straight to your email.
-# Apply for this job
-  text: indicates a required field
-  [button] Autofill my application
-label: First Name*
-  <input:text #first_name required empty>
-label: Last Name*
-  <input:text #last_name required empty>
-label: Email*
-  <input:text #email required empty>
-label: Phone
-label: Country*
-  <input:text #country required empty>
-  [button] 
-  <input required empty>
-  <input:tel #phone required empty>
-  [button] Attach
-label: Attach
-  <input:file #resume no-file>
-  [button] Dropbox
-  [button] Google Drive
-  [button] Enter manually
-label: Enter manually
-  text: Accepted file types: pdf, doc, docx, txt, rtf
-  [button] Attach
-  <input:file #cover_letter no-file>
-  [button] Dropbox
-  [button] Google Drive
-  [button] Enter manually
-label: LinkedIn Profile*
-  <input:text #question_19689750008 required empty>
-label: Website
-  <input:text #question_19689751008 empty>
-label: Where are you based?*
-  <input:text #question_19689752008 required empty>
-  [button] 
-  <input required empty>
-label: If "other" above, please specify city and state.
-  <input:text #question_19689753008 empty>
-label: How many end-to-end Snowflake projects have you completed, from design to delivery, involving data modeling an
-  <input:text #question_19689754008 required empty>
-  [button] 
-  <input required empty>
-  [button] Attach
-  <input:file #question_19689755008 no-file>
-  [button] Dropbox
-  [button] Google Drive
-label: Do you acknowledge that this is a temporary contract engagement with a compensation rate of $90 per hour?*
-  <input:text #question_19694468008 required empty>
-  [button] 
-  <input required empty>
-label: Do you have experience working with Pharmaceutical companies (not required)?*
-  <input:text #question_19689759008 required empty>
-  [button] 
-  <input required empty>
-label: What is your base salary expectation?*
-  <input:text #question_19689760008 required empty>
-label: Will you now or in the future require sponsorship to work in the U.S.?*
-  <input:text #question_19689761008 required empty>
-  [button] 
-  <input required empty>
-label: Are you authorized to work in the US?*
-  <input:text #question_19689762008 required empty>
-  [button] 
-  <input required empty>
-label: Are you 18 years of age or older?*
-  <input:text #question_19689763008 required empty>
-  [button] 
-  <input required empty>
-label: Do you currently have, or are you subject to, any non-compete, non-solicitation, confidentiality, or other res
-  <input:text #question_19689764008 required empty>
-  [button] 
-  <input required empty>
-  [button] Submit application
-<iframe https://www.recaptcha.net/recaptcha/enterprise/anchor>
+=== 2026-12-27 16:10:07  blocked  RCM Operations Coordinator @ modmed
+url: https://modmed.wd501.myworkdayjobs.com/modmed12/job/Remote-USA/RCM-Operations-Coordinator_R5519/apply/applyManually
+stage: account
+why: not a real application form: could not reach Workday's form; page shows: accessibilitySkipToMainContent:Skip to main content; header:Settings
+<email>; logoLink:; logo:; headerTitle:; navigationContainer:Settings
+<email>; utilityButtonBar:Settings
+<email>; utilityButtonBarSettingsMenu:Settings; utilityMenuButton:Settings; utility-
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+  [button] Settings #settingsSelectorButton {utilityMenuButton}
+  [button] <email> {utilityMenuButton} opens-true
+  [button] Home Page {navigationItem-Home Page}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Candidate Home {navigationItem-Candidate Home}
+  [button] Job Alerts {navigationItem-Job Alerts}
+{alreadyAppliedPage}
+# RCM Operations Coordinator
+  text: You've already applied for this job.
+  [button] View My Applications
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link] Privacy Policy {privacyLink}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-27 16:11:17  blocked  Purchasing and Planning Coordinator @ koppers
+url: https://koppers.wd5.myworkdayjobs.com/koppers/job/Remote---USA/Purchasing-and-Planning-Coordinator_REQ03271/apply/applyManually
+stage: account
+why: not a real application form: could not reach Workday's form; page shows: accessibilitySkipToMainContent:Skip to main content; header:Settings
+<email>; logoLink:; logo:; headerTitle:; navigationContainer:Settings
+<email>; utilityButtonBar:Settings
+<email>; utilityButtonBarSettingsMenu:Settings; utilityMenuButton:Settings; utility-
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+  [button] Settings #settingsSelectorButton {utilityMenuButton}
+  [button] <email> {utilityMenuButton} opens-true
+  [button] Home {navigationItem-Home}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Candidate Home {navigationItem-Candidate Home}
+{alreadyAppliedPage}
+# Purchasing and Planning Coordinator
+  text: You've already applied for this job.
+  [button] View My Applications
+# Follow Us
+  [link]  {socialIcon}
+  [link] Privacy Policy {privacyLink}
+  text: © 2026 Workday, Inc. All rights reserved.
+
+=== 2026-12-27 16:12:09  blocked  Business Consultant @ modmed
+url: https://modmed.wd501.myworkdayjobs.com/modmed12/job/Remote---USA/Business-Consultant_R5464/apply/applyManually
+why: not a real application form: could not reach Workday's form; page shows: accessibilitySkipToMainContent:Skip to main content; header:Settings
+<email>; logoLink:; logo:; headerTitle:; navigationContainer:Settings
+<email>; utilityButtonBar:Settings
+<email>; utilityButtonBarSettingsMenu:Settings; utilityMenuButton:Settings; utility-
+  [link] Skip to main content {accessibilitySkipToMainContent}
+  [link]  {logoLink}
+  [button] Settings #settingsSelectorButton {utilityMenuButton}
+  [button] <email> {utilityMenuButton} opens-true
+  [button] Home Page {navigationItem-Home Page}
+  [button] Search for Jobs {navigationItem-Search for Jobs}
+  [button] Candidate Home {navigationItem-Candidate Home}
+  [button] Job Alerts {navigationItem-Job Alerts}
+{alreadyAppliedPage}
+# Business Consultant
+  text: You've already applied for this job.
+  [button] View My Applications
+# Follow Us
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link]  {socialIcon}
+  [link] Privacy Policy {privacyLink}
+  text: © 2026 Workday, Inc. All rights reserved.
 
