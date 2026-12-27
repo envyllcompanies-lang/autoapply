@@ -5,7 +5,7 @@ search:
   skip_sources: []            # no job source is skipped
   skip_sites: []              # no application system is skipped: they are tried in the order of what has actually been
                               # going through lately (Workday first; sites that keep ending at a human check last)
-  discover_every_hours: 20    # search for new jobs about once a day; the other runs spend all their time applying
+  discover_every_hours: 8     # (2026-12-26, was 20) remote only leaves fewer matches, so job boards are read three times a day to catch new postings sooner
   min_score: 10               # keyword score needed to be a candidate at all. Low on purpose (was 35 until 2026-10-06): the
                               # keyword score turned out to say little about the real match (postings scoring 30-39 passed the
                               # résumé check as often as those scoring 60-79), so it only removes postings with nothing going
