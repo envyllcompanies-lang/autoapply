@@ -91,6 +91,30 @@ def _clean_offer(text: str) -> bool:
     return False
 
 
+# (2026-12-26) a 'thank you for applying' email that only describes the process ('the selection process for some of our
+# positions may include an assessment') is not an assessment: the assessment words must ask you to do one now.
+ACK_RX = re.compile(r"thank(s| you) for (applying|your (application|interest))|application (has been )?(received|submitted)|"
+                    r"we('ve| have) received your application", re.I)
+MAYBE_RX = re.compile(r"\b(may|might|could|can) (include|involve|require|ask|be asked)|some of our (positions|roles|openings)|"
+                      r"(our|the) (selection|hiring|recruiting|application) process|if (you are|you're|we)|should you|"
+                      r"as part of (our|the) process|typically|usually|in some cases", re.I)
+ASK_NOW_RX = re.compile(r"\b(please|click|use the link|follow the link|complete|take|start|begin)\b[^.\n]{0,80}"
+                        r"\b(assessment|survey|test|evaluation|questionnaire|exercise|video|interview)\b|"
+                        r"\b(assessment|survey|test|evaluation|questionnaire)\b[^.\n]{0,60}\b(link|below|deadline|within \d|by (mon|tue|wed|thu|fri|sat|sun|\w+ \d))", re.I)
+
+
+def _real_assessment(text: str) -> bool:
+    """The email asks you to take an assessment now (a link, a deadline, 'please complete'), outside any sentence that only
+    describes what the process may include."""
+    for m in ASK_NOW_RX.finditer(text):
+        start = max(text.rfind(". ", 0, m.start()), text.rfind("\n", 0, m.start())) + 1
+        sentence = text[start: m.end() + 40]
+        if not MAYBE_RX.search(sentence) and not _in_condition(text, m):
+            return bool(ASSESS_RX.search(sentence) or re.search(r"survey|questionnaire|evaluation|predictive index|"
+                                                               r"\bpi\b|test\b", sentence, re.I))
+    return False
+
+
 def classify(subject: str, body: str) -> str | None:
     """'offer', 'interview', 'assessment', 'rejection', or None (a confirmation, an alert, anything else)."""
     subj = subject or ""
@@ -103,8 +127,7 @@ def classify(subject: str, body: str) -> str | None:
         return "offer"
     if job and REJECT_RX.search(both):
         return "rejection"
-    if ASSESS_RX.search(subj) or (ASSESS_RX.search(text) and re.search(r"\b(complete|take|invite|invitation|link|deadline|"
-                                                                       r"within|by)\b", text, re.I)):
+    if (ASSESS_RX.search(subj) and not ACK_RX.search(subj)) or _real_assessment(text):
         return "assessment"
     if INTERVIEW_SUBJ.search(subj) and not PROCESS_RX.search(subj) and not CONDITIONAL_RX.search(subj):
         return "interview"
@@ -150,6 +173,12 @@ def track(db, company_name, log=print, notes: list | None = None, every_minutes:
         db.meta_set("outcomes_scanned_at", "")
         if had:
             db.meta_set("outcomes_redo_note", "1")
+    if db.once("outcomes-v4-stricter-2026-12-26"):
+        # 'thanks for applying' emails were read as assessments, and an email from another company (Vail Health) was tied
+        # to the wrong application because the employer's name is an everyday word ('instead'): interviews, assessments
+        # and offers are read again with the stricter rules
+        db.conn.execute("UPDATE jobs SET outcome = NULL, outcome_at = NULL WHERE outcome IN ('interview', 'assessment', 'offer')")
+        db.meta_set("outcomes_scanned_at", "")
     if db.once("outcomes-v3-own-mail-2026-12-03"):
         # the bot's own summary and list emails (from your address) could be read as an employer's answer: they're now
         # left out of the search, and the last 30 days are read again without them

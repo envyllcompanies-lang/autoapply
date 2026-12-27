@@ -537,7 +537,22 @@ def names_employer(name: str, m: dict) -> bool:
     if dom and len(flat_key) >= 4 and any(re.fullmatch(_MAIL_SUFFIX + re.escape(flat_key) + _MAIL_SUFFIX, re.sub(r"[^a-z0-9]", "", lab))
                                           for lab in dom.group(1).split(".")[:-1]):
         return True                         # careers@acme.com / jobs.acme.com / acmecareers.com for Acme
+    if dom and not SHARED_SENDER.search(dom.group(1)):
+        return False                        # (2026-12-26) mail from another company's own domain (vailhealth.org) is that
+                                            # company's, even when this employer's name is a word in the text ('instead')
     return (len(words) >= 2 or len(flat_key) >= 6) and in_words(body)
+
+
+# senders many employers share (application systems, job sites, free mail): only these let the body name the employer
+SHARED_SENDER = re.compile(r"(^|\.)(greenhouse(-mail)?\.io|lever\.co|ashbyhq\.com|myworkday(jobs)?\.com|workday\.com|"
+                           r"smartrecruiters\.com|icims\.com|workable(mail)?\.com|bamboohr\.com|breezy\.hr|recruitee\.com|"
+                           r"jazzhr\.com|applytojob\.com|jobvite\.com|paylocity\.com|ultipro\.com|ukg\.com|taleo\.net|"
+                           r"successfactors\.(com|eu)|adp\.com|dayforcehcm\.com|indeed(email)?\.com|ziprecruiter\.com|"
+                           r"glassdoor\.com|wellfound\.com|dover\.com|rippling(-mail)?\.com|gem\.com|teamtailor\.com|"
+                           r"pinpointhq\.com|freshteam\.com|hireology\.com|phenompeople\.com|oraclecloud\.com|careerplug\.com|"
+                           r"paradox\.ai|hirevue\.com|calendly\.com|goodtime\.io|gmail\.com|googlemail\.com|outlook\.com|"
+                           r"hotmail\.com|yahoo\.com|icloud\.com|corvee\.com|sendgrid\.net|mailgun\.org|amazonses\.com|"
+                           r"workablemail\.com|hire\.lever\.co|predictiveindex\.com|criteriacorp\.com|testgorilla\.com)$", re.I)
 
 
 def find_confirmation(company_hint: str, since_ts: float, timeout: int = 90, log=print) -> str | None:
