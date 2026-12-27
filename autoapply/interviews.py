@@ -877,6 +877,27 @@ def _plain(body: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+_SKIP_LINK = re.compile(r"unsubscribe|optout|opt-out|preferences|privacy|terms|facebook\.com|linkedin\.com/(company|in)|"
+                        r"twitter\.com|x\.com/|instagram\.com|youtube\.com|glassdoor|\.(png|jpe?g|gif|svg)(\?|$)|"
+                        r"googleusercontent|mailto:|tel:|list-manage|tracking\.|/o/|pixel", re.I)
+
+
+def action_links(body: str, skip=()) -> list[str]:
+    """(2026-12-26) The direct links in an email that lead somewhere to act (assessment, portal, scheduling), at most six."""
+    import html as _h
+    urls = re.findall(r"https?://[^\s\"'<>)]+", _h.unescape(body or ""))
+    out = []
+    for u in urls:
+        u = u.rstrip(".,;")
+        if u in skip or u in out or _SKIP_LINK.search(u) or len(u) > 600:
+            continue
+        out.append(u)
+    rank = re.compile(r"assess|test|hirevue|criteria|testgorilla|codility|questionnaire|survey|schedul|calendly|goodtime|"
+                      r"interview|portal|candidate|myworkday|paylocity|greenhouse|lever|ashby", re.I)
+    out.sort(key=lambda u: 0 if rank.search(u) else 1)
+    return out[:6]
+
+
 def find_interviews(cfg: dict, db, company_name, log=print, search=None, send=None) -> bool:
     """Once: every email from (and your replies to) the companies in FIND over the last 45 days, inbox and spam, emailed to
     you with the date, sender, subject, any scheduling or meeting link, any time it mentions, and the opening lines."""
@@ -927,15 +948,17 @@ def find_interviews(cfg: dict, db, company_name, log=print, search=None, send=No
                 out.append(f"Scheduling link: {book}")
             if meet:
                 out.append(f"Meeting link: {meet}")
+            acts = action_links(m.get("body") or "", {book, meet})
+            if acts:
+                out.append("Links in it: " + "\n  ".join([""] + acts).lstrip("\n"))
             if times:
                 out.append("Times mentioned: " + "; ".join(times))
             out += [f"Starts: {text[:400]}", ""]
         for m in mine:
             out.append(f"You replied {when(m)} to {m.get('to')}: {m.get('subject')}")
         out.append("")
-    body = ("Second, fuller pass (the first one only looked in your inbox and missed archived mail). Every email "
-            "from these companies in the last 45 days, oldest first, with your replies. Anything that says a "
-            "time was set is your interview; a scheduling link means you still pick a time.\n\n" + "\n".join(out))
+    body = ("Every email from these companies in the last 45 days (all mail, archived included, and spam), oldest first, "
+            "with your replies, and the direct links in each (interview scheduling, assessments, portals).\n\n" + "\n".join(out))
     try:
         (send or _send)(cfg, me, "Your interview emails, found", body, new_thread=True)
     except Exception as e:
