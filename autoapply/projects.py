@@ -213,9 +213,36 @@ SOURCES = {"hn": hn_freelancer, "reddit": reddit, "freelancer": freelancer, "rem
 
 
 # --------------------------------------------------------------------------------------------------------- filtering
+FX = {"USD": 1, "EUR": 1.08, "GBP": 1.27, "AUD": 0.65, "CAD": 0.73, "NZD": 0.6, "SGD": 0.74, "INR": 0.012, "HKD": 0.13,
+      "PHP": 0.017, "PKR": 0.0036, "BRL": 0.18, "JPY": 0.0067, "AED": 0.27, "ZAR": 0.055, "MXN": 0.055}
+
+
+def budget_usd(budget: str) -> tuple[float, bool] | None:
+    """(top of the budget in USD, hourly?) from 'USD 250-750 fixed' / 'EUR 30-50 /hr'; None when there's no usable budget."""
+    m = re.match(r"\s*([A-Z]{3})\s*([\d,.]+)\s*-\s*([\d,.]+)", budget or "")
+    if not m or m.group(1) not in FX:
+        return None
+    return float(m.group(3).replace(",", "")) * FX[m.group(1)], "/hr" in budget
+
+
+def under_threshold(budget: str, min_hourly: float = 40, min_fixed: float = 150) -> bool:
+    """(2026-12-26, your request) Below your pricing: an hourly top under $40/hr, or a fixed budget under the lowest price on
+    your menu ($150). A post with no budget is kept."""
+    b = budget_usd(budget)
+    if not b:
+        return False
+    top, hourly = b
+    return top < (min_hourly if hourly else min_fixed)
+
+
+MIN_HOURLY, MIN_FIXED = [40.0], [150.0]   # run() sets them from projects.min_hourly / min_fixed
+
+
 def keep(lead: dict, min_score: int = 3) -> tuple[bool, int]:
     from .sources import foreign_place
     text = f"{lead['title']} {lead['body']}"
+    if under_threshold(lead.get("budget") or "", MIN_HOURLY[0], MIN_FIXED[0]):
+        return False, 0
     if NOT_OFFERED.search(lead["title"]) or SEEKING_WORK.search(lead["title"]):
         return False, 0
     if ONSITE.search(text[:1500]) and not re.search(r"\bremote\b", text[:1500], re.I):
@@ -309,6 +336,10 @@ def run(cfg: dict, db, log=print, fetch=None, send=None, now: float | None = Non
         except Exception as e:
             log(f"  consulting leads: {name} skipped this run ({str(e)[:80]})")
     max_age = float(p.get("max_age_days", 21)) * 86400
+    MIN_HOURLY[0], MIN_FIXED[0] = float(p.get("min_hourly", 40)), float(p.get("min_fixed", 150))
+    low = [r[0] for r in db.conn.execute("SELECT id, budget FROM projects WHERE sent_at='' AND coalesce(budget,'')!=''")
+           if under_threshold(r[1], MIN_HOURLY[0], MIN_FIXED[0])]
+    db.conn.executemany("UPDATE projects SET sent_at='below your pricing' WHERE id=?", [(i,) for i in low])
     new = []
     for lead in found:
         if lead["posted"] and now - lead["posted"] > max_age:
