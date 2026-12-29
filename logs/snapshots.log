@@ -5472,3 +5472,50 @@ label: When will you be available to start employment?*
   [link]  {socialIcon}
   text: © 2026 Workday, Inc. All rights reserved.
 
+=== 2026-12-29 16:34:16  unconfirmed  Correspondent Banking Compliance (Spanish-speaking) @ column-br-nbsp-united-states
+url: https://jobs.ashbyhq.com/column/b94c8ec2-af7d-4f2d-8c7e-43a63979b9cb/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'Column to contact you about job opportunities for up to 2 years? Recruiting Privacy Policy I agree No, I do not agree Recruiting Privacy Policy Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Correspondent Banking Compliance (Spanish-speaking)
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Phone Number
+  <input:tel #1cfa88c9-0f87-44a3-b6f0-3cb721e37405 required filled>
+label: LinkedIn URL
+  <input:text #ccdca14f-0112-469b-91ec-5402da81c874 required filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: How did you hear about Column? Why are you interested in this role here?
+  <textarea #2cc278c9-5675-4813-8a99-2797e68dfd4b required filled>
+label: This role requires fluency in Spanish. Are you fluent in Spanish, both written and spoken?
+  [button] Yes
+  [button] No
+  <input:checkbox name=39966a5f-e7f2-4a77-87d1-81d28ea54577 question-answered>
+label: This role requires frequent international travel to client and prospective banks. Are you comfortable with fre
+  [button] Yes
+  [button] No
+  <input:checkbox name=5b304cdb-fa0d-4718-ac57-601fa40acbc5 question-answered>
+label: Where are you currently located? Please provide your city, state or region, and country.
+  <input:text #4bbfeeb7-2e42-452d-91a8-04795560d486 required filled>
+label: Data Consent
+  text: Do you agree to allow Column to contact you about job opportunities for up to 2 years?
+  <input:radio #33cc6260-cde5-4871-a12e-4ba1a5543978__systemfield_data_conse question-answered>
+label: I agree
+  <input:radio #33cc6260-cde5-4871-a12e-4ba1a5543978__systemfield_data_conse question-answered>
+label: No, I do not agree
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
