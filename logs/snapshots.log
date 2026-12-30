@@ -5443,3 +5443,39 @@ label: Replace file
   [button] Submitting… disabled
   [button] Cookie settings
 
+=== 2026-12-30 16:09:54  blocked  Finance and Research Analyst @ turing-enterprise-inc
+url: https://apply.workable.com/turing-enterprise-inc/j/17AB7F72D9/apply
+stage: page 1
+why: Cloudflare's human check held the submit (the form only talked to the check, not the employer)
+# Finance and Research Analyst
+  text: Save time by importing your resume in one of the following formats: .pdf, .doc, .docx, .odt, or .rtf.
+  [button] Import resume from opens-true
+# Personal information
+  [link] Clear
+label: * First name
+label: * Last name
+label: * Email
+label: Headline (Optional)
+  [button] +1 opens-dialog
+  <input:tel #input_phone filled>
+  text: The hiring team may use this number to contact you about this job.
+label: Address (Optional)
+  text: Include your city, region, and country, so that employers can easily manage your application.
+label: SVGs not supported by this browser.
+label: Choose file
+  <input:file #input_files_input_pCuJ7xJtP7iD9Bgh no-file>
+# Profile
+  [link] Clear
+  [button] + Add
+  [button] + Add
+label: Summary (Optional)
+  text: <first>_<middle>_delgado_ortega_
+  [button] SVGs not supported by this browser.
+label: Replace file
+  <input:file #input_files_input_MZVG239lqWLjkw8w has-file>
+# Details
+  [link] Clear
+label: Cover letter (Optional)
+  [button] Submitting… disabled
+  [button] Cookie settings
+
