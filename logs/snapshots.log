@@ -5479,3 +5479,67 @@ label: Cover letter (Optional)
   [button] Submitting… disabled
   [button] Cookie settings
 
+=== 2026-12-30 16:37:09  unconfirmed  Salesforce Operations Specialist - French Speaking - full remote possible @ pennylane
+url: https://jobs.ashbyhq.com/pennylane/3bb7be23-b929-427e-9fbf-9f5c42979fce/application
+stage: page 1
+why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'nce, Sales & Customer Support Teams? Recruiting Privacy Policy Submit Application Pennylane SAS may use Artificial Intelligence with this application. Learn more. Powered by Privacy PolicySecurityVulnerability Disclosure'
+# Salesforce Operations Specialist - French Speaking - full remote possible
+# Location
+# Employment Type
+# Location Type
+# Department
+  <input:file no-file>
+# Autofill from resume
+  text: Upload your resume here to autofill key application fields.
+  [button] Upload file
+# Your Identity
+label: Name
+  <input:text #_systemfield_name required filled>
+label: Email
+  <input:email #_systemfield_email required filled>
+label: Current company
+  <input:text #currentCompany filled>
+label: Current location (region only)
+  <input:text #currentLocation required filled>
+label: Phone
+  <input:tel #phone filled>
+label: Resume
+  <input:file #_systemfield_resume required has-file>
+  text: <file>
+  [button] 
+  [button] Replace disabled
+label: Additional information
+  <textarea #additionalInformation empty>
+label: Which location are you applying for?
+  <input:text #preferredPostingLocation filled>
+label: LinkedIn
+  <input:text #LinkedIn filled>
+# Spoken Languages
+label: Do you speak French & English?
+  <input:radio #7676e2a8-21ce-4876-94f9-29d99d1e4379_75c9b69e-4e4f-4610-a6f4 question-answered>
+label: Yes, I speak both languages
+  <input:radio #7676e2a8-21ce-4876-94f9-29d99d1e4379_75c9b69e-4e4f-4610-a6f4 question-answered>
+label: No, I only speak French
+  <input:radio #7676e2a8-21ce-4876-94f9-29d99d1e4379_75c9b69e-4e4f-4610-a6f4 question-answered>
+label: No, I only speak English
+# A few questions to your application
+label: Do you have the right to work in your country of residence
+  <input:radio #7676e2a8-21ce-4876-94f9-29d99d1e4379_3b9b4694-8ba2-4efb-83f7 question-answered>
+label: Yes, I do
+  <input:radio #7676e2a8-21ce-4876-94f9-29d99d1e4379_3b9b4694-8ba2-4efb-83f7 question-answered>
+label: No, I need a visa sponsorship
+label: Where are you based? Please note, we can't provide visa sponsorship or hire outside of Europe at this point in
+  <textarea #c478ee0f-a551-4726-b9c0-30df3730d502 required filled>
+# Salary
+label: What are your salary expectations ?
+  <textarea #9a302fdc-43af-4cbe-8fa9-4969e027e80e required filled>
+# Salesforce Experience & Other Key Skills
+label: How many years of experience do you have with Salesforce ?
+  <input:text #3ceda04c-9538-4aeb-9cdd-eee36aed81b8 required filled>
+label: What is your experience with those Salesforce skills: user management, permissions, profiles, reports, dashboa
+  <textarea #369f4526-2f6a-4669-8e20-58952755c545 required filled>
+label: Could you tell us more about working with stakeholders such as Finance, Sales & Customer Support Teams?
+  <textarea #c9a63207-4c98-4912-8d7d-3b6c682ab332 required filled>
+  [button] Submit Application disabled
+<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
