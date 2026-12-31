@@ -1,154 +1,3 @@
-=== 2026-12-19 15:54:06  unconfirmed  Product Specialist, Models & Templates @ comfy-org
-url: https://jobs.ashbyhq.com/comfy-org/3af52f6b-a590-45f1-a9e6-286f2694fa4b/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: ' LinkedIn profile Are you ok working in-person in San Francisco? Yes No Do you require visa sponsorship? (We do sponsor when applicable) Yes No Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
-# Product Specialist, Models & Templates
-# Location
-# Employment Type
-# Location Type
-# Department
-# Compensation
-  text: $180K – $240K • Offers Equity
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: LinkedIn profile
-  <input:text #ef4cccee-2aac-42ac-a879-5438c4037a1a required filled>
-label: Are you ok working in-person in San Francisco?
-  [button] Yes
-  [button] No
-  <input:checkbox name=202d9222-55c2-4c21-a394-59d57a27e73b question-answered>
-label: Do you require visa sponsorship? (We do sponsor when applicable)
-  [button] Yes
-  [button] No
-  <input:checkbox name=30429ad5-8fc8-4754-8927-47060061fbc6 question-unanswered>
-  [button] Submit Application disabled
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
-=== 2026-12-19 15:56:08  skipped  Sustainability Associate @ cc
-url: https://job-boards.greenhouse.io/cc/jobs/5512617008
-stage: page 1
-why: can't truthfully answer required: I understand that any position with SEI is contingent on a s
-# Sustainability Associate
-  text: 2244 Walnut Grove Avenue, Rosemead CA, 91770 (Hybrid)
-  [button] Apply
-# Launch your Sustainability Career with the Climate Corps Fellowship program!
-  text: SEI’s Climate Corps Fellowship program offers the chance to lead impactful climate and community resilience projects while gaining paid, han
-  text: Ready to help a major electric utility advance a clean energy future? As a Sustainability Fellow through SEI's Climate Corps Fellowship, you
-  text: At Edison International, they are passionate about tackling the growing challenges of climate change and leading the transformation of the p
-  text: Sustainability Report: Contribute to the annual Sustainability Report by working with subject matter experts and leaders across the business
-  text: ESG ratings and disclosure assessment: Evaluate ESG ratings and assessments to understand how Edison International’s sustainability performa
-  text: Industry benchmarking: Compare peer companies’ sustainability reporting and practices to identify trends, leading practices, and opportuniti
-  text: Research and analysis: Work with subject matter experts to research and analyze sustainability metrics and priorities, such as climate-relat
-  text: Community engagement: Help connect and engage the sustainability community by coordinating meetings and partnering with internal and externa
-  text: Cross-functional learning: Participate in meetings and collaborative projects across the organization to learn how sustainability intersects
-  text: A fixed, monthly stipend of $4833.33.
-  text: $2000 end-of-program financial award.​
-  text: Health care coverage with 100% of health care insurance premiums covered by SEI.
-  text: Access to Dental, Vision, Short-Term Disability, Long-Term Disability, and Life Insurance benefits.
-  text: 10 Personal Days (for a standard 10-month Fellowship), in addition to all holidays off that are observed as closure days by the partner plac
-  text: UC Climate Stewards Certification
-  text: Comprehensive career-readiness training, including interview prep, salary negotiation, and resume building.
-  text: Panels, workshops, and networking with climate resilience industry professionals.
-  text: Professional networking and learning opportunities.
-  text: Learning sessions with sustainability professionals, technical experts, and business leaders.
-  text: Exposure to utility operations and clean energy transition initiatives, including potential field visits.
-  text: Relevant webinars, industry events, and professional development sessions, as available.
-  text: Demonstrated passion for sustainability and a desire to contribute to Edison International’s mission to lead the clean energy transition.
-  text: Strong strategic thinking skills, with experience developing or supporting business initiatives, product launches, or large-scale organizati
-  text: Ability to break down complex problems into actionable insights and communicate recommendations clearly to diverse audiences, including seni
-  text: Detail-oriented and consistent in producing high-quality, polished work products and analyses.
-  text: Excellent organizational skills with the ability to manage multiple projects, prioritize tasks, and adapt to shifting scopes and deadlines.
-  text: Ability to work independently and carry out assignments, make independent judgments and/or decisions, and discern when action at a higher le
-  text: The ability to work onsite on a hybrid basis (2 days per week). Only candidates currently residing within reasonable commuting distance of t
-  text: Commitment to a fair workplace that honors the experiences, voices, viewpoints, and values of all individuals.
-  text: Authorization to work in the United States for the duration of the fellowship (SEI is unable to sponsor visas).
-  text: May require occasional moving about to accomplish tasks, moving from one worksite to another, or adjusting or moving objects under 25-50 pou
-  text: Must be 18 years or older to apply.
-  text: Master’s degree or graduate-level coursework in supply chain management, sustainability, environmental engineering, or a related environment
-# Join the Climate Corps Movement
-  text: Climate Corps, a program of SEI, is an award-winning fellowship designed to prepare the next generation of leaders in sustainability and cli
-  text: Climate Corps Fellowships are classified under the Fair Labor Standards Act (FLSA) as temporary, educational internships that emphasize trai
-# Our Hiring Values
-# How to Apply
-  text: Interested in building your career at Climate Corps? Get future opportunities sent straight to your email.
-# Apply for this job
-  text: indicates a required field
-  [button] Autofill my application
-label: First Name*
-  <input:text #first_name required empty>
-label: Last Name*
-  <input:text #last_name required empty>
-label: Preferred First Name*
-  <input:text #preferred_name required empty>
-label: Email*
-  <input:text #email required empty>
-label: Phone
-label: Country*
-  <input:text #country required empty>
-  [button] 
-  <input required empty>
-  <input:tel #phone required empty>
-label: Location (City)*
-  <input:text #candidate-location required empty>
-  <input required empty>
-  [button] Locate me
-  [button] Attach
-label: Attach
-  <input:file #resume no-file>
-  [button] Dropbox
-  [button] Google Drive
-  [button] Enter manually
-label: Enter manually
-  text: Accepted file types: pdf, doc, docx, txt, rtf
-label: Degree
-  <input:text #degree--0 empty>
-  [button] 
-label: Discipline
-  <input:text #discipline--0 empty>
-  [button] 
-  [button] Add another
-label: LinkedIn Profile
-  <input:text #question_19616594008 empty>
-label: Residential City: *
-  <input:text #question_19616595008 required empty>
-  text: City where you currently reside.
-label: Residential State:*
-  <input:text #question_19616596008 required empty>
-  [button] 
-  <input required empty>
-  text: State where you currently reside.
-label: Are you at least 18 years old?*
-  <input:text #question_19616597008 required empty>
-  [button] 
-  <input required empty>
-label: Will you now or in the future require sponsorship for employment visa status?*
-  <input:text #question_19616598008 required empty>
-  [button] 
-  <input required empty>
-label: Will you have graduated before the start date of the Fellowship?*
-  <input:text #question_19616599008 required empty>
-  [button] 
-  <input required empty>
-  text: If you are planning to attend school during the Fellowship, this question applies to that enrollment, and you should answer "NO."
-label: I am able to commit to a full time, 40 hour per week, schedule for the full duration of the Fellowship.*
-  <input:text #question_19616600008 required empty>
-  [button] 
-  <input required empty>
-  text: The Climate Corps fellowship is a full-time commitment (Monday–Friday, approximately 9 AM–5 PM) over a 10+ month period. It does not typical
-label: Do you reside within a reasonable commuting distance of the location stated in the job post?*
-  <inp
-
 === 2026-12-20 13:44:20  skipped  Event Planner, Analyst - Corporate Affairs @ blackstone
 url: https://blackstone.wd1.myworkdayjobs.com/Blackstone_Careers/job/New-York/Event-Planner--Analyst---Corporate-Affairs_46823/apply/applyManually
 stage: Application Questions
@@ -5431,6 +5280,86 @@ why: could not find the employer's application page
   text: ELA Assessment Item Writer/Editor
 # ELA Assessment Item Writer/Editor
   text: Setting potential in motion.
+  [button] 
+# Get remote jobs in your inbox.
+  text: Choose the roles and locations you’re interested in. We’ll email you when new jobs match.
+  text: FOR TEAMS THAT THINK BIGGER
+# Hiring remotely?
+  text: Reach 375,000+ remote professionals. Your listing goes live the moment you post.
+  text: Great remote jobs, hand-picked for people who want to do meaningful work from anywhere.
+  text: Customer Service & Support
+  text: Made with care in Toronto, Canada
+
+=== 2026-12-31 05:41:08  blocked  Enrollment Specialist – Bi-lingual @ thyme-care-br-nbsp-united-states
+url: https://jobspresso.co/job/enrollment-specialist-bi-lingual-thyme-care/
+why: could not find the employer's application page
+# JOBSPRESSO
+  text: Customer Service & Support Jobs
+# Enrollment Specialist – Bi-lingual
+# Support United States 9am to 5:30pm EST Early career Posted December 31 US$24/hr 501-1,000 employees
+  [button] 
+# The Quick Brew
+  text: Your 30-second job overview.
+  [button] Hide
+  text: Thyme Care provides virtual cancer care navigation and support, connecting patients with enrollment specialists, clinicians and care teams b
+  text: Enrol cancer patients into care programs through outbound and inbound conversations in English and Spanish, listen deeply, overcome objectio
+# Overview
+  text: We exist to create a more connected, compassionate, and confident experience for people with cancer and those who care for them. We make it 
+  text: Today, Thyme Care is a market-leading value-based oncology care enabler, partnering with national and regional health plans, providers, and 
+  text: As a tech-native organization, we believe technology should strengthen the human connection at the center of care. Through data science, aut
+  text: Looking ahead, our vision is bold: to become a household name in cancer care, where every person diagnosed asks for Thyme Care by name. If y
+  text: As an Enrollment Specialist, your job is to talk to prospective members, educate them on our services, and encourage them to join Thyme Care
+  text: As the first touch point for members who are eligible for Thyme Care, Enrollment Specialists build a foundation of trust by listening deeply
+  text: This role reports into our Enrollment Specialist Team Lead and in it you will be expected to make outbound calls to anywhere from around 80 
+  text: Within your first three months, you will:
+  text: Have completed virtual onboarding and training (three weeks long) and be up to speed on Thyme Care systems, tools, technology, partners, and
+  text: Be completing around 80 outbound calls with prospective members each day.
+  text: Be comfortable with and correctly follow Care Team policies and procedures, escalation pathways, communications best practices, and document
+  text: Reach out to eligible members to inform them of Thyme Care’s services and ways we can support them in their cancer care journey. You’ll also
+  text: Explain the benefits of Thyme Care’s program so that both members and caregivers understand how we can help them and enroll them in our prog
+  text: Obtain consent from members, conduct enrollment surveys, and identify and escalate any urgent member needs.
+  text: Participate in coaching and development sessions, and apply feedback and best practices to meet your quality and productivity goal.
+  text: This Role Is Ideal For Individuals Who
+  text: Have experience in sales roles. You know how to build trust, listen deeply, and overcome objections, and you want to continue to hone this s
+  text: Are recent college graduates with 1+ years of experience in a fast-paced environment. Bonus points for experience working in a healthcare en
+  text: A member-first Approach. You’re personally motivated by our mission and are passionate about helping people during one of the most challengi
+  text: Metrics Focused. You can hit your daily, weekly, and monthly goals and frequently exceed them.
+  text: Growth Mindset. You are humble and proactively seek feedback from others. You’re always looking to learn and grow.
+  text: Effective listener and communicator. You are a clear and articulate communicator, but you always start with listening and you hear what may 
+  text: Comfort with technology. You have experience working with Zoom, Google Suite, and Slack, and are comfortable learning new technologies with 
+  text: Start-up Flexibility. You understand that rapid changes to the business, strategy, and priorities is par for the course and you are energize
+  text: Private Working Environment. To ensure member privacy and compliance with healthcare privacy laws, you must operate in a private, quiet and 
+  text: Successful candidates are resilient, goal-oriented, adaptable, and energized by connecting with people during critical moments in their live
+  text: At Thyme Care, our core values—Act with our members in mind, Move with purpose, and Seek diverse perspectives—guide us in everything we do. 
+  text: This is a non-exempt, full time position. The pay rate for this role is $24.03/hour. Candidates who are bilingual in English and Spanish are
+  text: Bonus potential: Bonus potential: Up to $833 per month (up to $10,000 annually) for exceptional performance. This bonus payout is discretion
+  text: The shift for this role will be 9:00am–5:30pm EST, Monday through Friday.
+  text: We recognize a history of inequality in healthcare. We’re here to challenge the status quo and create a culture of inclusion through the car
+  [button] 9am to 5:30pm EST
+  text: Enrollment Specialist – Bi-lingual
+  [button] Bookmark job
+  [button] Email me jobs like thisNew Support jobs, daily or weekly. No opens-dialog
+<iframe https://googleads.g.doubleclick.net/pagead/ads>
+# Customer Service jobs
+  text: Thyme Care · United States
+  text: Lyra Health · United States
+# More early career support jobs
+  text: See all early career support jobs →
+  text: Regional Customer Support Specialist
+# Regional Customer Support Specialist
+  text: Cell-free DNA testing for women’s health, oncology, and organ health. Transforming the management of genetic disease worldwide.
+  [button] 
+  text: Licensed Customer Experience Specialist (P&C)
+# Licensed Customer Experience Specialist (P&C)
+  text: Forget everything you know about insurance
+  [button] 
+  text: Payments Enablement Specialist
+# Payments Enablement Specialist
+  text: Powering every possibility in payments
+  [button] 
+  text: Care Specialist, Care Delivery
+# Care Specialist, Care Delivery
+  text: We support teams and families with personalized mental health care.
   [button] 
 # Get remote jobs in your inbox.
   text: Choose the roles and locations you’re interested in. We’ll email you when new jobs match.
