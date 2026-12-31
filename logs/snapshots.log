@@ -5370,3 +5370,44 @@ why: could not find the employer's application page
   text: Customer Service & Support
   text: Made with care in Toronto, Canada
 
+=== 2026-12-31 15:47:42  blocked  Healthcare Implementation Project Coordinator @ chooch
+url: https://apply.workable.com/chooch/j/D308A76773/apply
+stage: page 1
+why: Cloudflare's human check held the submit (the form only talked to the check, not the employer)
+# Healthcare Implementation Project Coordinator
+  text: Save time by importing your resume in one of the following formats: .pdf, .doc, .docx, .odt, or .rtf.
+  [button] Import resume from opens-true
+# Personal information
+  [link] Clear
+label: * First name
+label: * Last name
+label: * Email
+label: Headline (Optional)
+  [button] +1 opens-dialog
+  <input:tel #input_phone filled>
+  text: The hiring team may use this number to contact you about this job.
+label: Address (Optional)
+  text: Include your city, region, and country, so that employers can easily manage your application.
+label: SVGs not supported by this browser.
+label: Choose file
+  <input:file #input_files_input_Hob4kNlSgBK8Z58q no-file>
+# Profile
+  [link] Clear
+  [button] + Add
+  [button] + Add
+label: Summary (Optional)
+  text: <first>_<middle>_delgado_ortega_
+  [button] SVGs not supported by this browser.
+label: Replace file
+  <input:file #input_files_input_vAYm58OxEzDyKLIt has-file>
+# Details
+  [link] Clear
+label: Cover letter (Optional)
+  text: Have you coordinated a customer-facing rollout involving several teams from planning through go-live?
+label: YES
+label: NO
+  text: Have you owned a project plan with milestones, dependencies, and named owners?
+  text: Have you led customer status meetings and tracked decisions, risks, and actions through completion?
+  [button] Submitting… disabled
+  [button] Cookie settings
+
