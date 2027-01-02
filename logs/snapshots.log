@@ -1,48 +1,3 @@
-=== 2026-12-22 02:53:47  unconfirmed  Operations Generalist @ oratomic
-url: https://jobs.ashbyhq.com/oratomic/4bb431fb-ed01-48ea-8d0a-b5c519ec5289/application
-stage: page 1
-why: no confirmation after submit; server said: POST https://www.recaptcha.net/recaptcha/enterprise/reload -> 200; page ends: 'ssion? Why would you be a good fit for Oratomic and this role? (Optional) Please share anything else you think would be helpful for us to know. Submit Application Powered by Privacy PolicySecurityVulnerability Disclosure'
-# Operations Generalist
-# Location
-# Employment Type
-# Department
-# Compensation
-  text: $150K – $250K • Offers Equity
-  <input:file no-file>
-# Autofill from resume
-  text: Upload your resume here to autofill key application fields.
-  [button] Upload file
-# Candidate Information
-label: Resume
-  <input:file #_systemfield_resume required has-file>
-  text: <file>
-  [button] 
-  [button] Replace disabled
-label: Name
-  <input:text #_systemfield_name required filled>
-label: Email
-  <input:email #_systemfield_email required filled>
-label: Phone Number
-  <input:tel #695f01f7-6229-400b-a790-ff818f33ddd4 required filled>
-label: Are you authorized to work in the country where the job is located?
-  [button] Yes
-  [button] No
-  <input:checkbox name=608227f6-d5b2-4749-8299-9f60839384ff question-answered>
-label: Will you now or in the future require sponsorship for employment visa status in this country?
-  text: We provide immigration and sponsorship support to new employees.
-  [button] Yes
-  [button] No
-  <input:checkbox name=33fd495f-88ab-4351-8d95-dda4fb5b9957 question-unanswered>
-# Application Questions
-label: Why are you excited about Oratomic's mission?
-  <textarea #f314ec1d-d250-4a87-8b93-eae038ba23ed required filled>
-label: Why would you be a good fit for Oratomic and this role?
-  <textarea #784d52d7-094d-4329-ba6c-ecc9d4a066d8 required filled>
-label: (Optional) Please share anything else you think would be helpful for us to know.
-  <textarea #e16358ac-3ff4-4d28-9e13-28c3564c7551 empty>
-  [button] Submit Application disabled
-<iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
-
 === 2026-12-22 16:31:30  skipped  Sports Property Sales Assistant @ caa
 url: https://caa.wd1.myworkdayjobs.com/Careers/job/New-York-NY/Sports-Property-Sales-Assistant_JR9664/apply/applyManually
 stage: Application Questions
@@ -5497,4 +5452,47 @@ label: About you
   <textarea #3a2aed96-d4ce-4009-814e-97fc34974cfe required filled>
   [button] Submit Application disabled
 <iframe https://www.recaptcha.net/recaptcha/enterprise/bframe>
+
+=== 2027-01-02 14:44:29  blocked  Trust & Safety Legal Operations Specialist @ hugging-face-br-nbsp-united-states
+url: https://apply.workable.com/huggingface/j/B702FCB6B1/apply/
+stage: page 1
+why: Cloudflare's human check held the submit (the form only talked to the check, not the employer)
+# Trust & Safety Legal Operations Specialist - US Remote
+  text: Save time by importing your resume in one of the following formats: .pdf, .doc, .docx, .odt, or .rtf.
+  [button] Import resume from opens-true
+# Personal information
+  [link] Clear
+label: * First name
+label: * Last name
+label: * Email
+  [button] +1 opens-dialog
+  <input:tel #input_phone filled>
+  text: The hiring team may use this number to contact you about this job.
+# Profile
+  [link] Clear
+  [button] + Add
+  [button] + Add
+  text: <first>_<middle>_delgado_ortega_
+  [button] SVGs not supported by this browser.
+label: Replace file
+  <input:file #input_files_input_VdvZBXIGYpoTjCuV has-file>
+label: * Github profile
+label: * Linkedin
+# Details
+  [link] Clear
+label: Cover letter (Optional)
+label: Expected salary (Optional)
+  text: Notice period / availability
+label: SVGs not supported by this browser.
+  <input name=CA_10627 filled>
+  text: Are you eligible to work in the country you are applying?
+label: YES
+label: NO
+label: How did you hear about us? (Optional)
+  text: Can you confirm that everything in this application is true and your own, including your experience and identity?
+  text: Did you start your first written answer below with the exact phrase we asked for in the job description?
+label: * Why Hugging Face, and where would you make the biggest difference in this role? Write it yourself, in your o
+label: * Describe a legal notice or request you pushed back on. What was wrong with it, and what happened next? Pleas
+  [button] Submitting… disabled
+  [button] Cookie settings
 
